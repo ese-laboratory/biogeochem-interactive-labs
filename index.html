@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biogeochemical Cycles | Interactive Course Modules</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Header Section -->
+    <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-sky-500/10 text-sky-400 border border-sky-500/20 mb-2">EAS 6611 Course Portal</span>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Biogeochemical Cycles</h1>
+            </div>
+            <p class="text-sm text-slate-400">Interactive Web Lab Modules & Data Explorers</p>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-5xl mx-auto px-6 py-12 flex-grow w-full">
+        <section class="mb-10">
+            <h2 class="text-xl font-semibold text-white mb-2">Available Interactive Modules</h2>
+            <p class="text-slate-400 text-sm max-w-2xl">
+                Explore real-time biogeochemical simulations, thermodynamic equilibrium models, and parameter sensitivity tools designed for upper-level undergraduate and graduate coursework.
+            </p>
+        </section>
+
+        <!-- Module Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Module Card: Carbonate Chemistry -->
+            <article class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/50 transition duration-200 shadow-xl group">
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Module 2</span>
+                        <span class="text-xs text-slate-400">Active Exploration</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-sky-400 transition">
+                        Seawater Carbonate Chemistry & Ocean Acidification
+                    </h3>
+                    <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                        Examine dynamic Bjerrum speciation curves, total dissolved inorganic carbon partitioning, Revelle buffer factors, and calcite/aragonite saturation horizons under varying $p\text{CO}_2$ and temperature scenarios.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                    <span class="text-xs text-slate-400 font-mono">carbonate-explorer/</span>
+                    <a href="./carbonate-explorer/" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-900">
+                        Launch Explorer
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Placeholder Card for Future Module -->
+            <article class="bg-slate-900/50 border border-slate-800/60 rounded-xl p-6 flex flex-col justify-between opacity-75">
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Module 3</span>
+                        <span class="text-xs text-slate-500">Coming Soon</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-300">
+                        Terrestrial Carbon Sinks & Climate Feedbacks
+                    </h3>
+                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                        Interactive box model exploring temperature sensitivity ($Q_{10}$), $\text{CO}_2$ fertilization, and coupled carbon-climate feedbacks ($\beta$ and $\gamma$).
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                    <span class="text-xs text-slate-500 font-mono">terrestrial-feedback/</span>
+                    <span class="text-xs text-slate-500 italic">In Development</span>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-900/40 py-6 mt-12">
+        <div class="max-w-5xl mx-auto px-6 text-center text-xs text-slate-400">
+            <p>Biogeochemical Cycles Course Materials • Fully accessible under WCAG 2.1 Level AA standards.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
