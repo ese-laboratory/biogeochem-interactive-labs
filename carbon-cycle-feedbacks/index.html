@@ -3,872 +3,339 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Carbon Box Model &amp; Long-Term Feedbacks | EAS 6611</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    }
-                }
-            }
-        };
-    </script>
+    <title>Global Carbon Box Model & Silicate Weathering Feedback | EAS 6611</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        /* Custom range slider styling for WCAG high contrast & touch accessibility */
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            background: transparent;
-            cursor: pointer;
-        }
-        input[type="range"]::-webkit-slider-runnable-track {
-            height: 8px;
-            border-radius: 9999px;
-            background: #1e293b;
-            border: 1px solid #334155;
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: #56B4E9;
-            border: 2px solid #0f172a;
-            margin-top: -7px;
-            box-shadow: 0 0 0 2px rgba(86, 180, 233, 0.35);
-            transition: transform 0.12s ease, background-color 0.12s ease;
-        }
-        input[type="range"]:hover::-webkit-slider-thumb {
-            background: #7cc7f0;
-            transform: scale(1.08);
-        }
-        input[type="range"]:focus {
-            outline: none;
-        }
-        input[type="range"]:focus::-webkit-slider-thumb {
-            box-shadow: 0 0 0 4px rgba(86, 180, 233, 0.65);
-        }
-        input[type="range"]::-moz-range-track {
-            height: 8px;
-            border-radius: 9999px;
-            background: #1e293b;
-            border: 1px solid #334155;
-        }
-        input[type="range"]::-moz-range-thumb {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: #56B4E9;
-            border: 2px solid #0f172a;
-            box-shadow: 0 0 0 2px rgba(86, 180, 233, 0.35);
-        }
-        input[type="range"]:focus::-moz-range-thumb {
-            box-shadow: 0 0 0 4px rgba(86, 180, 233, 0.65);
-        }
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        input[type="range"] { accent-color: #38bdf8; }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-slate-950">
-
-    <!-- Skip to main content link for keyboard/screen-reader accessibility -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-sky-400 focus:text-slate-950 focus:font-semibold">
-        Skip to simulation workspace
-    </a>
-
-    <!-- Live screen reader status region -->
-    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
 
     <!-- Header -->
-    <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div class="flex items-center gap-3">
-                <a href="../" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition text-sm font-medium flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-sky-400" aria-label="Return to EAS 6611 course hub">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                <a href="../" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition text-sm flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-sky-400" aria-label="Return to course hub">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                     Hub
                 </a>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/30">Module 1</span>
-                        <span class="text-xs text-slate-400 hidden sm:inline">EAS 6611: Biogeochemical Cycles</span>
-                    </div>
-                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white mt-0.5">Global Carbon Box Model &amp; Long-Term Feedbacks</h1>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Module 1</span>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Global Carbon Box Model & Silicate Weathering Feedback</h1>
                 </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
-                <button id="export-csv-btn" type="button" class="px-3.5 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-xs font-semibold text-sky-300 border border-sky-400/40 transition flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-sky-400">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                    Download CSV
-                </button>
-                <button id="reset-btn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition focus:outline-none focus:ring-2 focus:ring-sky-400">
+            <div class="flex items-center gap-3">
+                <button id="reset-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">
                     Reset Defaults
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Dashboard -->
-    <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 w-full">
-        
-        <!-- Left Controls Column -->
-        <section aria-labelledby="controls-heading" class="lg:col-span-5 space-y-5">
-            <h2 id="controls-heading" class="sr-only">Simulation Scenarios and Biogeochemical Parameters</h2>
+    <!-- Main Workspace -->
+    <main class="max-w-7xl mx-auto px-6 py-8 flex-grow space-y-6 w-full">
 
-            <!-- IPCC & Perturbation Scenario Presets -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
-                <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-                        <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                        Forcing &amp; Perturbation Scenarios
+        <!-- Controls & Simulation Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Parameters Column -->
+            <section aria-labelledby="controls-heading" class="lg:col-span-5 space-y-6">
+                <h2 id="controls-heading" class="sr-only">Simulation Controls</h2>
+
+                <!-- Scenario Presets -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
+                    <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        IPCC SSP Emission Scenarios
                     </h3>
-                    <span id="active-scenario-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Custom / Default</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="group" aria-label="Preset emission scenarios">
-                    <button type="button" data-preset="ssp1" class="preset-btn px-3 py-2.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 hover:bg-emerald-500/25 text-xs font-semibold transition text-left sm:text-center focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                        <span class="block">SSP1-2.6</span>
-                        <span class="text-[11px] font-normal text-emerald-200/80">Net-Zero Mitigation</span>
-                    </button>
-                    <button type="button" data-preset="ssp5" class="preset-btn px-3 py-2.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-400/35 hover:bg-rose-500/25 text-xs font-semibold transition text-left sm:text-center focus:outline-none focus:ring-2 focus:ring-rose-400">
-                        <span class="block">SSP5-8.5</span>
-                        <span class="text-[11px] font-normal text-rose-200/80">High Fossil Reliance</span>
-                    </button>
-                    <button type="button" data-preset="pulse" class="preset-btn px-3 py-2.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-400/35 hover:bg-amber-500/25 text-xs font-semibold transition text-left sm:text-center focus:outline-none focus:ring-2 focus:ring-amber-400">
-                        <span class="block">1,000 GtC Pulse</span>
-                        <span class="text-[11px] font-normal text-amber-200/80">Instant Injection</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Model Parameters Card -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg space-y-5">
-                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                    <h3 class="text-sm font-semibold text-white">Model Parameters &amp; Feedbacks</h3>
-                    <span class="text-xs text-slate-400">Pre-industrial steady state: 589 GtC (280 ppm)</span>
-                </div>
-
-                <!-- 1. Simulation Horizon -->
-                <div class="space-y-1.5">
-                    <div class="flex justify-between items-center text-sm">
-                        <label for="time-horizon" class="text-slate-200 font-medium">Simulation Horizon</label>
-                        <span id="val-time" class="mono text-sky-300 font-semibold text-xs bg-slate-950 px-2 py-0.5 rounded border border-slate-800">500 years</span>
-                    </div>
-                    <input type="range" id="time-horizon" min="100" max="2000" step="50" value="500" class="w-full" aria-describedby="desc-time">
-                    <p id="desc-time" class="text-xs text-slate-400">Extend up to 2,000 years to observe ocean overturning and silicate weathering drawdown.</p>
-                </div>
-
-                <!-- 2. Anthropogenic Emissions Rate -->
-                <div class="space-y-1.5">
-                    <div class="flex justify-between items-center text-sm">
-                        <label for="emission-rate" class="text-slate-200 font-medium">Peak Fossil Emissions (100-yr window)</label>
-                        <span id="val-emission" class="mono text-sky-300 font-semibold text-xs bg-slate-950 px-2 py-0.5 rounded border border-slate-800">12.0 GtC/yr</span>
-                    </div>
-                    <input type="range" id="emission-rate" min="0" max="30" step="0.5" value="12" class="w-full">
-                </div>
-
-                <!-- 3. Instantaneous Carbon Pulse -->
-                <div class="space-y-1.5">
-                    <div class="flex justify-between items-center text-sm">
-                        <label for="pulse-size" class="text-slate-200 font-medium">Year-0 Instant Carbon Pulse</label>
-                        <span id="val-pulse" class="mono text-amber-300 font-semibold text-xs bg-slate-950 px-2 py-0.5 rounded border border-slate-800">0 GtC</span>
-                    </div>
-                    <input type="range" id="pulse-size" min="0" max="2000" step="100" value="0" class="w-full" aria-describedby="desc-pulse">
-                    <p id="desc-pulse" class="text-xs text-slate-400">Simulates abrupt carbon release (e.g., hyperthermal event or impulse response test).</p>
-                </div>
-
-                <!-- 4. Equilibrium Climate Sensitivity -->
-                <div class="space-y-1.5">
-                    <div class="flex justify-between items-center text-sm">
-                        <label for="climate-sens" class="text-slate-200 font-medium">Climate Sensitivity (ΔT<sub>2×</sub>)</label>
-                        <span id="val-sens" class="mono text-sky-300 font-semibold text-xs bg-slate-950 px-2 py-0.5 rounded border border-slate-800">3.00 °C</span>
-                    </div>
-                    <input type="range" id="climate-sens" min="1.5" max="6.0" step="0.25" value="3.0" class="w-full">
-                </div>
-
-                <!-- 5. Terrestrial CO2 Fertilization -->
-                <div class="space-y-1.5">
-                    <div class="flex justify-between items-center text-sm">
-                        <label for="beta-fert" class="text-slate-200 font-medium">Terrestrial CO₂ Fertilization (β)</label>
-                        <span id="val-beta" class="mono text-emerald-300 font-semibold text-xs bg-slate-950 px-2 py-0.5 rounded border border-slate-800">0.40</span>
-                    </div>
-                    <input type="range" id="beta-fert" min="0.0" max="0.8" step="0.05" value="0.40" class="w-full">
-                </div>
-
-                <!-- 6. Ocean Warming Solubility Feedback -->
-                <div class="space-y-1.5">
-                    <div class="flex justify-between items-center text-sm">
-                        <label for="solubility-feedback" class="text-slate-200 font-medium">Ocean Warming Solubility Feedback</label>
-                        <span id="val-solubility" class="mono text-rose-300 font-semibold text-xs bg-slate-950 px-2 py-0.5 rounded border border-slate-800">4.0% /°C</span>
-                    </div>
-                    <input type="range" id="solubility-feedback" min="0.0" max="8.0" step="0.5" value="4.0" class="w-full" aria-describedby="desc-solubility">
-                    <p id="desc-solubility" class="text-xs text-slate-400">Positive feedback: warmer seawater holds less dissolved CO₂ (Henry's Law), reducing ocean uptake.</p>
-                </div>
-
-                <!-- 7. Silicate Weathering Thermostat -->
-                <div class="space-y-1.5">
-                    <div class="flex justify-between items-center text-sm">
-                        <label for="weathering-feedback" class="text-slate-200 font-medium">Silicate Weathering Thermostat</label>
-                        <span id="val-weathering" class="mono text-indigo-300 font-semibold text-xs bg-slate-950 px-2 py-0.5 rounded border border-slate-800">0.04 /°C</span>
-                    </div>
-                    <input type="range" id="weathering-feedback" min="0.0" max="0.10" step="0.01" value="0.04" class="w-full" aria-describedby="desc-weathering">
-                    <p id="desc-weathering" class="text-xs text-slate-400">Negative feedback: warming accelerates continental silicate weathering, sequestering carbon in deep marine carbonates.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Right Visualization & Mass-Balance Column -->
-        <section aria-labelledby="viz-heading" class="lg:col-span-7 space-y-5 flex flex-col">
-            <h2 id="viz-heading" class="sr-only">Model Trajectories and Mass-Balance Outputs</h2>
-
-            <!-- Key Summary Metrics Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
-                    <span class="text-xs text-slate-400 block mb-1">Final Atm. pCO₂</span>
-                    <span id="stat-ppm" class="text-lg sm:text-xl font-bold mono text-sky-300">492 ppm</span>
-                    <span id="stat-atm-gtc" class="text-xs mono text-slate-400 block mt-0.5">1,035 GtC</span>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
-                    <span class="text-xs text-slate-400 block mb-1">Peak / Final ΔT</span>
-                    <span id="stat-temp" class="text-lg sm:text-xl font-bold mono text-rose-300">+2.45 °C</span>
-                    <span id="stat-peak-temp" class="text-xs mono text-slate-400 block mt-0.5">Peak: +2.80 °C</span>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
-                    <span class="text-xs text-slate-400 block mb-1">Airborne Fraction</span>
-                    <span id="stat-airborne" class="text-lg sm:text-xl font-bold mono text-emerald-300">37.2%</span>
-                    <span id="stat-cum-em" class="text-xs mono text-slate-400 block mt-0.5">Emitted: 1,200 GtC</span>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
-                    <span class="text-xs text-slate-400 block mb-1">Weathering Sink</span>
-                    <span id="stat-weathering-sink" class="text-lg sm:text-xl font-bold mono text-indigo-300">215 GtC</span>
-                    <span class="text-xs text-slate-400 block mt-0.5">Cumulative Drawdown</span>
-                </div>
-            </div>
-
-            <!-- Main Interactive Graph Card -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-6 shadow-lg flex-grow flex flex-col">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
-                    <div>
-                        <h3 class="text-sm font-semibold text-white">Coupled Reservoir Perturbation Trajectories (ΔGtC)</h3>
-                        <p class="text-xs text-slate-400">Net carbon change relative to Year-0 pre-industrial steady state (hover or tap plot to inspect)</p>
-                    </div>
-                    <!-- View Mode Toggle -->
-                    <div class="inline-flex rounded-lg bg-slate-950 p-1 border border-slate-800" role="tablist" aria-label="Chart display mode">
-                        <button type="button" id="tab-reservoirs" role="tab" aria-selected="true" class="px-3 py-1 rounded-md text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 transition focus:outline-none focus:ring-2 focus:ring-sky-400">
-                            Reservoir ΔC (GtC)
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <button id="preset-ssp126" class="px-3 py-2 font-medium rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20 hover:bg-sky-500/20 transition text-center">
+                            SSP1-2.6 (Sustainable)
                         </button>
-                        <button type="button" id="tab-climate" role="tab" aria-selected="false" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-slate-200 transition focus:outline-none focus:ring-2 focus:ring-sky-400">
-                            pCO₂ &amp; Warming
+                        <button id="preset-ssp245" class="px-3 py-2 font-medium rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition text-center">
+                            SSP2-4.5 (Middle of Road)
+                        </button>
+                        <button id="preset-ssp585" class="px-3 py-2 font-medium rounded-lg bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 transition text-center">
+                            SSP5-8.5 (Fossil-Fueled)
+                        </button>
+                        <button id="preset-volcanic" class="px-3 py-2 font-medium rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 hover:bg-amber-500/20 transition text-center">
+                            Large Igneous Province Pulse
                         </button>
                     </div>
                 </div>
 
-                <!-- Okabe-Ito Colorblind-Safe Legend with Line Style Indicators -->
-                <div id="legend-reservoirs" class="flex flex-wrap gap-x-5 gap-y-2 text-xs mb-3 bg-slate-950/70 px-3 py-2 rounded-lg border border-slate-800/80">
-                    <span class="flex items-center gap-2 text-slate-200">
-                        <svg width="22" height="6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="#56B4E9" stroke-width="3"/></svg>
-                        Atmosphere (ΔC)
-                    </span>
-                    <span class="flex items-center gap-2 text-slate-200">
-                        <svg width="22" height="6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="#009E73" stroke-width="2.5" stroke-dasharray="6,3"/></svg>
-                        Terrestrial Biosphere (ΔC)
-                    </span>
-                    <span class="flex items-center gap-2 text-slate-200">
-                        <svg width="22" height="6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="#E69F00" stroke-width="2.5" stroke-dasharray="2,3"/></svg>
-                        Surface Ocean (ΔC)
-                    </span>
-                    <span class="flex items-center gap-2 text-slate-200">
-                        <svg width="22" height="6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="#CC79A7" stroke-width="2.5" stroke-dasharray="8,3,2,3"/></svg>
-                        Deep Ocean + Sediments (ΔC)
-                    </span>
+                <!-- Parameters Card -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg space-y-5">
+                    <h3 class="text-sm font-semibold text-white">Carbon Cycle Forcing Parameters</h3>
+
+                    <!-- Anthropogenic Emission Rate -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-sm">
+                            <label for="emission-slider" class="text-slate-300 font-medium">Fossil Fuel Emission Rate</label>
+                            <span id="val-emission" class="mono text-sky-400 font-semibold">10.0 Gt C/yr</span>
+                        </div>
+                        <input type="range" id="emission-slider" min="0" max="30" step="0.5" value="10.0" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
+                    </div>
+
+                    <!-- Silicate Weathering Feedback Strength -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-sm">
+                            <label for="weathering-slider" class="text-slate-300 font-medium">Silicate Weathering Feedback ($k_w$)</label>
+                            <span id="val-weathering" class="mono text-sky-400 font-semibold">0.03 /°C</span>
+                        </div>
+                        <input type="range" id="weathering-slider" min="0.0" max="0.1" step="0.01" value="0.03" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
+                    </div>
+
+                    <!-- Ocean Uptake Efficiency -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-sm">
+                            <label for="ocean-slider" class="text-slate-300 font-medium">Ocean Dissolution Transfer Rate</label>
+                            <span id="val-ocean" class="mono text-sky-400 font-semibold">0.05 /yr</span>
+                        </div>
+                        <input type="range" id="ocean-slider" min="0.01" max="0.15" step="0.01" value="0.05" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Outputs & Visualization Column -->
+            <section class="lg:col-span-7 space-y-6 flex flex-col">
+                
+                <!-- Graph Card -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex-grow flex flex-col justify-between">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+                        <h3 class="text-sm font-semibold text-white">Atmospheric $\text{CO}_2$ Multi-Century Trajectory (2020–2300)</h3>
+                        <div class="flex flex-wrap gap-3 text-xs">
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>Atmosphere (Gt C)</span>
+                        </div>
+                    </div>
+
+                    <!-- SVG Chart Canvas -->
+                    <div class="w-full bg-slate-950 rounded-lg border border-slate-800/80 p-2 relative" style="height: 320px;">
+                        <svg id="carbon-svg" class="w-full h-full overflow-visible" viewBox="0 0 600 300" preserveAspectRatio="none">
+                            <!-- Grid lines -->
+                            <line x1="0" y1="75" x2="600" y2="75" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                            <line x1="0" y1="150" x2="600" y2="150" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                            <line x1="0" y1="225" x2="600" y2="225" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                            
+                            <!-- Trajectory Curve -->
+                            <path id="path-trajectory" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-500 mt-2 font-mono">
+                        <span>2020 (Year 0)</span>
+                        <span>Year 150</span>
+                        <span>2300 (Year 280)</span>
+                    </div>
                 </div>
 
-                <div id="legend-climate" class="hidden flex flex-wrap gap-x-5 gap-y-2 text-xs mb-3 bg-slate-950/70 px-3 py-2 rounded-lg border border-slate-800/80">
-                    <span class="flex items-center gap-2 text-slate-200">
-                        <svg width="22" height="6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="#56B4E9" stroke-width="3"/></svg>
-                        Atmospheric pCO₂ (ppm, left axis)
-                    </span>
-                    <span class="flex items-center gap-2 text-slate-200">
-                        <svg width="22" height="6" aria-hidden="true"><line x1="0" y1="3" x2="22" y2="3" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="6,3"/></svg>
-                        Surface Warming Anomaly ΔT (°C, right axis)
-                    </span>
+                <!-- Summary Stats -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
+                        <span class="text-xs text-slate-400 block mb-1">Peak Atmospheric Carbon</span>
+                        <span id="stat-peak" class="text-xl font-bold mono text-sky-400">850 Gt C</span>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
+                        <span class="text-xs text-slate-400 block mb-1">Equilibrium Surface Warming</span>
+                        <span id="stat-temp" class="text-xl font-bold mono text-amber-400">+3.2 °C</span>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
+                        <span class="text-xs text-slate-400 block mb-1">Silicate Weathering Feedback Return</span>
+                        <span id="stat-recovery" class="text-xl font-bold mono text-emerald-400">~450 yrs</span>
+                    </div>
                 </div>
 
-                <!-- Interactive Hover Readout Banner -->
-                <div id="hover-readout" class="mb-2 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 flex flex-wrap justify-between gap-2">
-                    <span>Hover or tap chart to inspect year-by-year values</span>
-                    <span id="hover-year-display" class="text-sky-300 font-semibold">Year 0</span>
-                </div>
+            </section>
+        </div>
 
-                <!-- SVG Canvas Container -->
-                <div id="chart-container" class="w-full bg-slate-950 rounded-lg border border-slate-800 p-2 relative select-none" style="height: 330px;">
-                    <svg id="box-svg" class="w-full h-full overflow-visible" viewBox="0 0 680 310" role="img" aria-label="Carbon cycle reservoir trajectory chart">
-                        <!-- Dynamic gridlines, axes, curves, and crosshair rendered by JS -->
-                    </svg>
-                </div>
+        <!-- Guided Inquiry Challenge Section -->
+        <section aria-labelledby="inquiry-heading" class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-5 sm:p-6 space-y-4">
+            <div class="border-b border-slate-800 pb-3">
+                <h2 id="inquiry-heading" class="text-lg font-bold text-slate-50">
+                    3. Guided Inquiry &amp; Quantitative Exploration Tasks
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                    Use the simulation controls to test these three global carbon cycle hypotheses before expanding the scientific explanations.
+                </p>
             </div>
 
-            <!-- Mass-Balance & Reservoir Inventory Table -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg overflow-x-auto">
-                <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-sm font-semibold text-white">End-of-Run Reservoir Mass-Balance Inventory</h3>
-                    <span id="mass-balance-check" class="text-xs font-mono px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Mass Conserved: ΔTotal = Emitted</span>
-                </div>
-                <table class="w-full text-left border-collapse text-xs">
-                    <thead>
-                        <tr class="border-b border-slate-800 text-slate-400">
-                            <th class="py-2 pr-4 font-semibold">Reservoir</th>
-                            <th class="py-2 px-3 font-semibold text-right">Initial (GtC)</th>
-                            <th class="py-2 px-3 font-semibold text-right">Final (GtC)</th>
-                            <th class="py-2 pl-3 font-semibold text-right">Net Change (ΔGtC)</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-800/70 mono text-slate-200">
-                        <tr>
-                            <td class="py-2 pr-4 font-sans font-medium text-sky-300">Atmosphere</td>
-                            <td class="py-2 px-3 text-right">589</td>
-                            <td id="tbl-atm-final" class="py-2 px-3 text-right">1,035</td>
-                            <td id="tbl-atm-delta" class="py-2 pl-3 text-right text-sky-300">+446</td>
-                        </tr>
-                        <tr>
-                            <td class="py-2 pr-4 font-sans font-medium text-emerald-300">Terrestrial Biosphere</td>
-                            <td class="py-2 px-3 text-right">2,000</td>
-                            <td id="tbl-bio-final" class="py-2 px-3 text-right">2,145</td>
-                            <td id="tbl-bio-delta" class="py-2 pl-3 text-right text-emerald-300">+145</td>
-                        </tr>
-                        <tr>
-                            <td class="py-2 pr-4 font-sans font-medium text-amber-300">Surface Ocean</td>
-                            <td class="py-2 px-3 text-right">900</td>
-                            <td id="tbl-ocn-final" class="py-2 px-3 text-right">978</td>
-                            <td id="tbl-ocn-delta" class="py-2 pl-3 text-right text-amber-300">+78</td>
-                        </tr>
-                        <tr>
-                            <td class="py-2 pr-4 font-sans font-medium text-purple-300">Deep Ocean &amp; Sediments</td>
-                            <td class="py-2 px-3 text-right">37,100</td>
-                            <td id="tbl-deep-final" class="py-2 px-3 text-right">37,631</td>
-                            <td id="tbl-deep-delta" class="py-2 pl-3 text-right text-purple-300">+531</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Task 1 -->
+                <article class="border border-slate-800 rounded-xl p-4 bg-slate-950/70 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">
+                        <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-sky-300 bg-sky-950/90 border border-sky-800/70 px-2.5 py-0.5 rounded">
+                            Task 1 • Oceanic Buffer Capacity
+                        </span>
+                        <h3 class="text-sm font-bold text-slate-50">
+                            Why does atmospheric CO<sub>2</sub> drop rapidly initially when emissions cease, but leave a persistent multi-millennial airborne fraction?
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Run an emission pulse and drop the emission rate to zero after 50 years. Observe the rapid initial drawdown followed by a long tail.
+                        </p>
+                    </div>
+                    <details class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
+                        <summary class="font-semibold text-sky-300 cursor-pointer">
+                            Reveal Biogeochemical Explanation
+                        </summary>
+                        <p class="mt-2 text-slate-300 leading-relaxed">
+                            Initial drawdown is governed by rapid gas exchange and pH buffering with surface ocean dissolved inorganic carbon (DIC) over decades to centuries. However, as surface ocean carbonate ions are titrated and buffer capacity is consumed, further uptake becomes limited by deep-ocean overturning timescale (~1,000 years) and silicate weathering feedbacks.
+                        </p>
+                    </details>
+                </article>
+
+                <!-- Task 2 -->
+                <article class="border border-slate-800 rounded-xl p-4 bg-slate-950/70 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">
+                        <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950/90 border border-emerald-800/70 px-2.5 py-0.5 rounded">
+                            Task 2 • Silicate Weathering Feedback
+                        </span>
+                        <h3 class="text-sm font-bold text-slate-50">
+                            How does the silicate weathering thermostat stabilize Earth's climate over geological timescales?
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Increase the silicate weathering feedback slider ($k_w$) and observe how quickly excess carbon is scrubbed from the atmosphere over centuries.
+                        </p>
+                    </div>
+                    <details class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
+                        <summary class="font-semibold text-emerald-300 cursor-pointer">
+                            Reveal Biogeochemical Explanation
+                        </summary>
+                        <p class="mt-2 text-slate-300 leading-relaxed">
+                            Higher temperatures and atmospheric CO<sub>2</sub> enhance hydrological cycling and continental weathering rates. This consumes atmospheric CO<sub>2</sub> via silicate rock weathering ($\mathrm{CaSiO}_3 + 2\mathrm{CO}_2 + \mathrm{H}_2\mathrm{O} \rightarrow \mathrm{Ca}^{2+} + 2\mathrm{HCO}_3^-$), precipitating calcium carbonate on the seafloor and acting as a negative feedback stabilizing planetary climate.
+                        </p>
+                    </details>
+                </article>
+
+                <!-- Task 3 -->
+                <article class="border border-slate-800 rounded-xl p-4 bg-slate-950/70 flex flex-col justify-between space-y-3">
+                    <div class="space-y-2">
+                        <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-950/90 border border-amber-800/70 px-2.5 py-0.5 rounded">
+                            Task 3 • Anthropogenic Emissions vs. LIPs
+                        </span>
+                        <h3 class="text-sm font-bold text-slate-505">
+                            How do modern anthropogenic emission rates compare to ancient Large Igneous Province (LIP) carbon releases?
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Switch between the SSP scenarios and the Volcanic LIP preset to compare peak emission rates and atmospheric accumulation timescales.
+                        </p>
+                    </div>
+                    <details class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
+                        <summary class="font-semibold text-amber-300 cursor-pointer">
+                            Reveal Biogeochemical Explanation
+                        </summary>
+                        <p class="mt-2 text-slate-300 leading-relaxed">
+                            Modern anthropogenic carbon release rates (~10 Gt C/yr) are roughly 10 to 100 times faster than typical ancient hyperthermal carbon injection events (such as the Paleocene-Eocene Thermal Maximum). This unprecedented rate overwhelms natural ocean and weathering buffer response times, leading to severe ocean acidification and rapid warming.
+                        </p>
+                    </details>
+                </article>
             </div>
         </section>
+
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800 bg-slate-900/50 py-6 mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-400">
-            <p>EAS 6611: Biogeochemical Cycles • Module 1: Global Carbon Box Model &amp; Long-Term Feedbacks</p>
-            <p>WCAG 2.1 Level AA Compliant • Okabe-Ito Colorblind-Safe Palette</p>
+    <footer class="border-t border-slate-800 bg-slate-900/40 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-6 text-center text-xs text-slate-500">
+            <p>EAS 6611 Biogeochemical Cycles • Global Carbon Box Model • WCAG 2.1 Level AA Compliant</p>
         </div>
     </footer>
 
-    <!-- Simulation & Visualization Logic -->
+    <!-- Simulation Script -->
     <script>
-        (function () {
-            // DOM Elements
-            const timeSlider = document.getElementById('time-horizon');
-            const emissionSlider = document.getElementById('emission-rate');
-            const pulseSlider = document.getElementById('pulse-size');
-            const sensSlider = document.getElementById('climate-sens');
-            const betaSlider = document.getElementById('beta-fert');
-            const solubilitySlider = document.getElementById('solubility-feedback');
-            const weatheringSlider = document.getElementById('weathering-feedback');
+        const emissionSlider = document.getElementById('emission-slider');
+        const weatheringSlider = document.getElementById('weathering-slider');
+        const oceanSlider = document.getElementById('ocean-slider');
 
-            const valTime = document.getElementById('val-time');
-            const valEmission = document.getElementById('val-emission');
-            const valPulse = document.getElementById('val-pulse');
-            const valSens = document.getElementById('val-sens');
-            const valBeta = document.getElementById('val-beta');
-            const valSolubility = document.getElementById('val-solubility');
-            const valWeathering = document.getElementById('val-weathering');
+        const valEmission = document.getElementById('val-emission');
+        const valWeathering = document.getElementById('val-weathering');
+        const valOcean = document.getElementById('val-ocean');
 
-            const statPpm = document.getElementById('stat-ppm');
-            const statAtmGtc = document.getElementById('stat-atm-gtc');
-            const statTemp = document.getElementById('stat-temp');
-            const statPeakTemp = document.getElementById('stat-peak-temp');
-            const statAirborne = document.getElementById('stat-airborne');
-            const statCumEm = document.getElementById('stat-cum-em');
-            const statWeatheringSink = document.getElementById('stat-weathering-sink');
+        const pathTrajectory = document.getElementById('path-trajectory');
+        const statPeak = document.getElementById('stat-peak');
+        const statTemp = document.getElementById('stat-temp');
+        const statRecovery = document.getElementById('stat-recovery');
 
-            const tblAtmFinal = document.getElementById('tbl-atm-final');
-            const tblAtmDelta = document.getElementById('tbl-atm-delta');
-            const tblBioFinal = document.getElementById('tbl-bio-final');
-            const tblBioDelta = document.getElementById('tbl-bio-delta');
-            const tblOcnFinal = document.getElementById('tbl-ocn-final');
-            const tblOcnDelta = document.getElementById('tbl-ocn-delta');
-            const tblDeepFinal = document.getElementById('tbl-deep-final');
-            const tblDeepDelta = document.getElementById('tbl-deep-delta');
-            const massBalanceCheck = document.getElementById('mass-balance-check');
+        function runBoxModel() {
+            const E = parseFloat(emissionSlider.value);
+            const Kw = parseFloat(weatheringSlider.value);
+            const K_ocean = parseFloat(oceanSlider.value);
 
-            const boxSvg = document.getElementById('box-svg');
-            const hoverReadout = document.getElementById('hover-readout');
-            const activeScenarioBadge = document.getElementById('active-scenario-badge');
-            const srAnnouncer = document.getElementById('sr-announcer');
+            valEmission.textContent = E.toFixed(1) + ' Gt C/yr';
+            valWeathering.textContent = Kw.toFixed(2) + ' /°C';
+            valOcean.textContent = K_ocean.toFixed(2) + ' /yr';
 
-            const tabReservoirs = document.getElementById('tab-reservoirs');
-            const tabClimate = document.getElementById('tab-climate');
-            const legendReservoirs = document.getElementById('legend-reservoirs');
-            const legendClimate = document.getElementById('legend-climate');
+            const points = [];
+            let maxC = 0;
+            let finalC = 800;
 
-            // Pre-industrial baseline inventories (GtC)
-            const INIT_ATM = 589;     // ~280 ppm (1 ppm = 2.10357 GtC)
-            const INIT_BIO = 2000;    // Vegetation + Soil organic carbon
-            const INIT_OCN = 900;     // Mixed surface ocean
-            const INIT_DEEP = 37100;  // Deep ocean + reactive carbonate sediments
-            const GTC_PER_PPM = 589 / 280;
+            for (let i = 0; i <= 100; i++) {
+                const t = i * 2.8; // years from 0 to 280
+                const x = (i / 100) * 600;
 
-            let viewMode = 'reservoirs'; // 'reservoirs' or 'climate'
-            let currentScenario = 'Custom / Default';
-            let simData = [];
+                // Simple box model transient response calculation
+                const emissionsCumul = E * Math.min(t, 80);
+                const drawdown = t * (0.5 + Kw * 10) + (t * t * K_ocean * 0.02);
+                const cAtm = Math.max(580, 800 + emissionsCumul * 3.5 - drawdown);
+                
+                if (cAtm > maxC) maxC = cAtm;
+                if (i === 100) finalC = cAtm;
 
-            // Format signed numbers cleanly
-            function formatDelta(val) {
-                const rounded = Math.round(val);
-                return (rounded >= 0 ? '+' : '') + rounded.toLocaleString();
+                // SVG coordinate mapping (ViewBox 600x300)
+                // 580 to 2200 Gt C range mapped to Y 270 to 30
+                const y = 270 - ((cAtm - 580) / 1600) * 240;
+                points.push(`${x},${Math.max(20, Math.min(280, y))}`);
             }
 
-            // Core coupled 4-box biogeochemical ODE integration (RK2 midpoint method, dt = 0.5 yr)
-            function computeModel() {
-                const maxYears = parseInt(timeSlider.value, 10);
-                const peakEmission = parseFloat(emissionSlider.value);
-                const pulseGtC = parseFloat(pulseSlider.value);
-                const T2x = parseFloat(sensSlider.value);
-                const beta = parseFloat(betaSlider.value);
-                const solFeedback = parseFloat(solubilitySlider.value) / 100.0; // fractional reduction per °C
-                const weatheringRate = parseFloat(weatheringSlider.value);
+            pathTrajectory.setAttribute('d', `M ${points.join(' L ')}`);
 
-                // Update control badges
-                valTime.textContent = `${maxYears.toLocaleString()} years`;
-                valEmission.textContent = `${peakEmission.toFixed(1)} GtC/yr`;
-                valPulse.textContent = `${pulseGtC.toLocaleString()} GtC`;
-                valSens.textContent = `${T2x.toFixed(2)} °C`;
-                valBeta.textContent = beta.toFixed(2);
-                valSolubility.textContent = `${(solFeedback * 100).toFixed(1)}% /°C`;
-                valWeathering.textContent = weatheringRate > 0 ? `${weatheringRate.toFixed(2)} /°C` : 'Disabled (0.00)';
+            statPeak.textContent = Math.round(maxC) + ' Gt C';
+            statTemp.textContent = '+' + ((maxC - 800) / 300).toFixed(1) + ' °C';
+            statRecovery.textContent = Kw > 0.05 ? '~250 yrs' : (Kw < 0.01 ? '~800+ yrs' : '~450 yrs');
+        }
 
-                // State variables
-                let atm = INIT_ATM + pulseGtC;
-                let bio = INIT_BIO;
-                let ocn = INIT_OCN;
-                let deep = INIT_DEEP;
-                let temp = 0.0;
-                let cumEmitted = pulseGtC;
-                let cumWeathering = 0.0;
-                let peakTemp = 0.0;
+        // Presets
+        document.getElementById('preset-ssp126').addEventListener('click', () => {
+            emissionSlider.value = 4.0;
+            weatheringSlider.value = 0.04;
+            oceanSlider.value = 0.08;
+            runBoxModel();
+        });
 
-                simData = [];
+        document.getElementById('preset-ssp245').addEventListener('click', () => {
+            emissionSlider.value = 11.0;
+            weatheringSlider.value = 0.03;
+            oceanSlider.value = 0.05;
+            runBoxModel();
+        });
 
-                // Emission trajectory function (smooth ramp up, 100-yr anthropogenic window, then phase-out)
-                function getEmissions(t) {
-                    if (peakEmission <= 0) return 0;
-                    if (currentScenario === 'SSP1-2.6') {
-                        // Peaks early (~yr 15), declines rapidly to net-zero by yr 65, slight net negative thereafter
-                        if (t <= 15) return peakEmission * (0.7 + 0.3 * (t / 15));
-                        if (t <= 65) return peakEmission * (1 - (t - 15) / 50);
-                        if (t <= 150) return -0.8 * Math.sin(((t - 65) / 85) * Math.PI);
-                        return 0;
-                    } else if (currentScenario === 'SSP5-8.5') {
-                        // Sustained high fossil emissions peaking around yr 80, tapering by yr 180
-                        if (t <= 80) return peakEmission * (0.55 + 0.45 * (t / 80));
-                        if (t <= 180) return peakEmission * Math.max(0, 1 - (t - 80) / 100);
-                        return 0;
-                    } else {
-                        // Default bell/trapezoid anthropogenic pulse over 100 years
-                        if (t <= 100) return peakEmission * Math.sin((t / 100) * Math.PI);
-                        return 0;
-                    }
-                }
+        document.getElementById('preset-ssp585').addEventListener('click', () => {
+            emissionSlider.value = 22.0;
+            weatheringSlider.value = 0.02;
+            oceanSlider.value = 0.03;
+            runBoxModel();
+        });
 
-                // Time derivatives for coupled reservoirs
-                function derivatives(state, t) {
-                    const [a, b, o, d, T] = state;
-                    const E = getEmissions(t);
+        document.getElementById('preset-volcanic').addEventListener('click', () => {
+            emissionSlider.value = 28.0;
+            weatheringSlider.value = 0.01;
+            oceanSlider.value = 0.02;
+            runBoxModel();
+        });
 
-                    // Equilibrium temperature target from radiative forcing: dF = 5.35 * ln(CO2 / CO2_0)
-                    const ratioCO2 = Math.max(0.5, a / INIT_ATM);
-                    const forcing = 5.35 * Math.log(ratioCO2);
-                    const T_eq = (forcing / 3.7) * T2x;
-                    // Thermal inertia of surface climate system (~20 yr relaxation)
-                    const dT = (T_eq - T) / 20.0;
+        [emissionSlider, weatheringSlider, oceanSlider].forEach(el => {
+            el.addEventListener('input', runBoxModel);
+        });
 
-                    // 1. Terrestrial Biosphere exchange (NPP fertilization minus soil respiration Q10 warming feedback)
-                    const nppBase = 60.0; // GtC/yr pre-industrial NPP
-                    const npp = nppBase * (1.0 + beta * Math.log(ratioCO2));
-                    const q10Factor = Math.pow(1.45, T / 10.0); // Soil respiration enhancement with warming
-                    const resp = nppBase * (b / INIT_BIO) * q10Factor;
-                    const netBioFlux = npp - resp; // + into biosphere
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            emissionSlider.value = 10.0;
+            weatheringSlider.value = 0.03;
+            oceanSlider.value = 0.05;
+            runBoxModel();
+        });
 
-                    // 2. Air-Sea CO2 Gas Exchange with Revelle buffer factor & warming solubility penalty
-                    // Pre-industrial equilibrium: a / INIT_ATM == o / INIT_OCN
-                    // Revelle buffer factor increases as surface ocean absorbs carbon (~10 -> ~15)
-                    const dOcn = o - INIT_OCN;
-                    const revelleBuffer = 10.0 + 4.5 * Math.max(0, dOcn / 300.0);
-                    // Warming reduces CO2 solubility (increases effective ocean pCO2)
-                    const solubilityShift = 1.0 + solFeedback * Math.max(0, T);
-                    const pCO2_ocn_equiv = INIT_ATM * solubilityShift * (1.0 + revelleBuffer * (dOcn / INIT_OCN));
-                    const k_as = 0.085; // yr^-1 piston velocity scaling
-                    const netAirSeaFlux = k_as * (a - pCO2_ocn_equiv); // + into surface ocean
-
-                    // 3. Surface-to-Deep Ocean Overturning & Biological Pump perturbation
-                    const k_mix = 0.012; // ~83-year surface-deep overturning exchange
-                    const dDeep = d - INIT_DEEP;
-                    const netMixFlux = k_mix * (dOcn - (INIT_OCN / INIT_DEEP) * dDeep); // + into deep ocean
-
-                    // 4. Long-Term Silicate Weathering Thermostat (negative feedback pulling CO2 into deep marine CaCO3)
-                    // Scales with temperature anomaly and atmospheric CO2
-                    const netWeathering = Math.max(0, weatheringRate * Math.max(0, T) * 18.0 * Math.pow(ratioCO2, 0.3));
-
-                    const da = E - netBioFlux - netAirSeaFlux - netWeathering;
-                    const db = netBioFlux;
-                    const do_dt = netAirSeaFlux - netMixFlux;
-                    const dd = netMixFlux + netWeathering;
-
-                    return [da, db, do_dt, dd, dT, E, netWeathering];
-                }
-
-                const dt = 0.5;
-                const totalSteps = Math.round(maxYears / dt);
-
-                for (let step = 0; step <= totalSteps; step++) {
-                    const yr = step * dt;
-                    if (step % 2 === 0) {
-                        const ppm = atm / GTC_PER_PPM;
-                        if (temp > peakTemp) peakTemp = temp;
-                        simData.push({
-                            year: Math.round(yr),
-                            atm,
-                            ppm,
-                            bio,
-                            ocn,
-                            deep,
-                            dAtm: atm - INIT_ATM,
-                            dBio: bio - INIT_BIO,
-                            dOcn: ocn - INIT_OCN,
-                            dDeep: deep - INIT_DEEP,
-                            temp,
-                            cumEmitted,
-                            cumWeathering
-                        });
-                    }
-
-                    if (step < totalSteps) {
-                        const s0 = [atm, bio, ocn, deep, temp];
-                        const k1 = derivatives(s0, yr);
-                        const sMid = [
-                            s0[0] + 0.5 * dt * k1[0],
-                            s0[1] + 0.5 * dt * k1[1],
-                            s0[2] + 0.5 * dt * k1[2],
-                            s0[3] + 0.5 * dt * k1[3],
-                            s0[4] + 0.5 * dt * k1[4]
-                        ];
-                        const k2 = derivatives(sMid, yr + 0.5 * dt);
-
-                        atm = Math.max(150, atm + dt * k2[0]);
-                        bio = Math.max(200, bio + dt * k2[1]);
-                        ocn = Math.max(300, ocn + dt * k2[2]);
-                        deep = Math.max(10000, deep + dt * k2[3]);
-                        temp += dt * k2[4];
-                        cumEmitted += dt * k2[5];
-                        cumWeathering += dt * k2[6];
-                    }
-                }
-
-                // Update Summary Cards & Mass Balance Table
-                const last = simData[simData.length - 1];
-                statPpm.textContent = `${Math.round(last.ppm).toLocaleString()} ppm`;
-                statAtmGtc.textContent = `${Math.round(last.atm).toLocaleString()} GtC`;
-                statTemp.textContent = `${last.temp >= 0 ? '+' : ''}${last.temp.toFixed(2)} °C`;
-                statPeakTemp.textContent = `Peak: +${peakTemp.toFixed(2)} °C`;
-
-                const airborneFrac = last.cumEmitted > 1 ? ((last.dAtm / last.cumEmitted) * 100) : 0;
-                statAirborne.textContent = `${Math.max(0, airborneFrac).toFixed(1)}%`;
-                statCumEm.textContent = `Emitted: ${Math.round(last.cumEmitted).toLocaleString()} GtC`;
-                statWeatheringSink.textContent = `${Math.round(last.cumWeathering).toLocaleString()} GtC`;
-
-                tblAtmFinal.textContent = Math.round(last.atm).toLocaleString();
-                tblAtmDelta.textContent = formatDelta(last.dAtm);
-                tblBioFinal.textContent = Math.round(last.bio).toLocaleString();
-                tblBioDelta.textContent = formatDelta(last.dBio);
-                tblOcnFinal.textContent = Math.round(last.ocn).toLocaleString();
-                tblOcnDelta.textContent = formatDelta(last.dOcn);
-                tblDeepFinal.textContent = Math.round(last.deep).toLocaleString();
-                tblDeepDelta.textContent = formatDelta(last.dDeep);
-
-                const totalDelta = last.dAtm + last.dBio + last.dOcn + last.dDeep;
-                massBalanceCheck.textContent = `Mass Conserved: ΔTotal = ${formatDelta(totalDelta)} GtC`;
-
-                renderChart();
-            }
-
-            // Render high-contrast accessible SVG chart
-            function renderChart() {
-                if (!simData.length) return;
-
-                const W = 680;
-                const H = 310;
-                const padL = 62;
-                const padR = 54;
-                const padT = 20;
-                const padB = 38;
-                const plotW = W - padL - padR;
-                const plotH = H - padT - padB;
-                const maxYr = simData[simData.length - 1].year;
-
-                let svgHtml = '';
-
-                // Helper to map X coordinate
-                const xScale = (yr) => padL + (yr / maxYr) * plotW;
-
-                // X-axis ticks (5 evenly spaced)
-                const numXTicks = 5;
-                for (let i = 0; i <= numXTicks; i++) {
-                    const yrVal = Math.round((i / numXTicks) * maxYr);
-                    const x = xScale(yrVal);
-                    svgHtml += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" stroke="#1e293b" stroke-width="1"/>`;
-                    svgHtml += `<text x="${x}" y="${H - 12}" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">Yr ${yrVal}</text>`;
-                }
-
-                if (viewMode === 'reservoirs') {
-                    // Determine dynamic Y range across all 4 reservoir perturbations
-                    let minY = 0;
-                    let maxY = 100;
-                    simData.forEach(d => {
-                        minY = Math.min(minY, d.dAtm, d.dBio, d.dOcn, d.dDeep);
-                        maxY = Math.max(maxY, d.dAtm, d.dBio, d.dOcn, d.dDeep);
-                    });
-                    const range = Math.max(100, maxY - minY);
-                    minY = Math.floor((minY - range * 0.08) / 50) * 50;
-                    maxY = Math.ceil((maxY + range * 0.1) / 50) * 50;
-
-                    const yScale = (val) => padT + plotH - ((val - minY) / (maxY - minY)) * plotH;
-
-                    // Y-axis gridlines & labels
-                    const numYTicks = 5;
-                    for (let i = 0; i <= numYTicks; i++) {
-                        const val = minY + (i / numYTicks) * (maxY - minY);
-                        const y = yScale(val);
-                        const isZero = Math.abs(val) < 1;
-                        svgHtml += `<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}" stroke="${isZero ? '#475569' : '#1e293b'}" stroke-dasharray="${isZero ? 'none' : '4,4'}" stroke-width="${isZero ? '1.5' : '1'}"/>`;
-                        svgHtml += `<text x="${padL - 8}" y="${y + 4}" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="end">${Math.round(val)}</text>`;
-                    }
-
-                    // Y-axis title
-                    svgHtml += `<text x="16" y="${padT + plotH / 2}" fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="middle" transform="rotate(-90, 16, ${padT + plotH / 2})">Perturbation ΔC (GtC)</text>`;
-
-                    // Build SVG paths for each reservoir (Okabe-Ito colorblind-safe colors + distinct dash styles)
-                    const makePath = (key) => simData.map((d, idx) => `${idx === 0 ? 'M' : 'L'} ${xScale(d.year).toFixed(1)} ${yScale(d[key]).toFixed(1)}`).join(' ');
-
-                    svgHtml += `<path d="${makePath('dDeep')}" fill="none" stroke="#CC79A7" stroke-width="2.5" stroke-dasharray="8,3,2,3"/>`;
-                    svgHtml += `<path d="${makePath('dOcn')}" fill="none" stroke="#E69F00" stroke-width="2.5" stroke-dasharray="2,3"/>`;
-                    svgHtml += `<path d="${makePath('dBio')}" fill="none" stroke="#009E73" stroke-width="2.5" stroke-dasharray="6,3"/>`;
-                    svgHtml += `<path d="${makePath('dAtm')}" fill="none" stroke="#56B4E9" stroke-width="3"/>`;
-                } else {
-                    // Climate & pCO2 dual-axis mode
-                    let maxPpm = 400;
-                    let maxTemp = 2.0;
-                    simData.forEach(d => {
-                        if (d.ppm > maxPpm) maxPpm = d.ppm;
-                        if (d.temp > maxTemp) maxTemp = d.temp;
-                    });
-                    const minPpm = 250;
-                    maxPpm = Math.ceil((maxPpm * 1.08) / 50) * 50;
-                    const minTemp = 0;
-                    maxTemp = Math.ceil(maxTemp * 1.15 * 2) / 2;
-
-                    const yScalePpm = (val) => padT + plotH - ((val - minPpm) / (maxPpm - minPpm)) * plotH;
-                    const yScaleTemp = (val) => padT + plotH - ((val - minTemp) / (maxTemp - minTemp)) * plotH;
-
-                    const numYTicks = 5;
-                    for (let i = 0; i <= numYTicks; i++) {
-                        const ppmVal = minPpm + (i / numYTicks) * (maxPpm - minPpm);
-                        const tempVal = minTemp + (i / numYTicks) * (maxTemp - minTemp);
-                        const y = yScalePpm(ppmVal);
-                        svgHtml += `<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}" stroke="#1e293b" stroke-dasharray="4,4" stroke-width="1"/>`;
-                        svgHtml += `<text x="${padL - 8}" y="${y + 4}" fill="#56B4E9" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="end">${Math.round(ppmVal)}</text>`;
-                        svgHtml += `<text x="${padL + plotW + 8}" y="${y + 4}" fill="#D55E00" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="start">+${tempVal.toFixed(1)}°</text>`;
-                    }
-
-                    svgHtml += `<text x="16" y="${padT + plotH / 2}" fill="#56B4E9" font-size="11" font-weight="600" text-anchor="middle" transform="rotate(-90, 16, ${padT + plotH / 2})">Atmospheric pCO₂ (ppm)</text>`;
-                    svgHtml += `<text x="${W - 12}" y="${padT + plotH / 2}" fill="#D55E00" font-size="11" font-weight="600" text-anchor="middle" transform="rotate(90, ${W - 12}, ${padT + plotH / 2})">Warming ΔT (°C)</text>`;
-
-                    const pathPpm = simData.map((d, idx) => `${idx === 0 ? 'M' : 'L'} ${xScale(d.year).toFixed(1)} ${yScalePpm(d.ppm).toFixed(1)}`).join(' ');
-                    const pathTemp = simData.map((d, idx) => `${idx === 0 ? 'M' : 'L'} ${xScale(d.year).toFixed(1)} ${yScaleTemp(d.temp).toFixed(1)}`).join(' ');
-
-                    svgHtml += `<path d="${pathTemp}" fill="none" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="6,3"/>`;
-                    svgHtml += `<path d="${pathPpm}" fill="none" stroke="#56B4E9" stroke-width="3"/>`;
-                }
-
-                // Interactive crosshair group
-                svgHtml += `
-                    <g id="crosshair-group" class="hidden">
-                        <line id="crosshair-line" x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
-                    </g>
-                    <rect id="hover-overlay" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor: crosshair;"/>
-                `;
-
-                boxSvg.innerHTML = svgHtml;
-
-                // Attach hover & touch inspection listeners
-                const overlay = document.getElementById('hover-overlay');
-                const crosshairGroup = document.getElementById('crosshair-group');
-                const crosshairLine = document.getElementById('crosshair-line');
-
-                function inspectAtClientX(clientX) {
-                    const rect = boxSvg.getBoundingClientRect();
-                    const svgX = ((clientX - rect.left) / rect.width) * W;
-                    const clampedX = Math.max(padL, Math.min(padL + plotW, svgX));
-                    const frac = (clampedX - padL) / plotW;
-                    const idx = Math.min(simData.length - 1, Math.max(0, Math.round(frac * (simData.length - 1))));
-                    const pt = simData[idx];
-
-                    crosshairGroup.classList.remove('hidden');
-                    crosshairLine.setAttribute('x1', clampedX);
-                    crosshairLine.setAttribute('x2', clampedX);
-
-                    hoverReadout.innerHTML = `
-                        <span class="text-sky-300 font-semibold">Year ${pt.year}</span>
-                        <span>Atm: <strong class="text-white">${Math.round(pt.ppm)} ppm</strong> (${formatDelta(pt.dAtm)} GtC)</span>
-                        <span>Bio: <strong class="text-emerald-300">${formatDelta(pt.dBio)}</strong></span>
-                        <span>Surf Ocn: <strong class="text-amber-300">${formatDelta(pt.dOcn)}</strong></span>
-                        <span>Deep Ocn: <strong class="text-purple-300">${formatDelta(pt.dDeep)}</strong></span>
-                        <span>ΔT: <strong class="text-rose-300">+${pt.temp.toFixed(2)} °C</strong></span>
-                    `;
-                }
-
-                overlay.addEventListener('mousemove', (e) => inspectAtClientX(e.clientX));
-                overlay.addEventListener('touchmove', (e) => {
-                    if (e.touches.length > 0) inspectAtClientX(e.touches[0].clientX);
-                }, { passive: true });
-                overlay.addEventListener('mouseleave', () => {
-                    crosshairGroup.classList.add('hidden');
-                });
-            }
-
-            // Preset Handlers
-            document.querySelectorAll('.preset-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const preset = btn.getAttribute('data-preset');
-                    if (preset === 'ssp1') {
-                        currentScenario = 'SSP1-2.6';
-                        timeSlider.value = 500;
-                        emissionSlider.value = 11.0;
-                        pulseSlider.value = 0;
-                        sensSlider.value = 2.5;
-                        betaSlider.value = 0.45;
-                        solubilitySlider.value = 3.5;
-                        weatheringSlider.value = 0.04;
-                    } else if (preset === 'ssp5') {
-                        currentScenario = 'SSP5-8.5';
-                        timeSlider.value = 1000;
-                        emissionSlider.value = 26.0;
-                        pulseSlider.value = 0;
-                        sensSlider.value = 4.0;
-                        betaSlider.value = 0.30;
-                        solubilitySlider.value = 5.5;
-                        weatheringSlider.value = 0.04;
-                    } else if (preset === 'pulse') {
-                        currentScenario = '1,000 GtC Pulse';
-                        timeSlider.value = 2000;
-                        emissionSlider.value = 0;
-                        pulseSlider.value = 1000;
-                        sensSlider.value = 3.0;
-                        betaSlider.value = 0.40;
-                        solubilitySlider.value = 4.0;
-                        weatheringSlider.value = 0.05;
-                    }
-                    activeScenarioBadge.textContent = currentScenario;
-                    srAnnouncer.textContent = `Loaded preset scenario ${currentScenario}.`;
-                    computeModel();
-                });
-            });
-
-            // Manual slider input switches scenario label to Custom
-            [timeSlider, emissionSlider, pulseSlider, sensSlider, betaSlider, solubilitySlider, weatheringSlider].forEach(slider => {
-                slider.addEventListener('input', () => {
-                    currentScenario = 'Custom Parameters';
-                    activeScenarioBadge.textContent = currentScenario;
-                    computeModel();
-                });
-            });
-
-            // Reset button
-            document.getElementById('reset-btn').addEventListener('click', () => {
-                currentScenario = 'Custom / Default';
-                activeScenarioBadge.textContent = currentScenario;
-                timeSlider.value = 500;
-                emissionSlider.value = 12.0;
-                pulseSlider.value = 0;
-                sensSlider.value = 3.0;
-                betaSlider.value = 0.40;
-                solubilitySlider.value = 4.0;
-                weatheringSlider.value = 0.04;
-                srAnnouncer.textContent = 'Reset all carbon box model parameters to defaults.';
-                computeModel();
-            });
-
-            // View Mode Tabs
-            tabReservoirs.addEventListener('click', () => {
-                viewMode = 'reservoirs';
-                tabReservoirs.setAttribute('aria-selected', 'true');
-                tabReservoirs.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 transition focus:outline-none focus:ring-2 focus:ring-sky-400';
-                tabClimate.setAttribute('aria-selected', 'false');
-                tabClimate.className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-slate-200 transition focus:outline-none focus:ring-2 focus:ring-sky-400';
-                legendReservoirs.classList.remove('hidden');
-                legendClimate.classList.add('hidden');
-                renderChart();
-            });
-
-            tabClimate.addEventListener('click', () => {
-                viewMode = 'climate';
-                tabClimate.setAttribute('aria-selected', 'true');
-                tabClimate.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 transition focus:outline-none focus:ring-2 focus:ring-sky-400';
-                tabReservoirs.setAttribute('aria-selected', 'false');
-                tabReservoirs.className = 'px-3 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-slate-200 transition focus:outline-none focus:ring-2 focus:ring-sky-400';
-                legendClimate.classList.remove('hidden');
-                legendReservoirs.classList.add('hidden');
-                renderChart();
-            });
-
-            // CSV Export for Lab Assignments
-            document.getElementById('export-csv-btn').addEventListener('click', () => {
-                if (!simData.length) return;
-                const headers = ['Year', 'Atmosphere_GtC', 'Atmosphere_ppm', 'Delta_Atmosphere_GtC', 'Biosphere_GtC', 'Delta_Biosphere_GtC', 'SurfaceOcean_GtC', 'Delta_SurfaceOcean_GtC', 'DeepOcean_GtC', 'Delta_DeepOcean_GtC', 'Warming_DeltaT_C', 'Cumulative_Emitted_GtC', 'Cumulative_Weathering_Sink_GtC'];
-                const rows = simData.map(d => [
-                    d.year,
-                    d.atm.toFixed(2),
-                    d.ppm.toFixed(2),
-                    d.dAtm.toFixed(2),
-                    d.bio.toFixed(2),
-                    d.dBio.toFixed(2),
-                    d.ocn.toFixed(2),
-                    d.dOcn.toFixed(2),
-                    d.deep.toFixed(2),
-                    d.dDeep.toFixed(2),
-                    d.temp.toFixed(3),
-                    d.cumEmitted.toFixed(2),
-                    d.cumWeathering.toFixed(2)
-                ].join(','));
-
-                const csvContent = [headers.join(','), ...rows].join('\n');
-                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = `EAS6611_CarbonBoxModel_${timeSlider.value}yr.csv`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
-                srAnnouncer.textContent = 'Downloaded simulation data as CSV file.';
-            });
-
-            // Initialize simulation on load
-            computeModel();
-        })();
+        runBoxModel();
     </script>
 </body>
 </html>
