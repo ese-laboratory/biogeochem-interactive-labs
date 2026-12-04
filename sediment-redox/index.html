@@ -53,12 +53,18 @@
                     <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                     Environment Presets
                 </h3>
-                <div class="grid grid-cols-2 gap-2">
-                    <button id="preset-oligotrophic" class="px-3 py-2 text-xs font-medium rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20 hover:bg-sky-500/20 transition text-center">
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <button id="preset-oligotrophic" class="px-3 py-2 font-medium rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20 hover:bg-sky-500/20 transition text-center">
                         Oligotrophic Deep Sea
                     </button>
-                    <button id="preset-eutrophic" class="px-3 py-2 text-xs font-medium rounded-lg bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 transition text-center">
-                        Eutrophic Coastal Sediments
+                    <button id="preset-mesotrophic" class="px-3 py-2 font-medium rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition text-center">
+                        Mesotrophic Shelf
+                    </button>
+                    <button id="preset-eutrophic" class="px-3 py-2 font-medium rounded-lg bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 transition text-center">
+                        Eutrophic Coastal
+                    </button>
+                    <button id="preset-hypoxic" class="px-3 py-2 font-medium rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 hover:bg-amber-500/20 transition text-center">
+                        Hypoxic Basin / OMZ
                     </button>
                 </div>
             </div>
@@ -84,7 +90,7 @@
                         <span id="val-w" class="mono text-sky-400 font-semibold">0.30 cm/yr</span>
                     </div>
                     <input type="range" id="w-slider" min="0.05" max="2.0" step="0.05" value="0.30" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
-                    <p class="text-[11px] text-slate-500">Controls burial burial velocity and reaction zone stretching.</p>
+                    <p class="text-[11px] text-slate-500">Controls burial velocity and reaction zone stretching.</p>
                 </div>
 
                 <!-- Bottom Water O2 -->
@@ -93,7 +99,8 @@
                         <label for="o2-slider" class="text-slate-300 font-medium">Bottom Water $[\text{O}_2]$</label>
                         <span id="val-o2" class="mono text-sky-400 font-semibold">250 µmol/L</span>
                     </div>
-                    <input type="range" id="o2-slider" min="50" max="350" step="10" value="250" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
+                    <input type="range" id="o2-slider" min="0" max="350" step="10" value="250" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
+                    <p class="text-[11px] text-slate-500">Can be lowered to 0 µmol/L to simulate anoxic bottom waters.</p>
                 </div>
 
                 <!-- Bottom Water Nitrate -->
@@ -110,7 +117,7 @@
         <!-- Visualization & Results Column -->
         <section class="lg:col-span-7 space-y-6 flex flex-col">
             
-            <!-- View 1: Porewater Profile Graph Card -->
+            <!-- View 1: Porewater Profile Graph Card (Vertical Depth Orientation) -->
             <div id="view-profiles" class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex-grow flex flex-col justify-between">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
                     <h3 class="text-sm font-semibold text-white">Porewater Concentration Depth Profiles (0–20 cm)</h3>
@@ -122,26 +129,26 @@
                     </div>
                 </div>
 
-                <!-- SVG Profile Canvas (Vertical Depth Orientation) -->
+                <!-- SVG Profile Canvas (Vertical Depth on Y-Axis) -->
                 <div class="w-full bg-slate-950 rounded-lg border border-slate-800/80 p-2 relative" style="height: 360px;">
                     <svg id="profile-svg" class="w-full h-full overflow-visible" viewBox="0 0 600 320" preserveAspectRatio="none">
-                        <!-- Horizontal grid lines representing depth intervals -->
-                        <line x1="40" y1="60" x2="580" y2="60" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
-                        <line x1="40" y1="120" x2="580" y2="120" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
-                        <line x1="40" y1="180" x2="580" y2="180" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
-                        <line x1="40" y1="240" x2="580" y2="240" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                        <!-- Horizontal depth grid lines -->
+                        <line x1="60" y1="80" x2="580" y2="80" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                        <line x1="60" y1="140" x2="580" y2="140" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                        <line x1="60" y1="200" x2="580" y2="200" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                        <line x1="60" y1="260" x2="580" y2="260" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
                         
                         <!-- Depth Axis (Y-Axis line on the left) -->
-                        <line x1="40" y1="20" x2="40" y2="300" stroke="#475569" stroke-width="2"/>
+                        <line x1="60" y1="20" x2="60" y2="300" stroke="#475569" stroke-width="2"/>
                         <!-- Concentration Axis (X-Axis line at the bottom) -->
-                        <line x1="40" y1="300" x2="580" y2="300" stroke="#475569" stroke-width="2"/>
+                        <line x1="60" y1="300" x2="580" y2="300" stroke="#475569" stroke-width="2"/>
 
                         <!-- Depth Tick Labels -->
-                        <text x="15" y="25" fill="#94a3b8" font-size="10" font-family="monospace">0 cm (SWI)</text>
-                        <text x="15" y="100" fill="#94a3b8" font-size="10" font-family="monospace">5 cm</text>
-                        <text x="15" y="160" fill="#94a3b8" font-size="10" font-family="monospace">10 cm</text>
-                        <text x="15" y="220" fill="#94a3b8" font-size="10" font-family="monospace">15 cm</text>
-                        <text x="15" y="300" fill="#94a3b8" font-size="10" font-family="monospace">20 cm</text>
+                        <text x="5" y="25" fill="#94a3b8" font-size="10" font-family="monospace">0 cm (SWI)</text>
+                        <text x="15" y="90" fill="#94a3b8" font-size="10" font-family="monospace">5 cm</text>
+                        <text x="10" y="150" fill="#94a3b8" font-size="10" font-family="monospace">10 cm</text>
+                        <text x="10" y="210" fill="#94a3b8" font-size="10" font-family="monospace">15 cm</text>
+                        <text x="10" y="305" fill="#94a3b8" font-size="10" font-family="monospace">20 cm</text>
 
                         <!-- Smooth Solute Curves -->
                         <path id="path-o2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
@@ -151,8 +158,8 @@
                     </svg>
                 </div>
                 <div class="flex justify-between text-xs text-slate-500 mt-2 font-mono px-4">
-                    <span>Low Concentration</span>
-                    <span>High Concentration →</span>
+                    <span>0 (Min Concentration)</span>
+                    <span>Concentration Increase → Max</span>
                 </div>
             </div>
 
@@ -240,8 +247,8 @@
                         <button class="task-load px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition font-medium" data-task="1">Load Task 1 Setup</button>
                     </div>
                     <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
-                        <span class="font-semibold text-amber-400 block">Task 2: Thermodynamic Succession</span>
-                        <p class="text-slate-400">Verify that denitrification strictly initiates only after dissolved oxygen is exhausted.</p>
+                        <span class="font-semibold text-amber-400 block">Task 2: Anoxic Bottom Waters (OMZ)</span>
+                        <p class="text-slate-400">Drop bottom-water O₂ to 0 µmol/L and observe immediate surface denitrification and sulfate reduction.</p>
                         <button class="task-load px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition font-medium" data-task="2">Load Task 2 Setup</button>
                     </div>
                     <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
@@ -267,7 +274,7 @@
         </div>
     </footer>
 
-    <!-- Simulation Script -->
+    <!-- Simulation Script with Vertical Depth Coordinate Mapping -->
     <script>
         const fomSlider = document.getElementById('fom-slider');
         const wSlider = document.getElementById('w-slider');
@@ -325,57 +332,60 @@
             const pointsSo4 = [];
             const pointsCh4 = [];
 
-            // Smooth reaction-transport depth scale factors linked to FOM and sedimentation rate W
-            const oxicPenetration = Math.max(0.8, 10.0 / (Math.sqrt(FOM) * 0.4 + W * 0.5));
-            const denitPeak = oxicPenetration + 0.8;
+            const oxicPenetration = BW_O2 === 0 ? 0 : Math.max(0.2, (10.0 * (BW_O2 / 250)) / (Math.sqrt(FOM) * 0.4 + W * 0.5));
+            const denitPeak = oxicPenetration + 0.5;
             const denitEnd = denitPeak + Math.max(1.5, 5.0 / (FOM * 0.1));
-            const smtzDepth = Math.max(4.0, 16.0 / (FOM * 0.15 + W * 0.2));
+            const smtzDepth = Math.max(3.0, 16.0 / (FOM * 0.15 + W * 0.2));
 
             let currentOxicDepth = oxicPenetration;
             let currentDenitEnd = denitEnd;
             let currentSmtz = smtzDepth;
 
             for (let i = 0; i <= 60; i++) {
-                const z = (i / 60) * depthMax; // cm from 0 to 20
+                const z = (i / 60) * depthMax; // depth from 0 to 20 cm
+                
+                // Y-axis: Depth goes vertically from top (y = 20) to bottom (y = 300)
                 const yCoord = 20 + (z / depthMax) * 280;
 
-                // 1. Oxygen: smooth error function / exponential decay down to zero
-                let o2 = BW_O2 * Math.exp(-Math.pow(z / oxicPenetration, 1.5));
+                // 1. Oxygen
+                let o2 = BW_O2 === 0 ? 0 : BW_O2 * Math.exp(-Math.pow(z / oxicPenetration, 1.5));
                 if (o2 < 0.5) o2 = 0;
 
-                // 2. Nitrate: Bell-shaped curve starting strictly below oxygen depletion zone
+                // 2. Nitrate
                 let no3 = 0;
-                if (z >= oxicPenetration * 0.8 && z <= denitEnd) {
-                    const progress = (z - oxicPenetration * 0.8) / (denitEnd - oxicPenetration * 0.8);
+                const denitStart = BW_O2 === 0 ? 0 : oxicPenetration * 0.8;
+                if (z >= denitStart && z <= denitEnd) {
+                    const progress = (z - denitStart) / (denitEnd - denitStart);
                     no3 = BW_NO3 * Math.sin(progress * Math.PI) * Math.max(0, 1 - z / depthMax);
                 }
                 if (no3 < 0) no3 = 0;
 
-                // 3. Sulfate: Gradual consumption starting below oxic zone down to SMTZ
-                let so4 = 28000; // ~28 mM seawater sulfate in uM
-                if (z > oxicPenetration) {
-                    const frac = Math.min(1.0, (z - oxicPenetration) / (smtzDepth - oxicPenetration));
+                // 3. Sulfate
+                let so4 = 28000; 
+                const sulfateStart = BW_O2 === 0 ? 0 : oxicPenetration;
+                if (z > sulfateStart) {
+                    const frac = Math.min(1.0, (z - sulfateStart) / (smtzDepth - sulfateStart));
                     so4 = 28000 * (1 - 0.88 * Math.pow(frac, 1.2));
                 }
-                if (so4 < 3500) so4 = 3500; // background residual
+                if (so4 < 3500) so4 = 3500;
 
-                // 4. Methane: Exponential rise below SMTZ
+                // 4. Methane
                 let ch4 = 0;
                 if (z >= smtzDepth * 0.7) {
                     const fracCh4 = (z - smtzDepth * 0.7) / (depthMax - smtzDepth * 0.7);
                     ch4 = 3000 * Math.pow(fracCh4, 2.0);
                 }
 
-                // X-axis: Concentrations mapped horizontally from left (x = 40) to right (x = 580)
-                const xO2 = 40 + (o2 / 350) * 540;
-                const xNo3 = 40 + ((no3 * 2) / 120) * 540;
-                const xSo4 = 40 + (so4 / 35000) * 540;
-                const xCh4 = 40 + (ch4 / 3500) * 540;
+                // X-axis: Concentrations mapped horizontally from left (x = 60) to right (x = 580)
+                const xO2 = 60 + (o2 / 350) * 520;
+                const xNo3 = 60 + ((no3 * 2) / 120) * 520;
+                const xSo4 = 60 + (so4 / 35000) * 520;
+                const xCh4 = 60 + (ch4 / 3500) * 520;
 
-                pointsO2.push(`${Math.max(40, Math.min(580, xO2))},${yCoord}`);
-                pointsNo3.push(`${Math.max(40, Math.min(580, xNo3))},${yCoord}`);
-                pointsSo4.push(`${Math.max(40, Math.min(580, xSo4))},${yCoord}`);
-                pointsCh4.push(`${Math.max(40, Math.min(580, xCh4))},${yCoord}`);
+                pointsO2.push(`${Math.max(60, Math.min(580, xO2))},${yCoord}`);
+                pointsNo3.push(`${Math.max(60, Math.min(580, xNo3))},${yCoord}`);
+                pointsSo4.push(`${Math.max(60, Math.min(580, xSo4))},${yCoord}`);
+                pointsCh4.push(`${Math.max(60, Math.min(580, xCh4))},${yCoord}`);
             }
 
             pathO2.setAttribute('d', `M ${pointsO2.join(' L ')}`);
@@ -388,7 +398,7 @@
             statMethane.textContent = currentSmtz.toFixed(1) + ' cm';
         }
 
-        // Presets
+        // Presets (4 distinct environments)
         document.getElementById('preset-oligotrophic').addEventListener('click', () => {
             fomSlider.value = 6;
             wSlider.value = 0.1;
@@ -397,11 +407,27 @@
             runDiagenesis();
         });
 
+        document.getElementById('preset-mesotrophic').addEventListener('click', () => {
+            fomSlider.value = 15;
+            wSlider.value = 0.3;
+            o2Slider.value = 220;
+            no3Slider.value = 30;
+            runDiagenesis();
+        });
+
         document.getElementById('preset-eutrophic').addEventListener('click', () => {
             fomSlider.value = 45;
             wSlider.value = 1.2;
-            o2Slider.value = 180;
+            o2Slider.value = 120;
             no3Slider.value = 25;
+            runDiagenesis();
+        });
+
+        document.getElementById('preset-hypoxic').addEventListener('click', () => {
+            fomSlider.value = 30;
+            wSlider.value = 0.8;
+            o2Slider.value = 0; // Anoxic bottom water
+            no3Slider.value = 20;
             runDiagenesis();
         });
 
@@ -412,15 +438,19 @@
                 if (task === '1') {
                     fomSlider.value = 10;
                     wSlider.value = 0.2;
+                    o2Slider.value = 250;
                 } else if (task === '2') {
-                    fomSlider.value = 22;
-                    wSlider.value = 0.4;
+                    fomSlider.value = 35;
+                    wSlider.value = 0.6;
+                    o2Slider.value = 0; // Hypoxic/OMZ test
                 } else if (task === '3') {
                     fomSlider.value = 30;
                     wSlider.value = 1.6;
+                    o2Slider.value = 200;
                 } else if (task === '4') {
                     fomSlider.value = 40;
                     wSlider.value = 0.8;
+                    o2Slider.value = 150;
                 }
                 runDiagenesis();
             });
