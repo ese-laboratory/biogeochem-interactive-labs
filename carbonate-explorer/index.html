@@ -1,209 +1,1301 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seawater Carbonate Chemistry Explorer | EAS 6611</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .mono { font-family: 'JetBrains Mono', monospace; }
-        input[type="range"] { accent-color: #38bdf8; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seawater Carbonate Chemistry &amp; Ocean Acidification Explorer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            oiBlue: '#38bdf8',
+            oiOrange: '#fbbf24',
+            oiGreen: '#34d399',
+            oiRose: '#fb7185',
+            oiSky: '#7dd3fc',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom accessible focus rings and range slider styling for dark mode */
+    *:focus-visible {
+      outline: 3px solid #38bdf8;
+      outline-offset: 2px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: #334155;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 3px solid #0f172a;
+      box-shadow: 0 0 0 1px #7dd3fc, 0 2px 6px rgba(2, 6, 23, 0.7);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      background: #7dd3fc;
+      transform: scale(1.08);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 3px solid #0f172a;
+      box-shadow: 0 0 0 1px #7dd3fc, 0 2px 6px rgba(2, 6, 23, 0.7);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"]::-moz-range-thumb:hover {
+      background: #7dd3fc;
+      transform: scale(1.08);
+    }
+
+    /* Screen reader only utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+<body class="bg-[#0b1120] text-slate-100 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-    <!-- Header -->
-    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div class="flex items-center gap-3">
-                <a href="../" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition text-sm flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-sky-400" aria-label="Return to course hub">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                    Hub
-                </a>
-                <div>
-                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Module 2</span>
-                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Seawater Carbonate Chemistry & Ocean Acidification</h1>
-                </div>
-            </div>
-            <div class="flex items-center gap-3">
-                <button id="reset-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition focus:outline-none focus:ring-2 focus:ring-sky-400">
-                    Reset Defaults
-                </button>
-            </div>
+  <!-- Skip to Main Content Link for Keyboard / Screen Reader Users -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-sky-400 focus:text-slate-950 focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold">
+    Skip to main simulation workspace
+  </a>
+
+  <!-- Live Region for Screen Reader Status Updates -->
+  <div id="sr-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Header -->
+  <header class="bg-slate-900/95 text-slate-100 border-b border-slate-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold mb-1">
+          <span>Biogeochemical Cycles</span>
+          <span aria-hidden="true">•</span>
+          <span>Interactive Lab Module</span>
         </div>
-    </header>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">
+          Seawater Carbonate Chemistry &amp; Ocean Acidification Explorer
+        </h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300 bg-slate-800/90 px-3.5 py-2 rounded-lg border border-slate-700">
+        <span class="font-semibold text-slate-50">Constants:</span>
+        <span>Lueker et al. (2000) K<sub>1</sub>, K<sub>2</sub> • Weiss (1974) K<sub>0</sub> • Mucci (1983) K<sub>sp</sub></span>
+      </div>
+    </div>
+  </header>
 
-    <!-- Main Dashboard -->
-    <main class="max-w-7xl mx-auto px-6 py-8 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
-        
-        <!-- Controls Column -->
-        <section aria-labelledby="controls-heading" class="lg:col-span-5 space-y-6">
-            <h2 id="controls-heading" class="sr-only">Simulation Controls</h2>
+  <!-- Main Workspace -->
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-            <!-- Parameters Card -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg space-y-5">
-                <h3 class="text-sm font-semibold text-white">Environmental Parameters</h3>
+    <!-- Scenario Presets Bar -->
+    <section aria-labelledby="presets-heading" class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <h2 id="presets-heading" class="text-sm font-bold uppercase tracking-wider text-slate-200">
+            1. Load Oceanographic Regime Preset
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Select a benchmark regime or customize parameters manually below.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Oceanographic scenario presets">
+          <button type="button" data-preset="preindustrial"
+            class="preset-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+            Pre-Industrial (1850)
+          </button>
+          <button type="button" data-preset="modern"
+            class="preset-btn px-3.5 py-2 rounded-lg text-sm font-semibold border-2 border-oiBlue bg-sky-950/70 text-sky-200 hover:bg-sky-900/70 transition" aria-pressed="true">
+            Modern Surface Ocean
+          </button>
+          <button type="button" data-preset="ssp585"
+            class="preset-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+            IPCC SSP5-8.5 (2100)
+          </button>
+          <button type="button" data-preset="arctic"
+            class="preset-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+            Polar Surface Water (Arctic)
+          </button>
+        </div>
+      </div>
+    </section>
 
-                <!-- pCO2 Slider -->
-                <div class="space-y-2">
-                    <div class="flex justify-between items-center text-sm">
-                        <label for="pco2-slider" class="text-slate-300 font-medium">Atmospheric pCO₂</label>
-                        <span id="val-pco2" class="mono text-sky-400 font-semibold">415 ppm</span>
-                    </div>
-                    <input type="range" id="pco2-slider" min="200" max="1500" step="10" value="415" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
-                </div>
+    <!-- Primary Grid: Controls (Left) + Live Metrics & Visualizations (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-                <!-- Temperature Slider -->
-                <div class="space-y-2">
-                    <div class="flex justify-between items-center text-sm">
-                        <label for="temp-slider" class="text-slate-300 font-medium">Seawater Temperature</label>
-                        <span id="val-temp" class="mono text-sky-400 font-semibold">20.0 °C</span>
-                    </div>
-                    <input type="range" id="temp-slider" min="0" max="35" step="0.5" value="20" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
-                </div>
+      <!-- Left Column: Parameter Sliders & Action Controls -->
+      <section aria-labelledby="controls-heading" class="lg:col-span-4 bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-5 space-y-5">
+        <div class="border-b border-slate-800 pb-3 flex items-center justify-between">
+          <h2 id="controls-heading" class="text-base font-bold text-slate-50">
+            2. Boundary Parameters
+          </h2>
+          <button type="button" id="reset-btn" class="text-xs font-semibold text-oiBlue hover:text-sky-300 hover:underline px-2 py-1 rounded">
+            Reset Default
+          </button>
+        </div>
 
-                <!-- Salinity Slider -->
-                <div class="space-y-2">
-                    <div class="flex justify-between items-center text-sm">
-                        <label for="sal-slider" class="text-slate-300 font-medium">Salinity (S)</label>
-                        <span id="val-sal" class="mono text-sky-400 font-semibold">35.0 PSU</span>
-                    </div>
-                    <input type="range" id="sal-slider" min="30" max="40" step="0.5" value="35" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
-                </div>
+        <!-- Slider 1: pCO2 -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-baseline">
+            <label for="slider-pco2" class="text-sm font-semibold text-slate-200">
+              Atmospheric <em>p</em>CO<sub>2</sub>
+            </label>
+            <output id="val-pco2" for="slider-pco2" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-sky-300 border border-slate-700">
+              420 µatm
+            </output>
+          </div>
+          <input type="range" id="slider-pco2" min="280" max="1000" step="5" value="420">
+          <div class="flex justify-between text-xs font-mono text-slate-400">
+            <span>280 µatm</span>
+            <span>640 µatm</span>
+            <span>1000 µatm</span>
+          </div>
+        </div>
 
-                <!-- Total Alkalinity Slider -->
-                <div class="space-y-2">
-                    <div class="flex justify-between items-center text-sm">
-                        <label for="ta-slider" class="text-slate-300 font-medium">Total Alkalinity (TA)</label>
-                        <span id="val-ta" class="mono text-sky-400 font-semibold">2350 μmol/kg</span>
-                    </div>
-                    <input type="range" id="ta-slider" min="2000" max="2700" step="10" value="2350" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
-                </div>
+        <!-- Slider 2: Temperature -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-baseline">
+            <label for="slider-temp" class="text-sm font-semibold text-slate-200">
+              Sea Surface Temperature (T)
+            </label>
+            <output id="val-temp" for="slider-temp" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-sky-300 border border-slate-700">
+              18.0 °C
+            </output>
+          </div>
+          <input type="range" id="slider-temp" min="0" max="30" step="0.5" value="18">
+          <div class="flex justify-between text-xs font-mono text-slate-400">
+            <span>0 °C</span>
+            <span>15 °C</span>
+            <span>30 °C</span>
+          </div>
+        </div>
+
+        <!-- Slider 3: Salinity -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-baseline">
+            <label for="slider-sal" class="text-sm font-semibold text-slate-200">
+              Salinity (S)
+            </label>
+            <output id="val-sal" for="slider-sal" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-sky-300 border border-slate-700">
+              35.0 PSU
+            </output>
+          </div>
+          <input type="range" id="slider-sal" min="30" max="38" step="0.2" value="35">
+          <div class="flex justify-between text-xs font-mono text-slate-400">
+            <span>30 PSU</span>
+            <span>34 PSU</span>
+            <span>38 PSU</span>
+          </div>
+        </div>
+
+        <!-- Slider 4: Total Alkalinity -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-baseline">
+            <label for="slider-ta" class="text-sm font-semibold text-slate-200">
+              Total Alkalinity (TA)
+            </label>
+            <output id="val-ta" for="slider-ta" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-sky-300 border border-slate-700">
+              2300 µmol/kg
+            </output>
+          </div>
+          <input type="range" id="slider-ta" min="2000" max="2500" step="10" value="2300">
+          <div class="flex justify-between text-xs font-mono text-slate-400">
+            <span>2000 µmol/kg</span>
+            <span>2250</span>
+            <span>2500 µmol/kg</span>
+          </div>
+        </div>
+
+        <!-- Snapshot Action -->
+        <div class="pt-3 border-t border-slate-800 space-y-2.5">
+          <button type="button" id="record-snapshot-btn"
+            class="w-full py-2.5 px-4 bg-oiBlue hover:bg-sky-300 text-slate-950 font-bold text-sm rounded-lg shadow-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Record Snapshot to Data Table
+          </button>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Log states into the <strong class="text-slate-200">Snapshot Logger</strong> tab to compare sensitivity experiments and export CSV data.
+          </p>
+        </div>
+
+        <!-- Thermodynamic Constants Readout -->
+        <details class="bg-slate-950/60 rounded-lg border border-slate-800 p-3 text-xs">
+          <summary class="font-semibold text-slate-200 cursor-pointer select-none">
+            Active Equilibrium Constants (Total Scale)
+          </summary>
+          <dl class="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1.5 font-mono text-slate-300">
+            <div><dt class="inline text-slate-400">pK<sub>0</sub>:</dt> <dd id="const-pk0" class="inline font-semibold text-slate-100">--</dd></div>
+            <div><dt class="inline text-slate-400">pK<sub>1</sub>:</dt> <dd id="const-pk1" class="inline font-semibold text-slate-100">--</dd></div>
+            <div><dt class="inline text-slate-400">pK<sub>2</sub>:</dt> <dd id="const-pk2" class="inline font-semibold text-slate-100">--</dd></div>
+            <div><dt class="inline text-slate-400">pK<sub>B</sub>:</dt> <dd id="const-pkb" class="inline font-semibold text-slate-100">--</dd></div>
+            <div><dt class="inline text-slate-400">pK<sub>sp,cal</sub>:</dt> <dd id="const-pkcal" class="inline font-semibold text-slate-100">--</dd></div>
+            <div><dt class="inline text-slate-400">pK<sub>sp,arg</sub>:</dt> <dd id="const-pkarg" class="inline font-semibold text-slate-100">--</dd></div>
+          </dl>
+        </details>
+      </section>
+
+      <!-- Right Column: Output Readouts & Tabbed Visualization Workspace -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- Key Calculated Metrics Cards -->
+        <section aria-labelledby="outputs-heading">
+          <h2 id="outputs-heading" class="sr-only">Calculated Carbonate System Outputs</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <!-- Card 1: pH -->
+            <div class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Seawater pH<sub>T</sub></div>
+              <div id="out-ph" class="font-mono text-2xl sm:text-3xl font-bold text-slate-50 mt-1">8.026</div>
+              <div id="out-hplus" class="font-mono text-xs text-slate-300 mt-1">[H<sup>+</sup>] = 9.42 nmol/kg</div>
             </div>
+
+            <!-- Card 2: DIC -->
+            <div class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total DIC</div>
+              <div id="out-dic" class="font-mono text-2xl sm:text-3xl font-bold text-oiBlue mt-1">2064</div>
+              <div class="font-mono text-xs text-slate-300 mt-1">µmol kg<sup>−1</sup></div>
+            </div>
+
+            <!-- Card 3: Revelle Factor -->
+            <div class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Revelle Factor (R)</div>
+              <div id="out-revelle" class="font-mono text-2xl sm:text-3xl font-bold text-oiOrange mt-1">10.4</div>
+              <div class="text-xs text-slate-300 mt-1">Buffer sensitivity (∂ln <em>p</em>CO<sub>2</sub> / ∂ln DIC)</div>
+            </div>
+
+            <!-- Card 4: Omega Aragonite -->
+            <div class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Aragonite Ω<sub>arg</sub></div>
+              <div id="out-omega-arg" class="font-mono text-2xl sm:text-3xl font-bold text-oiGreen mt-1">2.78</div>
+              <div id="out-omega-status" class="text-xs font-semibold text-oiGreen mt-1">Supersaturated (Ω &gt; 1)</div>
+            </div>
+          </div>
         </section>
 
-        <!-- Visualization & Results Column -->
-        <section class="lg:col-span-7 space-y-6 flex flex-col">
+        <!-- Tabbed Interactive Workspace -->
+        <section aria-label="Interactive Data Visualizations and Tables" class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg overflow-hidden">
+          <!-- Accessible Tab List -->
+          <div role="tablist" aria-label="Analysis views" class="flex flex-wrap border-b border-slate-800 bg-slate-950/60">
+            <button type="button" role="tab" id="tab-bjerrum" aria-selected="true" aria-controls="panel-bjerrum"
+              class="tab-btn px-5 py-3.5 text-sm font-bold border-b-2 border-oiBlue text-oiBlue bg-slate-900 transition">
+              1. Bjerrum Speciation Curve
+            </button>
+            <button type="button" role="tab" id="tab-partitioning" aria-selected="false" aria-controls="panel-partitioning" tabindex="-1"
+              class="tab-btn px-5 py-3.5 text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-slate-50 hover:bg-slate-800/60 transition">
+              2. DIC Partitioning &amp; Saturation
+            </button>
+            <button type="button" role="tab" id="tab-logger" aria-selected="false" aria-controls="panel-logger" tabindex="-1"
+              class="tab-btn px-5 py-3.5 text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-slate-50 hover:bg-slate-800/60 transition flex items-center gap-2">
+              <span>3. Snapshot Logger</span>
+              <span id="snapshot-badge" class="font-mono text-xs bg-slate-800 text-slate-200 border border-slate-700 px-2 py-0.5 rounded-full">0</span>
+            </button>
+          </div>
+
+          <!-- TAB PANEL 1: BJERRUM PLOT -->
+          <div id="panel-bjerrum" role="tabpanel" aria-labelledby="tab-bjerrum" class="p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-50">
+                  Bjerrum Speciation Diagram (pH 4.0 to 11.0)
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Fractional abundance of dissolved inorganic carbon species at active T and S. Dashed vertical line marks current seawater pH<sub>T</sub>.
+                </p>
+              </div>
+              <!-- Colorblind-Safe Legend with Line Dash Indicators -->
+              <div class="flex flex-wrap items-center gap-4 text-xs font-semibold" aria-label="Chart legend">
+                <div class="flex items-center gap-1.5">
+                  <svg width="24" height="6" aria-hidden="true"><line x1="0" y1="3" x2="24" y2="3" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6,3"/></svg>
+                  <span class="text-slate-200">CO<sub>2</sub>* (dashed)</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <svg width="24" height="6" aria-hidden="true"><line x1="0" y1="3" x2="24" y2="3" stroke="#fbbf24" stroke-width="3"/></svg>
+                  <span class="text-slate-200">HCO<sub>3</sub><sup>−</sup> (solid)</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <svg width="24" height="6" aria-hidden="true"><line x1="0" y1="3" x2="24" y2="3" stroke="#34d399" stroke-width="3" stroke-dasharray="2,3"/></svg>
+                  <span class="text-slate-200">CO<sub>3</sub><sup>2−</sup> (dotted)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Responsive SVG Chart -->
+            <div class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3">
+              <svg id="bjerrum-svg" viewBox="0 0 760 360" class="w-full h-auto block" role="img" aria-labelledby="bjerrum-title bjerrum-desc">
+                <title id="bjerrum-title">Bjerrum Speciation Curve of Seawater Carbonate System</title>
+                <desc id="bjerrum-desc">Interactive line chart showing fractional percentage of CO2*, bicarbonate, and carbonate ions from pH 4 to 11, with a vertical marker at the active seawater pH.</desc>
+                <!-- Grid and axes populated via JavaScript -->
+                <g id="bjerrum-grid"></g>
+                <g id="bjerrum-curves"></g>
+                <g id="bjerrum-marker"></g>
+              </svg>
+            </div>
+
+            <!-- Accessible Readout Summary Bar beneath Chart -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-950/70 border border-slate-800 rounded-lg p-3.5 text-xs">
+              <div class="flex items-center justify-between sm:block">
+                <span class="font-semibold text-oiBlue">CO<sub>2</sub>* (aq + H<sub>2</sub>CO<sub>3</sub>):</span>
+                <span id="bjerrum-readout-co2" class="font-mono font-bold text-slate-100 sm:block sm:mt-0.5 text-sm">--</span>
+              </div>
+              <div class="flex items-center justify-between sm:block">
+                <span class="font-semibold text-oiOrange">Bicarbonate (HCO<sub>3</sub><sup>−</sup>):</span>
+                <span id="bjerrum-readout-hco3" class="font-mono font-bold text-slate-100 sm:block sm:mt-0.5 text-sm">--</span>
+              </div>
+              <div class="flex items-center justify-between sm:block">
+                <span class="font-semibold text-oiGreen">Carbonate (CO<sub>3</sub><sup>2−</sup>):</span>
+                <span id="bjerrum-readout-co3" class="font-mono font-bold text-slate-100 sm:block sm:mt-0.5 text-sm">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 2: DIC PARTITIONING & SATURATION GAUGES -->
+          <div id="panel-partitioning" role="tabpanel" aria-labelledby="tab-partitioning" hidden class="p-5 sm:p-6 space-y-6">
             
-            <!-- Key Metrics Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
-                    <span class="text-xs text-slate-400 block mb-1">Surface Ocean pH</span>
-                    <span id="stat-ph" class="text-2xl font-bold mono text-sky-400">8.10</span>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
-                    <span class="text-xs text-slate-400 block mb-1">Aragonite Saturation (Ω<sub>arag</sub>)</span>
-                    <span id="stat-omega" class="text-2xl font-bold mono text-emerald-400">3.12</span>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
-                    <span class="text-xs text-slate-400 block mb-1">Dissolved Inorganic Carbon</span>
-                    <span id="stat-dic" class="text-2xl font-bold mono text-amber-400">2050 μmol/kg</span>
-                </div>
+            <!-- DIC Speciation Breakdown -->
+            <div class="space-y-3">
+              <div class="flex justify-between items-baseline">
+                <h3 class="text-base font-bold text-slate-50">
+                  Dissolved Inorganic Carbon (DIC) Speciation Breakdown
+                </h3>
+                <span id="part-total-dic" class="font-mono text-sm font-bold text-slate-200">Total DIC: 2064 µmol/kg</span>
+              </div>
+
+              <!-- Stacked Proportional Bar -->
+              <div class="w-full h-10 rounded-lg overflow-hidden flex border border-slate-700 bg-slate-950" role="img" aria-label="Proportional bar chart of DIC species">
+                <div id="bar-co2" class="bg-oiBlue h-full transition-all duration-150" style="width: 1%;" title="CO2*"></div>
+                <div id="bar-hco3" class="bg-oiOrange h-full transition-all duration-150" style="width: 90%;" title="HCO3-"></div>
+                <div id="bar-co3" class="bg-oiGreen h-full transition-all duration-150" style="width: 9%;" title="CO3^2-"></div>
+              </div>
+
+              <!-- Accessible Data Table for Species -->
+              <div class="overflow-x-auto border border-slate-800 rounded-lg">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-slate-800/90 border-b border-slate-700 text-slate-100">
+                      <th scope="col" class="py-2.5 px-4 font-bold">Carbonate Species</th>
+                      <th scope="col" class="py-2.5 px-4 font-bold">Concentration (µmol/kg)</th>
+                      <th scope="col" class="py-2.5 px-4 font-bold">Share of DIC (%)</th>
+                      <th scope="col" class="py-2.5 px-4 font-bold">Alkalinity Contribution</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800 font-mono text-xs sm:text-sm text-slate-200">
+                    <tr>
+                      <th scope="row" class="py-2.5 px-4 font-sans font-semibold text-oiBlue">CO<sub>2</sub>* (CO<sub>2(aq)</sub> + H<sub>2</sub>CO<sub>3</sub>)</th>
+                      <td id="tbl-co2-conc" class="py-2.5 px-4 font-semibold text-slate-50">--</td>
+                      <td id="tbl-co2-pct" class="py-2.5 px-4">--</td>
+                      <td class="py-2.5 px-4 font-sans text-slate-400">0 eq/mol (neutral)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="py-2.5 px-4 font-sans font-semibold text-oiOrange">Bicarbonate (HCO<sub>3</sub><sup>−</sup>)</th>
+                      <td id="tbl-hco3-conc" class="py-2.5 px-4 font-semibold text-slate-50">--</td>
+                      <td id="tbl-hco3-pct" class="py-2.5 px-4">--</td>
+                      <td class="py-2.5 px-4 font-sans text-slate-400">1 eq/mol</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="py-2.5 px-4 font-sans font-semibold text-oiGreen">Carbonate (CO<sub>3</sub><sup>2−</sup>)</th>
+                      <td id="tbl-co3-conc" class="py-2.5 px-4 font-semibold text-slate-50">--</td>
+                      <td id="tbl-co3-pct" class="py-2.5 px-4">--</td>
+                      <td class="py-2.5 px-4 font-sans text-slate-400">2 eq/mol</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
 
-            <!-- Bjerrum Speciation Graph Card -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex-grow flex flex-col justify-between">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-sm font-semibold text-white">Carbonate System Speciation vs. pH</h3>
-                    <div class="flex gap-4 text-xs">
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>CO₂*(aq)</span>
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>HCO<sub>3</sub><sup>-</sup></span>
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>CO<sub>3</sub><sup>2-</sup></span>
-                    </div>
+            <!-- Calcium Carbonate Saturation State Gauges -->
+            <div class="pt-4 border-t border-slate-800 space-y-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-50">
+                  Calcium Carbonate Mineral Saturation States (Ω)
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Thermodynamic threshold Ω = 1.0 separates mineral precipitation (Ω &gt; 1) from dissolution (Ω &lt; 1). Note that biogenic calcification often slows well before Ω reaches 1.0 (e.g., Ω<sub>arg</sub> &lt; 1.5–2.0).
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Aragonite Gauge -->
+                <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2.5">
+                  <div class="flex justify-between items-baseline">
+                    <span class="text-sm font-bold text-slate-100">Aragonite (Ω<sub>arg</sub>)</span>
+                    <span id="gauge-arg-val" class="font-mono text-lg font-bold text-oiGreen">2.78</span>
+                  </div>
+                  <div class="relative w-full h-6 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                    <!-- Threshold marker at Omega = 1.0 (20% of 0-5 scale) -->
+                    <div class="absolute top-0 bottom-0 left-[20%] w-0.5 bg-slate-100 z-10" title="Dissolution Threshold Ω = 1.0"></div>
+                    <div id="gauge-arg-bar" class="h-full bg-oiGreen transition-all duration-150" style="width: 55%;"></div>
+                  </div>
+                  <div class="flex justify-between text-xs font-mono text-slate-400">
+                    <span>0.0</span>
+                    <span class="font-bold text-slate-200">Ω = 1.0 (Threshold)</span>
+                    <span>5.0+</span>
+                  </div>
+                  <p id="gauge-arg-desc" class="text-xs text-slate-300">
+                    Corals, pteropods, and larval bivalves secrete aragonite (~1.5× more soluble than calcite).
+                  </p>
                 </div>
 
-                <!-- SVG Bjerrum Plot -->
-                <div class="w-full bg-slate-950 rounded-lg border border-slate-800/80 p-2 relative" style="height: 280px;">
-                    <svg class="w-full h-full" viewBox="0 0 500 250" preserveAspectRatio="none">
-                        <!-- Grid lines -->
-                        <line x1="0" y1="62" x2="500" y2="62" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
-                        <line x1="0" y1="125" x2="500" y2="125" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
-                        <line x1="0" y1="187" x2="500" y2="187" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
-                        
-                        <!-- Simulated Bjerrum Curves -->
-                        <path d="M 0 220 Q 150 200 250 125 T 500 20" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-                        <path d="M 0 20 Q 250 220 500 20" fill="none" stroke="#34d399" stroke-width="2.5"/>
-                        <path d="M 0 220 Q 250 50 500 220" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
-                        
-                        <!-- Current Operating Point Marker -->
-                        <circle id="ph-marker" cx="300" cy="110" r="6" fill="#f43f5e" stroke="#fff" stroke-width="2"/>
-                    </svg>
+                <!-- Calcite Gauge -->
+                <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2.5">
+                  <div class="flex justify-between items-baseline">
+                    <span class="text-sm font-bold text-slate-100">Calcite (Ω<sub>cal</sub>)</span>
+                    <span id="gauge-cal-val" class="font-mono text-lg font-bold text-oiBlue">4.25</span>
+                  </div>
+                  <div class="relative w-full h-6 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                    <!-- Threshold marker at Omega = 1.0 (16.67% of 0-6 scale) -->
+                    <div class="absolute top-0 bottom-0 left-[16.67%] w-0.5 bg-slate-100 z-10" title="Dissolution Threshold Ω = 1.0"></div>
+                    <div id="gauge-cal-bar" class="h-full bg-oiBlue transition-all duration-150" style="width: 70%;"></div>
+                  </div>
+                  <div class="flex justify-between text-xs font-mono text-slate-400">
+                    <span>0.0</span>
+                    <span class="font-bold text-slate-200">Ω = 1.0 (Threshold)</span>
+                    <span>6.0+</span>
+                  </div>
+                  <p id="gauge-cal-desc" class="text-xs text-slate-300">
+                    Coccolithophores and foraminifera predominantly precipitate low-Mg calcite.
+                  </p>
                 </div>
-                <div class="flex justify-between text-xs text-slate-500 mt-2 font-mono">
-                    <span>pH 6.0</span>
-                    <span>pH 8.0</span>
-                    <span>pH 10.0</span>
-                </div>
+              </div>
             </div>
+          </div>
+
+          <!-- TAB PANEL 3: SNAPSHOT LOGGER & CSV EXPORT -->
+          <div id="panel-logger" role="tabpanel" aria-labelledby="tab-logger" hidden class="p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-50">
+                  Multi-Scenario Comparison Table ("Snapshot Logger")
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Record parameter states to analyze sensitivity experiments (e.g., isolating warming vs. <em>p</em>CO<sub>2</sub> rise) and export your dataset.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="log-from-tab-btn"
+                  class="px-3 py-1.5 bg-oiBlue hover:bg-sky-300 text-slate-950 text-xs font-bold rounded-lg transition">
+                  + Log Current State
+                </button>
+                <button type="button" id="download-csv-btn" disabled
+                  class="px-3 py-1.5 bg-oiGreen hover:bg-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 text-xs font-bold rounded-lg transition">
+                  Download CSV
+                </button>
+                <button type="button" id="clear-table-btn" disabled
+                  class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-200 border border-slate-700 text-xs font-semibold rounded-lg transition">
+                  Clear Table
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-800 rounded-lg">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-800/90 border-b border-slate-700 text-slate-100">
+                    <th scope="col" class="py-2.5 px-3 font-bold">#</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">Label / Regime</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold"><em>p</em>CO<sub>2</sub> (µatm)</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">T (°C)</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">S (PSU)</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">TA (µmol/kg)</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">pH<sub>T</sub></th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">DIC (µmol/kg)</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">CO<sub>3</sub><sup>2−</sup> (µmol/kg)</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">Revelle (R)</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">Ω<sub>arg</sub></th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">Ω<sub>cal</sub></th>
+                  </tr>
+                </thead>
+                <tbody id="snapshot-tbody" class="divide-y divide-slate-800 font-mono text-slate-200">
+                  <tr id="empty-snapshot-row">
+                    <td colspan="12" class="py-8 px-4 text-center font-sans text-slate-400">
+                      No snapshots recorded yet. Adjust sliders or click a preset, then select <strong class="text-slate-200">"Record Snapshot to Data Table"</strong> to begin logging runs.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
 
         </section>
-    </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-800 bg-slate-900/40 py-6 mt-12">
-        <div class="max-w-7xl mx-auto px-6 text-center text-xs text-slate-500">
-            <p>EAS 6611 Biogeochemical Cycles • Seawater Carbonate Chemistry Explorer • WCAG 2.1 Level AA Compliant</p>
-        </div>
-    </footer>
+      </div>
+    </div>
 
-    <!-- Script -->
-    <script>
-        const pco2Slider = document.getElementById('pco2-slider');
-        const tempSlider = document.getElementById('temp-slider');
-        const salSlider = document.getElementById('sal-slider');
-        const taSlider = document.getElementById('ta-slider');
+    <!-- Guided Inquiry Challenge Section -->
+    <section aria-labelledby="inquiry-heading" class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-5 sm:p-6 space-y-4">
+      <div class="border-b border-slate-800 pb-3">
+        <h2 id="inquiry-heading" class="text-lg font-bold text-slate-50">
+          3. Guided Inquiry &amp; Quantitative Exploration Tasks
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+          Use the simulation controls and Snapshot Logger to test these three biogeochemical hypotheses before expanding the scientific explanations.
+        </p>
+      </div>
 
-        const valPco2 = document.getElementById('val-pco2');
-        const valTemp = document.getElementById('val-temp');
-        const valSal = document.getElementById('val-sal');
-        const valTa = document.getElementById('val-ta');
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Task 1 -->
+        <article class="border border-slate-800 rounded-xl p-4 bg-slate-950/70 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-sky-300 bg-sky-950/90 border border-sky-800/70 px-2.5 py-0.5 rounded">
+              Task 1 • Charge Balance
+            </span>
+            <h3 class="text-sm font-bold text-slate-50">
+              Why does Total Alkalinity stay constant when <em>p</em>CO<sub>2</sub> rises?
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Keep T = 18 °C, S = 35, and TA = 2300 µmol/kg fixed. Increase <em>p</em>CO<sub>2</sub> from 280 to 850 µatm and log both states. Observe how DIC, HCO<sub>3</sub><sup>−</sup>, and CO<sub>3</sub><sup>2−</sup> change while TA stays invariant.
+            </p>
+          </div>
+          <details class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
+            <summary class="font-semibold text-sky-300 cursor-pointer">
+              Reveal Biogeochemical Explanation
+            </summary>
+            <p class="mt-2 text-slate-300 leading-relaxed">
+              CO<sub>2</sub> is an electrically neutral gas; dissolving it into seawater cannot alter the net charge balance of conservative ions (TA). When CO<sub>2</sub> reacts with CO<sub>3</sub><sup>2−</sup> to produce 2 HCO<sub>3</sub><sup>−</sup>, losing 1 mol of CO<sub>3</sub><sup>2−</sup> removes 2 equivalents of alkalinity, while gaining 2 mol of HCO<sub>3</sub><sup>−</sup> adds 2 equivalents of alkalinity (ΔTA = 0), even though free [H<sup>+</sup>] rises and pH drops.
+            </p>
+          </details>
+        </article>
 
-        const statPh = document.getElementById('stat-ph');
-        const statOmega = document.getElementById('stat-omega');
-        const statDic = document.getElementById('stat-dic');
-        const phMarker = document.getElementById('ph-marker');
+        <!-- Task 2 -->
+        <article class="border border-slate-800 rounded-xl p-4 bg-slate-950/70 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950/90 border border-emerald-800/70 px-2.5 py-0.5 rounded">
+              Task 2 • Polar Vulnerability
+            </span>
+            <h3 class="text-sm font-bold text-slate-50">
+              Why do Arctic waters approach Ω<sub>arg</sub> &lt; 1 faster than tropical waters?
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Compare the <strong class="text-slate-100">Modern Surface Ocean</strong> preset against the <strong class="text-slate-100">Polar Surface Water (Arctic)</strong> preset at the exact same atmospheric <em>p</em>CO<sub>2</sub> (420 µatm). Then raise <em>p</em>CO<sub>2</sub> to 650 µatm in the Arctic regime.
+            </p>
+          </div>
+          <details class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
+            <summary class="font-semibold text-emerald-300 cursor-pointer">
+              Reveal Biogeochemical Explanation
+            </summary>
+            <p class="mt-2 text-slate-300 leading-relaxed">
+              Cold polar seawater has much higher CO<sub>2</sub> gas solubility (lower pK<sub>0</sub>), holding higher baseline [CO<sub>2</sub>*] and lower baseline [CO<sub>3</sub><sup>2−</sup>] for a given atmospheric <em>p</em>CO<sub>2</sub>. Combined with lower salinity and lower Total Alkalinity from sea-ice melt and river runoff, polar surface waters start with a low Ω<sub>arg</sub> (~1.3–1.5) and cross the corrosive Ω<sub>arg</sub> &lt; 1.0 threshold decades earlier than warm subtropical waters.
+            </p>
+          </details>
+        </article>
 
-        function updateCalculator() {
-            const pco2 = parseFloat(pco2Slider.value);
-            const temp = parseFloat(tempSlider.value);
-            const sal = parseFloat(salSlider.value);
-            const ta = parseFloat(taSlider.value);
+        <!-- Task 3 -->
+        <article class="border border-slate-800 rounded-xl p-4 bg-slate-950/70 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-950/90 border border-amber-800/70 px-2.5 py-0.5 rounded">
+              Task 3 • Thermal Feedback
+            </span>
+            <h3 class="text-sm font-bold text-slate-50">
+              How does ocean warming alter buffering and the Revelle Factor?
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Compare <strong class="text-slate-100">Modern Surface Ocean</strong> (<em>p</em>CO<sub>2</sub> = 420) with <strong class="text-slate-100">IPCC SSP5-8.5 (2100)</strong> (<em>p</em>CO<sub>2</sub> = 850, T = 21.5 °C). Examine how the Revelle Factor (R) shifts as carbonate ions are titrated.
+            </p>
+          </div>
+          <details class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
+            <summary class="font-semibold text-amber-300 cursor-pointer">
+              Reveal Biogeochemical Explanation
+            </summary>
+            <p class="mt-2 text-slate-300 leading-relaxed">
+              As CO<sub>3</sub><sup>2−</sup> is consumed by anthropogenic CO<sub>2</sub>, seawater loses its chemical buffer capacity and the Revelle Factor rises from ~10.4 to &gt;14. A higher Revelle Factor means a much smaller fractional increase in DIC is absorbed for a given fractional rise in atmospheric <em>p</em>CO<sub>2</sub>—creating a positive carbon-climate feedback that leaves a larger airborne fraction in the atmosphere.
+            </p>
+          </details>
+        </article>
+      </div>
+    </section>
 
-            valPco2.textContent = pco2 + ' ppm';
-            valTemp.textContent = temp.toFixed(1) + ' °C';
-            valSal.textContent = sal.toFixed(1) + ' PSU';
-            valTa.textContent = ta + ' μmol/kg';
+  </main>
 
-            const ph = 8.3 - 0.45 * Math.log10(pco2 / 280) - 0.01 * (temp - 20);
-            const omegaArag = Math.max(0.5, 4.2 * (ta / 2350) * Math.pow(10, -(ph - 8.1)));
-            const dic = ta * 0.9 + (pco2 / 415) * 150;
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400">
+    Biogeochemical Cycles • Standalone Interactive Courseware • Designed for WCAG 2.1 Level AA / ADA Title II Accessibility
+  </footer>
 
-            statPh.textContent = ph.toFixed(2);
-            statOmega.textContent = omegaArag.toFixed(2);
-            statDic.textContent = Math.round(dic) + ' μmol/kg';
+  <!-- Marine Carbonate System Solver & Interactive UI Logic -->
+  <script>
+    (function () {
+      'use strict';
 
-            const xPos = ((ph - 6.0) / 4.0) * 500;
-            const yPos = 250 - ((ph - 6.0) / 4.0) * 200;
-            phMarker.setAttribute('cx', Math.max(10, Math.min(490, xPos)));
-            phMarker.setAttribute('cy', Math.max(20, Math.min(230, yPos)));
+      // --- 1. Oceanographic Equilibrium Constants (Total Hydrogen Ion Scale, P = 0 dbar) ---
+      // Formulations follow Dickson et al. (2007) Best Practices / Lueker et al. (2000) / Weiss (1974) / Mucci (1983)
+      function computeConstants(T_C, S) {
+        const TK = T_C + 273.15;
+        const lnTK = Math.log(TK);
+        const log10 = Math.LN10;
+
+        // 1. Henry's Law solubility constant K0 (mol / kg-sw / atm) - Weiss (1974)
+        const lnK0 = -60.2409 + 93.4517 * (100 / TK) + 23.3585 * Math.log(TK / 100) +
+                     S * (0.023517 - 0.023656 * (TK / 100) + 0.0047036 * Math.pow(TK / 100, 2));
+        const K0 = Math.exp(lnK0);
+
+        // 2. First dissociation constant of carbonic acid K1 (Total Scale) - Lueker et al. (2000)
+        const pK1 = 3633.86 / TK - 61.2172 + 9.6777 * lnTK - 0.011555 * S + 0.0001152 * S * S;
+        const K1 = Math.pow(10, -pK1);
+
+        // 3. Second dissociation constant of carbonic acid K2 (Total Scale) - Lueker et al. (2000)
+        const pK2 = 471.78 / TK + 25.9290 - 3.16967 * lnTK - 0.01781 * S + 0.0001122 * S * S;
+        const K2 = Math.pow(10, -pK2);
+
+        // 4. Boric acid dissociation constant KB (Total Scale) - Dickson (1990)
+        const sqrtS = Math.sqrt(S);
+        const lnKB = (-8966.90 - 2890.53 * sqrtS - 77.942 * S + 1.728 * Math.pow(S, 1.5) - 0.0996 * S * S) / TK +
+                     (148.0248 + 137.1942 * sqrtS + 1.62142 * S) +
+                     (-24.4344 - 25.085 * sqrtS - 0.2474 * S) * lnTK +
+                     0.053105 * sqrtS * TK;
+        const KB = Math.exp(lnKB);
+
+        // 5. Ion product of water KW (Total Scale) - Millero (1995)
+        const lnKW = 148.9652 - 13847.26 / TK - 23.6521 * lnTK +
+                     (-5.977 + 118.67 / TK + 1.0495 * lnTK) * sqrtS - 0.01615 * S;
+        const KW = Math.exp(lnKW);
+
+        // 6. Total Boron concentration BT (mol / kg-sw) - Uppstrom (1974) / Lee et al. (2010)
+        const BT = 0.0004157 * (S / 35.0);
+
+        // 7. Total Calcium concentration Ca (mol / kg-sw) - Riley & Tongudai (1967)
+        const Ca = 0.0102821 * (S / 35.0);
+
+        // 8. Stoichiometric solubility products Ksp for Calcite & Aragonite - Mucci (1983)
+        const log10KspCal = -171.9065 - 0.077993 * TK + 2839.319 / TK + 71.595 * Math.log10(TK) +
+                            (-0.77712 + 0.0028426 * TK + 178.34 / TK) * sqrtS -
+                            0.07711 * S + 0.0041249 * Math.pow(S, 1.5);
+        const KspCal = Math.pow(10, log10KspCal);
+
+        const log10KspArg = -171.945 - 0.077993 * TK + 2903.293 / TK + 71.595 * Math.log10(TK) +
+                            (-0.068393 + 0.0017276 * TK + 88.135 / TK) * sqrtS -
+                            0.10018 * S + 0.0059415 * Math.pow(S, 1.5);
+        const KspArg = Math.pow(10, log10KspArg);
+
+        return { K0, K1, K2, KB, KW, BT, Ca, KspCal, KspArg, pK0: -Math.log10(K0), pK1, pK2, pKB: -Math.log10(KB), pKspCal: -log10KspCal, pKspArg: -log10KspArg };
+      }
+
+      // --- 2. Numerical Solver for Carbonate System given (pCO2, TA, T, S) ---
+      function solveCarbonateSystem(pCO2_uatm, T_C, S, TA_umol) {
+        const c = computeConstants(T_C, S);
+        const pCO2 = pCO2_uatm * 1e-6; // atm
+        const TA = TA_umol * 1e-6;     // mol/kg
+
+        // [CO2*] = K0 * pCO2 (assuming fugacity fCO2 ≈ pCO2 within ~0.3% at 1 atm)
+        const CO2star = c.K0 * pCO2;
+
+        // Solve f(H) = TA_calc(H) - TA = 0 using Newton-Raphson / Brent-like bisection on pH
+        // TA(H) = [HCO3-] + 2[CO3^2-] + [B(OH)4-] + [OH-] - [H+]
+        function evalTA(H) {
+          const HCO3 = (c.K1 * CO2star) / H;
+          const CO3 = (c.K1 * c.K2 * CO2star) / (H * H);
+          const BOH4 = (c.BT * c.KB) / (H + c.KB);
+          const OH = c.KW / H;
+          return HCO3 + 2 * CO3 + BOH4 + OH - H;
         }
 
-        document.getElementById('reset-btn').addEventListener('click', () => {
-            pco2Slider.value = 415;
-            tempSlider.value = 20.0;
-            salSlider.value = 35.0;
-            taSlider.value = 2350;
-            updateCalculator();
+        // Bisection on pH in [4.0, 11.0] (guaranteed monotonic and convergent)
+        let pH_low = 4.0;
+        let pH_high = 11.0;
+        for (let i = 0; i < 60; i++) {
+          const pH_mid = 0.5 * (pH_low + pH_high);
+          const H_mid = Math.pow(10, -pH_mid);
+          const diff = evalTA(H_mid) - TA;
+          if (diff > 0) {
+            // Calculated TA is too high -> H is too low -> pH is too high
+            pH_high = pH_mid;
+          } else {
+            pH_low = pH_mid;
+          }
+        }
+
+        const pH = 0.5 * (pH_low + pH_high);
+        const H = Math.pow(10, -pH);
+
+        const HCO3 = (c.K1 * CO2star) / H;
+        const CO3 = (c.K1 * c.K2 * CO2star) / (H * H);
+        const DIC = CO2star + HCO3 + CO3;
+
+        // Saturation states
+        const OmegaCal = (c.Ca * CO3) / c.KspCal;
+        const OmegaArg = (c.Ca * CO3) / c.KspArg;
+
+        // Revelle Factor: R = (∂ln pCO2 / ∂ln DIC)_TA
+        // Computed via central finite difference at fixed TA, T, S
+        const delta = 1e-4; // 0.01% perturbation in pCO2
+        const dicPlus = solveDICOnly(pCO2_uatm * (1 + delta), c, TA);
+        const dicMinus = solveDICOnly(pCO2_uatm * (1 - delta), c, TA);
+        const dlnP = Math.log((1 + delta) / (1 - delta));
+        const dlnDIC = Math.log(dicPlus / dicMinus);
+        const Revelle = dlnP / dlnDIC;
+
+        return {
+          pCO2_uatm,
+          T_C,
+          S,
+          TA_umol,
+          pH,
+          H_nmol: H * 1e9,
+          DIC_umol: DIC * 1e6,
+          CO2_umol: CO2star * 1e6,
+          HCO3_umol: HCO3 * 1e6,
+          CO3_umol: CO3 * 1e6,
+          Revelle,
+          OmegaCal,
+          OmegaArg,
+          constants: c
+        };
+      }
+
+      function solveDICOnly(pCO2_uatm, c, TA) {
+        const CO2star = c.K0 * (pCO2_uatm * 1e-6);
+        let pH_low = 4.0, pH_high = 11.0;
+        for (let i = 0; i < 50; i++) {
+          const pH_mid = 0.5 * (pH_low + pH_high);
+          const H = Math.pow(10, -pH_mid);
+          const ta_calc = (c.K1 * CO2star) / H + 2 * (c.K1 * c.K2 * CO2star) / (H * H) + (c.BT * c.KB) / (H + c.KB) + c.KW / H - H;
+          if (ta_calc > TA) pH_high = pH_mid;
+          else pH_low = pH_mid;
+        }
+        const H = Math.pow(10, -0.5 * (pH_low + pH_high));
+        return CO2star + (c.K1 * CO2star) / H + (c.K1 * c.K2 * CO2star) / (H * H);
+      }
+
+      // --- 3. DOM Elements & State ---
+      const sliders = {
+        pco2: document.getElementById('slider-pco2'),
+        temp: document.getElementById('slider-temp'),
+        sal: document.getElementById('slider-sal'),
+        ta: document.getElementById('slider-ta'),
+      };
+
+      const outputs = {
+        pco2: document.getElementById('val-pco2'),
+        temp: document.getElementById('val-temp'),
+        sal: document.getElementById('val-sal'),
+        ta: document.getElementById('val-ta'),
+      };
+
+      const presets = {
+        preindustrial: { label: 'Pre-Industrial (1850)', pco2: 280, temp: 17.0, sal: 35.0, ta: 2300 },
+        modern: { label: 'Modern Surface Ocean', pco2: 420, temp: 18.0, sal: 35.0, ta: 2300 },
+        ssp585: { label: 'IPCC SSP5-8.5 (2100)', pco2: 850, temp: 21.5, sal: 35.0, ta: 2300 },
+        arctic: { label: 'Polar Surface (Arctic)', pco2: 420, temp: 1.0, sal: 32.0, ta: 2150 },
+      };
+
+      let activePresetLabel = 'Modern Surface Ocean';
+      let currentResult = null;
+      let snapshots = [];
+
+      const srStatus = document.getElementById('sr-status');
+      function announce(msg) {
+        srStatus.textContent = '';
+        setTimeout(() => { srStatus.textContent = msg; }, 50);
+      }
+
+      // --- 4. Render Bjerrum Plot (SVG) ---
+      function renderBjerrumSVG(res) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const gridGroup = document.getElementById('bjerrum-grid');
+        const curvesGroup = document.getElementById('bjerrum-curves');
+        const markerGroup = document.getElementById('bjerrum-marker');
+
+        gridGroup.innerHTML = '';
+        curvesGroup.innerHTML = '';
+        markerGroup.innerHTML = '';
+
+        // Chart coordinate bounds
+        const padLeft = 58, padRight = 24, padTop = 24, padBottom = 46;
+        const width = 760 - padLeft - padRight;
+        const height = 360 - padTop - padBottom;
+        const pHMin = 4.0, pHMax = 11.0;
+
+        const xScale = (pH) => padLeft + ((pH - pHMin) / (pHMax - pHMin)) * width;
+        const yScale = (pct) => padTop + height - (pct / 100) * height;
+
+        // Horizontal gridlines (0%, 25%, 50%, 75%, 100%)
+        [0, 25, 50, 75, 100].forEach((pct) => {
+          const y = yScale(pct);
+          const line = document.createElementNS(svgNS, 'line');
+          line.setAttribute('x1', padLeft);
+          line.setAttribute('y1', y);
+          line.setAttribute('x2', padLeft + width);
+          line.setAttribute('y2', y);
+          line.setAttribute('stroke', pct === 0 ? '#64748b' : '#1e293b');
+          line.setAttribute('stroke-width', pct === 0 ? '1.5' : '1');
+          gridGroup.appendChild(line);
+
+          const label = document.createElementNS(svgNS, 'text');
+          label.setAttribute('x', padLeft - 10);
+          label.setAttribute('y', y + 4);
+          label.setAttribute('text-anchor', 'end');
+          label.setAttribute('fill', '#cbd5e1');
+          label.setAttribute('font-family', 'JetBrains Mono, monospace');
+          label.setAttribute('font-size', '11');
+          label.textContent = pct + '%';
+          gridGroup.appendChild(label);
         });
 
-        [pco2Slider, tempSlider, salSlider, taSlider].forEach(slider => {
-            slider.addEventListener('input', updateCalculator);
+        // Vertical gridlines (pH 4 to 11)
+        for (let pH = 4; pH <= 11; pH += 1) {
+          const x = xScale(pH);
+          const line = document.createElementNS(svgNS, 'line');
+          line.setAttribute('x1', x);
+          line.setAttribute('y1', padTop);
+          line.setAttribute('x2', x);
+          line.setAttribute('y2', padTop + height);
+          line.setAttribute('stroke', pH === 4 ? '#64748b' : '#1e293b');
+          line.setAttribute('stroke-width', pH === 4 ? '1.5' : '1');
+          gridGroup.appendChild(line);
+
+          const label = document.createElementNS(svgNS, 'text');
+          label.setAttribute('x', x);
+          label.setAttribute('y', padTop + height + 20);
+          label.setAttribute('text-anchor', 'middle');
+          label.setAttribute('fill', '#cbd5e1');
+          label.setAttribute('font-family', 'JetBrains Mono, monospace');
+          label.setAttribute('font-size', '11');
+          label.textContent = pH.toFixed(1);
+          gridGroup.appendChild(label);
+        }
+
+        // Axis titles
+        const xTitle = document.createElementNS(svgNS, 'text');
+        xTitle.setAttribute('x', padLeft + width / 2);
+        xTitle.setAttribute('y', 352);
+        xTitle.setAttribute('text-anchor', 'middle');
+        xTitle.setAttribute('fill', '#f8fafc');
+        xTitle.setAttribute('font-size', '12');
+        xTitle.setAttribute('font-weight', '700');
+        xTitle.textContent = 'Seawater pH (Total Hydrogen Ion Scale)';
+        gridGroup.appendChild(xTitle);
+
+        const yTitle = document.createElementNS(svgNS, 'text');
+        yTitle.setAttribute('transform', `translate(16, ${padTop + height / 2}) rotate(-90)`);
+        yTitle.setAttribute('text-anchor', 'middle');
+        yTitle.setAttribute('fill', '#f8fafc');
+        yTitle.setAttribute('font-size', '12');
+        yTitle.setAttribute('font-weight', '700');
+        yTitle.textContent = 'Fraction of Total DIC (%)';
+        gridGroup.appendChild(yTitle);
+
+        // Compute Bjerrum curves across pH 4.0 to 11.0
+        const { K1, K2, pK1, pK2 } = res.constants;
+        let pathCO2 = '', pathHCO3 = '', pathCO3 = '';
+
+        const steps = 140;
+        for (let i = 0; i <= steps; i++) {
+          const pH = pHMin + (i / steps) * (pHMax - pHMin);
+          const H = Math.pow(10, -pH);
+          const denom = H * H + K1 * H + K1 * K2;
+
+          const alpha0 = ((H * H) / denom) * 100;
+          const alpha1 = ((K1 * H) / denom) * 100;
+          const alpha2 = ((K1 * K2) / denom) * 100;
+
+          const x = xScale(pH).toFixed(1);
+          const cmd = i === 0 ? 'M' : 'L';
+          pathCO2 += `${cmd}${x},${yScale(alpha0).toFixed(1)} `;
+          pathHCO3 += `${cmd}${x},${yScale(alpha1).toFixed(1)} `;
+          pathCO3 += `${cmd}${x},${yScale(alpha2).toFixed(1)} `;
+        }
+
+        function addCurve(d, color, dash) {
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', color);
+          path.setAttribute('stroke-width', '3');
+          if (dash) path.setAttribute('stroke-dasharray', dash);
+          curvesGroup.appendChild(path);
+        }
+
+        addCurve(pathCO2, '#38bdf8', '7,4');   // High-contrast Sky Blue (dashed)
+        addCurve(pathHCO3, '#fbbf24', null);   // High-contrast Amber (solid)
+        addCurve(pathCO3, '#34d399', '3,3');   // High-contrast Emerald (dotted)
+
+        // Annotate pK1 and pK2 intersections
+        [
+          { label: `pK₁=${pK1.toFixed(2)}`, pH: pK1 },
+          { label: `pK₂=${pK2.toFixed(2)}`, pH: pK2 }
+        ].forEach((pt) => {
+          const cx = xScale(pt.pH);
+          const cy = yScale(50);
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('cx', cx);
+          dot.setAttribute('cy', cy);
+          dot.setAttribute('r', '4');
+          dot.setAttribute('fill', '#cbd5e1');
+          curvesGroup.appendChild(dot);
+
+          const txt = document.createElementNS(svgNS, 'text');
+          txt.setAttribute('x', cx);
+          txt.setAttribute('y', cy - 10);
+          txt.setAttribute('text-anchor', 'middle');
+          txt.setAttribute('fill', '#e2e8f0');
+          txt.setAttribute('font-family', 'JetBrains Mono, monospace');
+          txt.setAttribute('font-size', '10.5');
+          txt.setAttribute('font-weight', '600');
+          txt.textContent = pt.label;
+          curvesGroup.appendChild(txt);
         });
 
-        updateCalculator();
-    </script>
+        // Active Seawater pH Vertical Indicator Line & Dots
+        const curX = xScale(res.pH);
+        const vLine = document.createElementNS(svgNS, 'line');
+        vLine.setAttribute('x1', curX);
+        vLine.setAttribute('y1', padTop);
+        vLine.setAttribute('x2', curX);
+        vLine.setAttribute('y2', padTop + height);
+        vLine.setAttribute('stroke', '#fb7185');
+        vLine.setAttribute('stroke-width', '2');
+        vLine.setAttribute('stroke-dasharray', '4,3');
+        markerGroup.appendChild(vLine);
+
+        // Callout pill for active pH
+        const pillWidth = 98;
+        const pillX = Math.min(Math.max(curX - pillWidth / 2, padLeft + 4), padLeft + width - pillWidth - 4);
+        const rect = document.createElementNS(svgNS, 'rect');
+        rect.setAttribute('x', pillX);
+        rect.setAttribute('y', padTop - 20);
+        rect.setAttribute('width', pillWidth);
+        rect.setAttribute('height', 20);
+        rect.setAttribute('rx', '4');
+        rect.setAttribute('fill', '#fb7185');
+        markerGroup.appendChild(rect);
+
+        const pillText = document.createElementNS(svgNS, 'text');
+        pillText.setAttribute('x', pillX + pillWidth / 2);
+        pillText.setAttribute('y', padTop - 6);
+        pillText.setAttribute('text-anchor', 'middle');
+        pillText.setAttribute('fill', '#090d16');
+        pillText.setAttribute('font-family', 'JetBrains Mono, monospace');
+        pillText.setAttribute('font-size', '11');
+        pillText.setAttribute('font-weight', '700');
+        pillText.textContent = `pH = ${res.pH.toFixed(3)}`;
+        markerGroup.appendChild(pillText);
+
+        // Intersection dots on the three curves at active pH
+        const pctCO2 = (res.CO2_umol / res.DIC_umol) * 100;
+        const pctHCO3 = (res.HCO3_umol / res.DIC_umol) * 100;
+        const pctCO3 = (res.CO3_umol / res.DIC_umol) * 100;
+
+        [
+          { pct: pctCO2, color: '#38bdf8' },
+          { pct: pctHCO3, color: '#fbbf24' },
+          { pct: pctCO3, color: '#34d399' }
+        ].forEach((item) => {
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('cx', curX);
+          dot.setAttribute('cy', yScale(item.pct));
+          dot.setAttribute('r', '5');
+          dot.setAttribute('fill', item.color);
+          dot.setAttribute('stroke', '#020617');
+          dot.setAttribute('stroke-width', '1.5');
+          markerGroup.appendChild(dot);
+        });
+      }
+
+      // --- 5. Update All UI Readouts ---
+      function updateSimulation() {
+        const pCO2 = parseFloat(sliders.pco2.value);
+        const T = parseFloat(sliders.temp.value);
+        const S = parseFloat(sliders.sal.value);
+        const TA = parseFloat(sliders.ta.value);
+
+        outputs.pco2.textContent = `${pCO2} µatm`;
+        outputs.temp.textContent = `${T.toFixed(1)} °C`;
+        outputs.sal.textContent = `${S.toFixed(1)} PSU`;
+        outputs.ta.textContent = `${TA} µmol/kg`;
+
+        const res = solveCarbonateSystem(pCO2, T, S, TA);
+        currentResult = res;
+
+        // Top KPI Cards
+        document.getElementById('out-ph').textContent = res.pH.toFixed(3);
+        document.getElementById('out-hplus').innerHTML = `[H<sup>+</sup>] = ${res.H_nmol.toFixed(2)} nmol/kg`;
+        document.getElementById('out-dic').textContent = Math.round(res.DIC_umol);
+        document.getElementById('out-revelle').textContent = res.Revelle.toFixed(2);
+
+        const omegaArgEl = document.getElementById('out-omega-arg');
+        const omegaStatusEl = document.getElementById('out-omega-status');
+        omegaArgEl.textContent = res.OmegaArg.toFixed(2);
+
+        if (res.OmegaArg < 1.0) {
+          omegaArgEl.className = 'font-mono text-2xl sm:text-3xl font-bold text-oiRose mt-1';
+          omegaStatusEl.className = 'text-xs font-bold text-oiRose mt-1';
+          omegaStatusEl.textContent = 'Undersaturated (Corrosive, Ω < 1)';
+        } else if (res.OmegaArg < 1.5) {
+          omegaArgEl.className = 'font-mono text-2xl sm:text-3xl font-bold text-amber-300 mt-1';
+          omegaStatusEl.className = 'text-xs font-semibold text-amber-300 mt-1';
+          omegaStatusEl.textContent = 'Marginal (1.0 ≤ Ω < 1.5)';
+        } else {
+          omegaArgEl.className = 'font-mono text-2xl sm:text-3xl font-bold text-oiGreen mt-1';
+          omegaStatusEl.className = 'text-xs font-semibold text-oiGreen mt-1';
+          omegaStatusEl.textContent = 'Supersaturated (Ω > 1)';
+        }
+
+        // Equilibrium Constants Readout
+        document.getElementById('const-pk0').textContent = res.constants.pK0.toFixed(3);
+        document.getElementById('const-pk1').textContent = res.constants.pK1.toFixed(3);
+        document.getElementById('const-pk2').textContent = res.constants.pK2.toFixed(3);
+        document.getElementById('const-pkb').textContent = res.constants.pKB.toFixed(3);
+        document.getElementById('const-pkcal').textContent = res.constants.pKspCal.toFixed(3);
+        document.getElementById('const-pkarg').textContent = res.constants.pKspArg.toFixed(3);
+
+        // Bjerrum Plot & Summary Readouts
+        renderBjerrumSVG(res);
+        const pctCO2 = (res.CO2_umol / res.DIC_umol) * 100;
+        const pctHCO3 = (res.HCO3_umol / res.DIC_umol) * 100;
+        const pctCO3 = (res.CO3_umol / res.DIC_umol) * 100;
+
+        document.getElementById('bjerrum-readout-co2').textContent = `${res.CO2_umol.toFixed(1)} µmol/kg (${pctCO2.toFixed(2)}%)`;
+        document.getElementById('bjerrum-readout-hco3').textContent = `${res.HCO3_umol.toFixed(1)} µmol/kg (${pctHCO3.toFixed(2)}%)`;
+        document.getElementById('bjerrum-readout-co3').textContent = `${res.CO3_umol.toFixed(1)} µmol/kg (${pctCO3.toFixed(2)}%)`;
+
+        // Tab 2: DIC Partitioning & Saturation Gauges
+        document.getElementById('part-total-dic').textContent = `Total DIC: ${res.DIC_umol.toFixed(1)} µmol/kg`;
+        document.getElementById('bar-co2').style.width = `${Math.max(pctCO2, 1.2)}%`;
+        document.getElementById('bar-hco3').style.width = `${pctHCO3}%`;
+        document.getElementById('bar-co3').style.width = `${pctCO3}%`;
+
+        document.getElementById('tbl-co2-conc').textContent = res.CO2_umol.toFixed(2);
+        document.getElementById('tbl-co2-pct').textContent = pctCO2.toFixed(2) + '%';
+        document.getElementById('tbl-hco3-conc').textContent = res.HCO3_umol.toFixed(2);
+        document.getElementById('tbl-hco3-pct').textContent = pctHCO3.toFixed(2) + '%';
+        document.getElementById('tbl-co3-conc').textContent = res.CO3_umol.toFixed(2);
+        document.getElementById('tbl-co3-pct').textContent = pctCO3.toFixed(2) + '%';
+
+        // Gauges
+        const argValEl = document.getElementById('gauge-arg-val');
+        const argBarEl = document.getElementById('gauge-arg-bar');
+        argValEl.textContent = res.OmegaArg.toFixed(2);
+        argBarEl.style.width = `${Math.min((res.OmegaArg / 5.0) * 100, 100)}%`;
+        if (res.OmegaArg < 1.0) {
+          argValEl.className = 'font-mono text-lg font-bold text-oiRose';
+          argBarEl.className = 'h-full bg-oiRose transition-all duration-150';
+        } else {
+          argValEl.className = 'font-mono text-lg font-bold text-oiGreen';
+          argBarEl.className = 'h-full bg-oiGreen transition-all duration-150';
+        }
+
+        const calValEl = document.getElementById('gauge-cal-val');
+        const calBarEl = document.getElementById('gauge-cal-bar');
+        calValEl.textContent = res.OmegaCal.toFixed(2);
+        calBarEl.style.width = `${Math.min((res.OmegaCal / 6.0) * 100, 100)}%`;
+        if (res.OmegaCal < 1.0) {
+          calValEl.className = 'font-mono text-lg font-bold text-oiRose';
+          calBarEl.className = 'h-full bg-oiRose transition-all duration-150';
+        } else {
+          calValEl.className = 'font-mono text-lg font-bold text-oiBlue';
+          calBarEl.className = 'h-full bg-oiBlue transition-all duration-150';
+        }
+      }
+
+      // --- 6. Event Listeners: Sliders & Presets ---
+      Object.values(sliders).forEach((slider) => {
+        slider.addEventListener('input', () => {
+          activePresetLabel = 'Custom State';
+          document.querySelectorAll('.preset-btn').forEach((btn) => {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.classList.remove('border-2', 'border-oiBlue', 'bg-sky-950/70', 'text-sky-200');
+            btn.classList.add('border', 'border-slate-700', 'bg-slate-800', 'text-slate-200');
+          });
+          updateSimulation();
+        });
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-preset');
+          const p = presets[key];
+          if (!p) return;
+
+          sliders.pco2.value = p.pco2;
+          sliders.temp.value = p.temp;
+          sliders.sal.value = p.sal;
+          sliders.ta.value = p.ta;
+          activePresetLabel = p.label;
+
+          document.querySelectorAll('.preset-btn').forEach((b) => {
+            const isTarget = b === btn;
+            b.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+            if (isTarget) {
+              b.classList.remove('border', 'border-slate-700', 'bg-slate-800', 'text-slate-200');
+              b.classList.add('border-2', 'border-oiBlue', 'bg-sky-950/70', 'text-sky-200');
+            } else {
+              b.classList.remove('border-2', 'border-oiBlue', 'bg-sky-950/70', 'text-sky-200');
+              b.classList.add('border', 'border-slate-700', 'bg-slate-800', 'text-slate-200');
+            }
+          });
+
+          updateSimulation();
+          announce(`Loaded ${p.label} preset. Seawater pH is ${currentResult.pH.toFixed(3)}, Aragonite saturation state is ${currentResult.OmegaArg.toFixed(2)}.`);
+        });
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        document.querySelector('[data-preset="modern"]').click();
+      });
+
+      // --- 7. Accessible Tabs Logic (Click + Arrow Key Navigation) ---
+      const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(tabBtn) {
+        tabButtons.forEach((btn) => {
+          const selected = btn === tabBtn;
+          btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+          btn.setAttribute('tabindex', selected ? '0' : '-1');
+          if (selected) {
+            btn.classList.add('border-oiBlue', 'text-oiBlue', 'bg-slate-900', 'font-bold');
+            btn.classList.remove('border-transparent', 'text-slate-300', 'font-semibold');
+          } else {
+            btn.classList.remove('border-oiBlue', 'text-oiBlue', 'bg-slate-900', 'font-bold');
+            btn.classList.add('border-transparent', 'text-slate-300', 'font-semibold');
+          }
+        });
+
+        const targetId = tabBtn.getAttribute('aria-controls');
+        tabPanels.forEach((panel) => {
+          panel.hidden = panel.id !== targetId;
+        });
+      }
+
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => activateTab(btn));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            const next = tabButtons[(idx + 1) % tabButtons.length];
+            next.focus();
+            activateTab(next);
+          } else if (e.key === 'ArrowLeft') {
+            const prev = tabButtons[(idx - 1 + tabButtons.length) % tabButtons.length];
+            prev.focus();
+            activateTab(prev);
+          }
+        });
+      });
+
+      // --- 8. Snapshot Logger & CSV Export ---
+      const tbody = document.getElementById('snapshot-tbody');
+      const badge = document.getElementById('snapshot-badge');
+      const downloadBtn = document.getElementById('download-csv-btn');
+      const clearBtn = document.getElementById('clear-table-btn');
+
+      function recordSnapshot() {
+        if (!currentResult) return;
+        const entry = {
+          id: snapshots.length + 1,
+          label: activePresetLabel,
+          ...currentResult
+        };
+        snapshots.push(entry);
+        renderSnapshots();
+        announce(`Recorded snapshot ${entry.id}: ${entry.label}, pH ${entry.pH.toFixed(3)}, DIC ${Math.round(entry.DIC_umol)} micromoles per kilogram.`);
+      }
+
+      function renderSnapshots() {
+        badge.textContent = snapshots.length;
+        downloadBtn.disabled = snapshots.length === 0;
+        clearBtn.disabled = snapshots.length === 0;
+
+        if (snapshots.length === 0) {
+          tbody.innerHTML = `
+            <tr id="empty-snapshot-row">
+              <td colspan="12" class="py-8 px-4 text-center font-sans text-slate-400">
+                No snapshots recorded yet. Adjust sliders or click a preset, then select <strong class="text-slate-200">"Record Snapshot to Data Table"</strong> to begin logging runs.
+              </td>
+            </tr>`;
+          return;
+        }
+
+        tbody.innerHTML = snapshots.map((s) => `
+          <tr class="hover:bg-slate-800/60">
+            <td class="py-2 px-3 font-semibold text-slate-400">${s.id}</td>
+            <td class="py-2 px-3 font-sans font-semibold text-slate-100">${s.label}</td>
+            <td class="py-2 px-3">${s.pCO2_uatm}</td>
+            <td class="py-2 px-3">${s.T_C.toFixed(1)}</td>
+            <td class="py-2 px-3">${s.S.toFixed(1)}</td>
+            <td class="py-2 px-3">${s.TA_umol}</td>
+            <td class="py-2 px-3 font-bold text-slate-50">${s.pH.toFixed(3)}</td>
+            <td class="py-2 px-3 text-oiBlue font-semibold">${s.DIC_umol.toFixed(1)}</td>
+            <td class="py-2 px-3 text-oiGreen font-semibold">${s.CO3_umol.toFixed(1)}</td>
+            <td class="py-2 px-3 text-oiOrange font-semibold">${s.Revelle.toFixed(2)}</td>
+            <td class="py-2 px-3 font-semibold">${s.OmegaArg.toFixed(2)}</td>
+            <td class="py-2 px-3 font-semibold">${s.OmegaCal.toFixed(2)}</td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('record-snapshot-btn').addEventListener('click', recordSnapshot);
+      document.getElementById('log-from-tab-btn').addEventListener('click', recordSnapshot);
+
+      clearBtn.addEventListener('click', () => {
+        snapshots = [];
+        renderSnapshots();
+        announce('Cleared all recorded snapshots from the comparison table.');
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        if (snapshots.length === 0) return;
+        const headers = [
+          'Run_ID', 'Regime_Label', 'pCO2_uatm', 'Temp_C', 'Salinity_PSU', 'TA_umol_kg',
+          'pH_Total', 'DIC_umol_kg', 'CO2star_umol_kg', 'HCO3_umol_kg', 'CO3_umol_kg',
+          'Revelle_Factor', 'Omega_Aragonite', 'Omega_Calcite'
+        ];
+        const rows = snapshots.map((s) => [
+          s.id, `"${s.label}"`, s.pCO2_uatm, s.T_C.toFixed(1), s.S.toFixed(1), s.TA_umol,
+          s.pH.toFixed(4), s.DIC_umol.toFixed(2), s.CO2_umol.toFixed(2), s.HCO3_umol.toFixed(2), s.CO3_umol.toFixed(2),
+          s.Revelle.toFixed(3), s.OmegaArg.toFixed(3), s.OmegaCal.toFixed(3)
+        ].join(','));
+
+        const csvContent = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'seawater_carbonate_chemistry_snapshots.csv');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        announce('Downloaded CSV file of recorded carbonate chemistry snapshots.');
+      });
+
+      // Initialize simulation on load
+      updateSimulation();
+    })();
+  </script>
 </body>
 </html>
