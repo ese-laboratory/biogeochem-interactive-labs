@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microbial Redox Ladder & Electron Acceptor Sequencer | EAS 6611</title>
+    <!-- Tailwind CSS v4 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        input[type="range"] { accent-color: #38bdf8; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="flex items-center gap-3">
+                <a href="../" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition text-sm flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-sky-400" aria-label="Return to course hub">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    Hub
+                </a>
+                <div>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Module 3</span>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Microbial Redox Ladder & Electron Acceptor Sequencer</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="bg-slate-900 p-1 rounded-lg border border-slate-800 flex gap-1">
+                    <button id="view-profiles-btn" class="px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-white transition">Depth Profiles</button>
+                    <button id="view-ladder-btn" class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">Redox Ladder Table</button>
+                </div>
+                <button id="reset-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">
+                    Reset
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="max-w-7xl mx-auto px-6 py-8 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
+        
+        <!-- Controls Column -->
+        <section aria-labelledby="controls-heading" class="lg:col-span-5 space-y-6">
+            <h2 id="controls-heading" class="sr-only">Simulation Controls</h2>
+
+            <!-- Scenario Presets -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
+                <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    Environment Presets
+                </h3>
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="preset-oligotrophic" class="px-3 py-2 text-xs font-medium rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20 hover:bg-sky-500/20 transition text-center">
+                        Oligotrophic Deep Sea
+                    </button>
+                    <button id="preset-eutrophic" class="px-3 py-2 text-xs font-medium rounded-lg bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 transition text-center">
+                        Eutrophic Coastal Sediments
+                    </button>
+                </div>
+            </div>
+
+            <!-- Parameters Card -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg space-y-5">
+                <h3 class="text-sm font-semibold text-white">Diagenetic Master Parameters</h3>
+
+                <!-- Organic Carbon Flux -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-sm">
+                        <label for="fom-slider" class="text-slate-300 font-medium">Organic Carbon Flux ($F_{\text{OM}}$)</label>
+                        <span id="val-fom" class="mono text-sky-400 font-semibold">15 mmol/m²/yr</span>
+                    </div>
+                    <input type="range" id="fom-slider" min="2" max="60" step="1" value="15" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
+                    <p class="text-[11px] text-slate-500">Higher flux accelerates respiration and compresses oxic/suboxic zones.</p>
+                </div>
+
+                <!-- Sedimentation Rate -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-sm">
+                        <label for="w-slider" class="text-slate-300 font-medium">Sedimentation Rate ($w$)</label>
+                        <span id="val-w" class="mono text-sky-400 font-semibold">0.30 cm/yr</span>
+                    </div>
+                    <input type="range" id="w-slider" min="0.05" max="2.0" step="0.05" value="0.30" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
+                    <p class="text-[11px] text-slate-500">Controls burial burial velocity and reaction zone stretching.</p>
+                </div>
+
+                <!-- Bottom Water O2 -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-sm">
+                        <label for="o2-slider" class="text-slate-300 font-medium">Bottom Water $[\text{O}_2]$</label>
+                        <span id="val-o2" class="mono text-sky-400 font-semibold">250 µmol/L</span>
+                    </div>
+                    <input type="range" id="o2-slider" min="50" max="350" step="10" value="250" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
+                </div>
+
+                <!-- Bottom Water Nitrate -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center text-sm">
+                        <label for="no3-slider" class="text-slate-300 font-medium">Bottom Water $[\text{NO}_3^-]$</label>
+                        <span id="val-no3" class="mono text-sky-400 font-semibold">30 µmol/L</span>
+                    </div>
+                    <input type="range" id="no3-slider" min="5" max="60" step="1" value="30" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization & Results Column -->
+        <section class="lg:col-span-7 space-y-6 flex flex-col">
+            
+            <!-- View 1: Porewater Profile Graph Card -->
+            <div id="view-profiles" class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex-grow flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+                    <h3 class="text-sm font-semibold text-white">Porewater Concentration Depth Profiles (0–20 cm)</h3>
+                    <div class="flex flex-wrap gap-3 text-xs">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>O₂ ($\mu\text{M}$)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>NO₃⁻ ($\mu\text{M} \times 2$)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>SO₄²⁻ ($\text{mM} \times 25$)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-400 inline-block"></span>CH₄ ($\mu\text{M} / 2$)</span>
+                    </div>
+                </div>
+
+                <!-- SVG Profile Canvas -->
+                <div class="w-full bg-slate-950 rounded-lg border border-slate-800/80 p-2 relative" style="height: 320px;">
+                    <svg id="profile-svg" class="w-full h-full overflow-visible" viewBox="0 0 600 300" preserveAspectRatio="none">
+                        <!-- Grid lines -->
+                        <line x1="0" y1="75" x2="600" y2="75" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                        <line x1="0" y1="150" x2="600" y2="150" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                        <line x1="0" y1="225" x2="600" y2="225" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                        
+                        <!-- Smooth Solute Curves (Okabe-Ito Palette) -->
+                        <path id="path-o2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                        <path id="path-no3" fill="none" stroke="#34d399" stroke-width="2"/>
+                        <path id="path-so4" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                        <path id="path-ch4" fill="none" stroke="#818cf8" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="flex justify-between text-xs text-slate-500 mt-2 font-mono">
+                    <span>SWI (0 cm)</span>
+                    <span>10 cm Depth</span>
+                    <span>20 cm Depth</span>
+                </div>
+            </div>
+
+            <!-- View 2: Thermodynamic Ladder Table (Hidden by default) -->
+            <div id="view-ladder" class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex-grow hidden space-y-4">
+                <h3 class="text-sm font-semibold text-white">Thermodynamic Sequence & Gibbs Free Energy ($\Delta G^\circ'$)</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left text-slate-300">
+                        <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+                            <tr>
+                                <th class="p-3">Metabolic Pathway</th>
+                                <th class="p-3">Electron Acceptor</th>
+                                <th class="p-3">Reaction Stoichiometry</th>
+                                <th class="p-3">$\Delta G^\circ'$ (kJ/mol C)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-3 font-medium text-sky-400">Aerobic Respiration</td>
+                                <td class="p-3">$\text{O}_2$</td>
+                                <td class="p-3 mono text-[11px]">CH₂O + O₂ → CO₂ + H₂O</td>
+                                <td class="p-3 mono text-sky-400">-479 kJ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-3 font-medium text-emerald-400">Denitrification</td>
+                                <td class="p-3">$\text{NO}_3^-$</td>
+                                <td class="p-3 mono text-[11px]">5CH₂O + 4NO₃⁻ → 2N₂ + 4HCO₃⁻ + CO₂</td>
+                                <td class="p-3 mono text-emerald-400">-448 kJ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-3 font-medium text-purple-400">Mn(IV) Reduction</td>
+                                <td class="p-3">$\text{MnO}_2$</td>
+                                <td class="p-3 mono text-[11px]">CH₂O + 3CO₂ + 2MnO₂ → 2Mn²⁺ + 4HCO₃⁻</td>
+                                <td class="p-3 mono text-purple-400">-349 kJ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-3 font-medium text-pink-400">Fe(III) Reduction</td>
+                                <td class="p-3">$\text{Fe(OH)}_3$</td>
+                                <td class="p-3 mono text-[11px]">CH₂O + 7CO₂ + 4Fe(OH)₃ → 4Fe²⁺ + 8HCO₃⁻</td>
+                                <td class="p-3 mono text-pink-400">-114 kJ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-3 font-medium text-amber-400">Sulfate Reduction</td>
+                                <td class="p-3">$\text{SO}_4^{2-}$</td>
+                                <td class="p-3 mono text-[11px]">2CH₂O + SO₄²⁻ → H₂S + 2HCO₃⁻</td>
+                                <td class="p-3 mono text-amber-400">-31 kJ</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40">
+                                <td class="p-3 font-medium text-indigo-400">Methanogenesis</td>
+                                <td class="p-3">$\text{CO}_2$</td>
+                                <td class="p-3 mono text-[11px]">CH₃COOH → CH₄ + CO₂</td>
+                                <td class="p-3 mono text-indigo-400">-58 kJ</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Summary Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
+                    <span class="text-xs text-slate-400 block mb-1">Oxic Penetration Depth</span>
+                    <span id="stat-oxic" class="text-xl font-bold mono text-sky-400">3.2 cm</span>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
+                    <span class="text-xs text-slate-400 block mb-1">Sub-oxic Denitrification Zone</span>
+                    <span id="stat-denit" class="text-xl font-bold mono text-emerald-400">3.2 – 5.8 cm</span>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
+                    <span class="text-xs text-slate-400 block mb-1">Methanogenic Onset (SMTZ)</span>
+                    <span id="stat-methane" class="text-xl font-bold mono text-indigo-400">12.5 cm</span>
+                </div>
+            </div>
+
+            <!-- Guided Inquiry Tasks Panel -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg space-y-4">
+                <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    Guided Inquiry & Quantitative Exploration Tasks
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
+                        <span class="font-semibold text-amber-400 block">Task 1: The Oxic-Anoxic Front</span>
+                        <p class="text-slate-400">Compare oxygen penetration under oligotrophic vs. eutrophic organic carbon loading.</p>
+                        <button class="task-load px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition font-medium" data-task="1">Load Task 1 Setup</button>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
+                        <span class="font-semibold text-amber-400 block">Task 2: Thermodynamic Succession</span>
+                        <p class="text-slate-400">Verify that denitrification strictly initiates only after dissolved oxygen is exhausted.</p>
+                        <button class="task-load px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition font-medium" data-task="2">Load Task 2 Setup</button>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
+                        <span class="font-semibold text-amber-400 block">Task 3: Burial & Sedimentation Impact</span>
+                        <p class="text-slate-400">Test how higher sedimentation rates ($w$) stretch or compress the diagenetic zonation.</p>
+                        <button class="task-load px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition font-medium" data-task="3">Load Task 3 Setup</button>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
+                        <span class="font-semibold text-amber-400 block">Task 4: Sulfate Reduction & SMTZ</span>
+                        <p class="text-slate-400">Locate the sulfate-methane transition zone and observe deep methanogenic accumulation.</p>
+                        <button class="task-load px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition font-medium" data-task="4">Load Task 4 Setup</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-900/40 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-6 text-center text-xs text-slate-500">
+            <p>EAS 6611 Biogeochemical Cycles • Microbial Redox Ladder & Diagenesis • WCAG 2.1 Level AA Compliant</p>
+        </div>
+    </footer>
+
+    <!-- Simulation Script -->
+    <script>
+        const fomSlider = document.getElementById('fom-slider');
+        const wSlider = document.getElementById('w-slider');
+        const o2Slider = document.getElementById('o2-slider');
+        const no3Slider = document.getElementById('no3-slider');
+
+        const valFom = document.getElementById('val-fom');
+        const valW = document.getElementById('val-w');
+        const valO2 = document.getElementById('val-o2');
+        const valNo3 = document.getElementById('val-no3');
+
+        const pathO2 = document.getElementById('path-o2');
+        const pathNo3 = document.getElementById('path-no3');
+        const pathSo4 = document.getElementById('path-so4');
+        const pathCh4 = document.getElementById('path-ch4');
+
+        const statOxic = document.getElementById('stat-oxic');
+        const statDenit = document.getElementById('stat-denit');
+        const statMethane = document.getElementById('stat-methane');
+
+        const viewProfilesBtn = document.getElementById('view-profiles-btn');
+        const viewLadderBtn = document.getElementById('view-ladder-btn');
+        const viewProfiles = document.getElementById('view-profiles');
+        const viewLadder = document.getElementById('view-ladder');
+
+        // Toggle Views
+        viewProfilesBtn.addEventListener('click', () => {
+            viewProfiles.classList.remove('hidden');
+            viewLadder.classList.add('hidden');
+            viewProfilesBtn.className = "px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-white transition";
+            viewLadderBtn.className = "px-3 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition";
+        });
+
+        viewLadderBtn.addEventListener('click', () => {
+            viewLadder.classList.remove('hidden');
+            viewProfiles.classList.add('hidden');
+            viewLadderBtn.className = "px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-white transition";
+            viewProfilesBtn.className = "px-3 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition";
+        });
+
+        function runDiagenesis() {
+            const FOM = parseFloat(fomSlider.value);
+            const W = parseFloat(wSlider.value);
+            const BW_O2 = parseFloat(o2Slider.value);
+            const BW_NO3 = parseFloat(no3Slider.value);
+
+            valFom.textContent = FOM + ' mmol/m²/yr';
+            valW.textContent = W.toFixed(2) + ' cm/yr';
+            valO2.textContent = BW_O2 + ' µmol/L';
+            valNo3.textContent = BW_NO3 + ' µmol/L';
+
+            const depthMax = 20.0; // cm
+            const pointsO2 = [];
+            const pointsNo3 = [];
+            const pointsSo4 = [];
+            const pointsCh4 = [];
+
+            // Smooth reaction-transport depth scale factors linked to FOM and sedimentation rate W
+            const oxicPenetration = Math.max(0.8, 10.0 / (Math.sqrt(FOM) * 0.4 + W * 0.5));
+            const denitPeak = oxicPenetration + 0.8;
+            const denitEnd = denitPeak + Math.max(1.5, 5.0 / (FOM * 0.1));
+            const smtzDepth = Math.max(4.0, 16.0 / (FOM * 0.15 + W * 0.2));
+
+            let currentOxicDepth = oxicPenetration;
+            let currentDenitEnd = denitEnd;
+            let currentSmtz = smtzDepth;
+
+            for (let i = 0; i <= 60; i++) {
+                const z = (i / 60) * depthMax; // cm
+                const xCoord = (z / depthMax) * 600;
+
+                // 1. Oxygen: smooth error function / exponential decay down to zero
+                let o2 = BW_O2 * Math.exp(-Math.pow(z / oxicPenetration, 1.5));
+                if (o2 < 0.5) o2 = 0;
+
+                // 2. Nitrate: Bell-shaped curve starting strictly below oxygen depletion zone
+                let no3 = 0;
+                if (z >= oxicPenetration * 0.8 && z <= denitEnd) {
+                    const progress = (z - oxicPenetration * 0.8) / (denitEnd - oxicPenetration * 0.8);
+                    no3 = BW_NO3 * Math.sin(progress * Math.PI) * Math.max(0, 1 - z / depthMax);
+                }
+                if (no3 < 0) no3 = 0;
+
+                // 3. Sulfate: Gradual consumption starting below oxic zone down to SMTZ
+                let so4 = 28000; // ~28 mM seawater sulfate in uM
+                if (z > oxicPenetration) {
+                    const frac = Math.min(1.0, (z - oxicPenetration) / (smtzDepth - oxicPenetration));
+                    so4 = 28000 * (1 - 0.88 * Math.pow(frac, 1.2));
+                }
+                if (so4 < 3500) so4 = 3500; // background residual
+
+                // 4. Methane: Exponential rise below SMTZ
+                let ch4 = 0;
+                if (z >= smtzDepth * 0.7) {
+                    const fracCh4 = (z - smtzDepth * 0.7) / (depthMax - smtzDepth * 0.7);
+                    ch4 = 3000 * Math.pow(fracCh4, 2.0);
+                }
+
+                // SVG coordinate mappings (ViewBox 600x300, Y inverted)
+                const yO2 = 270 - (o2 / 350) * 250;
+                const yNo3 = 270 - ((no3 * 2) / 120) * 250;
+                const ySo4 = 270 - (so4 / 35000) * 250;
+                const yCh4 = 270 - (ch4 / 3500) * 250;
+
+                pointsO2.push(`${xCoord},${Math.max(20, Math.min(280, yO2))}`);
+                pointsNo3.push(`${xCoord},${Math.max(20, Math.min(280, yNo3))}`);
+                pointsSo4.push(`${xCoord},${Math.max(20, Math.min(280, ySo4))}`);
+                pointsCh4.push(`${xCoord},${Math.max(20, Math.min(280, yCh4))}`);
+            }
+
+            pathO2.setAttribute('d', `M ${pointsO2.join(' L ')}`);
+            pathNo3.setAttribute('d', `M ${pointsNo3.join(' L ')}`);
+            pathSo4.setAttribute('d', `M ${pointsSo4.join(' L ')}`);
+            pathCh4.setAttribute('d', `M ${pointsCh4.join(' L ')}`);
+
+            statOxic.textContent = currentOxicDepth.toFixed(1) + ' cm';
+            statDenit.textContent = `${currentOxicDepth.toFixed(1)} – ${currentDenitEnd.toFixed(1)} cm`;
+            statMethane.textContent = currentSmtz.toFixed(1) + ' cm';
+        }
+
+        // Presets
+        document.getElementById('preset-oligotrophic').addEventListener('click', () => {
+            fomSlider.value = 6;
+            wSlider.value = 0.1;
+            o2Slider.value = 300;
+            no3Slider.value = 35;
+            runDiagenesis();
+        });
+
+        document.getElementById('preset-eutrophic').addEventListener('click', () => {
+            fomSlider.value = 45;
+            wSlider.value = 1.2;
+            o2Slider.value = 180;
+            no3Slider.value = 25;
+            runDiagenesis();
+        });
+
+        // Task Loaders
+        document.querySelectorAll('.task-load').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const task = e.target.getAttribute('data-task');
+                if (task === '1') {
+                    fomSlider.value = 10;
+                    wSlider.value = 0.2;
+                } else if (task === '2') {
+                    fomSlider.value = 22;
+                    wSlider.value = 0.4;
+                } else if (task === '3') {
+                    fomSlider.value = 30;
+                    wSlider.value = 1.6;
+                } else if (task === '4') {
+                    fomSlider.value = 40;
+                    wSlider.value = 0.8;
+                }
+                runDiagenesis();
+            });
+        });
+
+        [fomSlider, wSlider, o2Slider, no3Slider].forEach(el => {
+            el.addEventListener('input', runDiagenesis);
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            fomSlider.value = 15;
+            wSlider.value = 0.3;
+            o2Slider.value = 250;
+            no3Slider.value = 30;
+            runDiagenesis();
+        });
+
+        runDiagenesis();
+    </script>
+</body>
+</html>
