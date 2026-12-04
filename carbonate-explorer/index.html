@@ -43,7 +43,7 @@
         <section aria-labelledby="controls-heading" class="lg:col-span-5 space-y-6">
             <h2 id="controls-heading" class="sr-only">Simulation Controls</h2>
 
-            <!-- Scenario Presets (Added SSP1-2.6 and SSP5-8.5) -->
+            <!-- Scenario Presets -->
             <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
                 <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2">
                     <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
@@ -66,7 +66,7 @@
                 <!-- pCO2 Slider -->
                 <div class="space-y-2">
                     <div class="flex justify-between items-center text-sm">
-                        <label for="pco2-slider" class="text-slate-300 font-medium">Atmospheric $p\text{CO}_2$</label>
+                        <label for="pco2-slider" class="text-slate-300 font-medium">Atmospheric pCO<sub>2</sub></label>
                         <span id="val-pco2" class="mono text-sky-400 font-semibold">415 ppm</span>
                     </div>
                     <input type="range" id="pco2-slider" min="200" max="1500" step="10" value="415" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
@@ -84,7 +84,7 @@
                 <!-- Salinity Slider -->
                 <div class="space-y-2">
                     <div class="flex justify-between items-center text-sm">
-                        <label for="sal-slider" class="text-slate-300 font-medium">Salinity ($S$)</label>
+                        <label for="sal-slider" class="text-slate-300 font-medium">Salinity (S)</label>
                         <span id="val-sal" class="mono text-sky-400 font-semibold">35.0 PSU</span>
                     </div>
                     <input type="range" id="sal-slider" min="30" max="40" step="0.5" value="35" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
@@ -93,8 +93,8 @@
                 <!-- Total Alkalinity Slider -->
                 <div class="space-y-2">
                     <div class="flex justify-between items-center text-sm">
-                        <label for="ta-slider" class="text-slate-300 font-medium">Total Alkalinity ($TA$)</label>
-                        <span id="val-ta" class="mono text-sky-400 font-semibold">2350 $\mu\text{mol/kg}$</span>
+                        <label for="ta-slider" class="text-slate-300 font-medium">Total Alkalinity (TA)</label>
+                        <span id="val-ta" class="mono text-sky-400 font-semibold">2350 μmol/kg</span>
                     </div>
                     <input type="range" id="ta-slider" min="2000" max="2700" step="10" value="2350" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
                 </div>
@@ -111,12 +111,12 @@
                     <span id="stat-ph" class="text-2xl font-bold mono text-sky-400">8.10</span>
                 </div>
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
-                    <span class="text-xs text-slate-400 block mb-1">Aragonite Saturation ($\Omega_{\text{arag}}$)</span>
+                    <span class="text-xs text-slate-400 block mb-1">Aragonite Saturation (Ω<sub>arag</sub>)</span>
                     <span id="stat-omega" class="text-2xl font-bold mono text-emerald-400">3.12</span>
                 </div>
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
                     <span class="text-xs text-slate-400 block mb-1">Dissolved Inorganic Carbon</span>
-                    <span id="stat-dic" class="text-2xl font-bold mono text-amber-400">2050 $\mu\text{mol/kg}$</span>
+                    <span id="stat-dic" class="text-2xl font-bold mono text-amber-400">2050 μmol/kg</span>
                 </div>
             </div>
 
@@ -125,9 +125,9 @@
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-sm font-semibold text-white">Carbonate System Speciation vs. pH</h3>
                     <div class="flex gap-4 text-xs">
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>$\text{CO}_2^*(\text{aq})$</span>
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>$\text{HCO}_3^-$</span>
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>$\text{CO}_3^{2-}$</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>CO<sub>2</sub>*(aq)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>HCO<sub>3</sub><sup>-</sup></span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>CO<sub>3</sub><sup>2-</sup></span>
                     </div>
                 </div>
 
@@ -193,7 +193,6 @@
             valSal.textContent = sal.toFixed(1) + ' PSU';
             valTa.textContent = ta + ' μmol/kg';
 
-            // Approximate carbonate chemistry response for interactive simulation
             const ph = 8.3 - 0.45 * Math.log10(pco2 / 280) - 0.01 * (temp - 20);
             const omegaArag = Math.max(0.5, 4.2 * (ta / 2350) * Math.pow(10, -(ph - 8.1)));
             const dic = ta * 0.9 + (pco2 / 415) * 150;
@@ -202,14 +201,12 @@
             statOmega.textContent = omegaArag.toFixed(2);
             statDic.textContent = Math.round(dic) + ' μmol/kg';
 
-            // Update SVG Marker position based on pH (range 6.0 to 10.0 mapped to 0 to 500px)
             const xPos = ((ph - 6.0) / 4.0) * 500;
-            const yPos = 250 - ((ph - 6.0) / 4.0) * 200; // Visual approximation
+            const yPos = 250 - ((ph - 6.0) / 4.0) * 200;
             phMarker.setAttribute('cx', Math.max(10, Math.min(490, xPos)));
             phMarker.setAttribute('cy', Math.max(20, Math.min(230, yPos)));
         }
 
-        // Preset Event Listeners
         document.getElementById('preset-ssp1').addEventListener('click', () => {
             pco2Slider.value = 450;
             tempSlider.value = 18.0;
