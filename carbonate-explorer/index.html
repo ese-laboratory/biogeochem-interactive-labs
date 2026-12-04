@@ -43,22 +43,6 @@
         <section aria-labelledby="controls-heading" class="lg:col-span-5 space-y-6">
             <h2 id="controls-heading" class="sr-only">Simulation Controls</h2>
 
-            <!-- Scenario Presets -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
-                <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2">
-                    <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    IPCC Scenario Presets
-                </h3>
-                <div class="grid grid-cols-2 gap-2">
-                    <button id="preset-ssp1" class="px-3 py-2 text-xs font-medium rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition text-center focus:outline-none focus:ring-2 focus:ring-sky-400">
-                        SSP1-2.6 (Mitigation ~450 ppm)
-                    </button>
-                    <button id="preset-ssp5" class="px-3 py-2 text-xs font-medium rounded-lg bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 transition text-center focus:outline-none focus:ring-2 focus:ring-sky-400">
-                        SSP5-8.5 (High Emissions ~1000 ppm)
-                    </button>
-                </div>
-            </div>
-
             <!-- Parameters Card -->
             <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg space-y-5">
                 <h3 class="text-sm font-semibold text-white">Environmental Parameters</h3>
@@ -66,7 +50,7 @@
                 <!-- pCO2 Slider -->
                 <div class="space-y-2">
                     <div class="flex justify-between items-center text-sm">
-                        <label for="pco2-slider" class="text-slate-300 font-medium">Atmospheric pCO<sub>2</sub></label>
+                        <label for="pco2-slider" class="text-slate-300 font-medium">Atmospheric pCO₂</label>
                         <span id="val-pco2" class="mono text-sky-400 font-semibold">415 ppm</span>
                     </div>
                     <input type="range" id="pco2-slider" min="200" max="1500" step="10" value="415" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
@@ -125,7 +109,7 @@
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-sm font-semibold text-white">Carbonate System Speciation vs. pH</h3>
                     <div class="flex gap-4 text-xs">
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>CO<sub>2</sub>*(aq)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>CO₂*(aq)</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>HCO<sub>3</sub><sup>-</sup></span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>CO<sub>3</sub><sup>2-</sup></span>
                     </div>
@@ -206,18 +190,6 @@
             phMarker.setAttribute('cx', Math.max(10, Math.min(490, xPos)));
             phMarker.setAttribute('cy', Math.max(20, Math.min(230, yPos)));
         }
-
-        document.getElementById('preset-ssp1').addEventListener('click', () => {
-            pco2Slider.value = 450;
-            tempSlider.value = 18.0;
-            updateCalculator();
-        });
-
-        document.getElementById('preset-ssp5').addEventListener('click', () => {
-            pco2Slider.value = 1000;
-            tempSlider.value = 24.0;
-            updateCalculator();
-        });
 
         document.getElementById('reset-btn').addEventListener('click', () => {
             pco2Slider.value = 415;
