@@ -122,25 +122,37 @@
                     </div>
                 </div>
 
-                <!-- SVG Profile Canvas -->
-                <div class="w-full bg-slate-950 rounded-lg border border-slate-800/80 p-2 relative" style="height: 320px;">
-                    <svg id="profile-svg" class="w-full h-full overflow-visible" viewBox="0 0 600 300" preserveAspectRatio="none">
-                        <!-- Grid lines -->
-                        <line x1="0" y1="75" x2="600" y2="75" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
-                        <line x1="0" y1="150" x2="600" y2="150" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
-                        <line x1="0" y1="225" x2="600" y2="225" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                <!-- SVG Profile Canvas (Vertical Depth Orientation) -->
+                <div class="w-full bg-slate-950 rounded-lg border border-slate-800/80 p-2 relative" style="height: 360px;">
+                    <svg id="profile-svg" class="w-full h-full overflow-visible" viewBox="0 0 600 320" preserveAspectRatio="none">
+                        <!-- Horizontal grid lines representing depth intervals -->
+                        <line x1="40" y1="60" x2="580" y2="60" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                        <line x1="40" y1="120" x2="580" y2="120" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                        <line x1="40" y1="180" x2="580" y2="180" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                        <line x1="40" y1="240" x2="580" y2="240" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
                         
-                        <!-- Smooth Solute Curves (Okabe-Ito Palette) -->
+                        <!-- Depth Axis (Y-Axis line on the left) -->
+                        <line x1="40" y1="20" x2="40" y2="300" stroke="#475569" stroke-width="2"/>
+                        <!-- Concentration Axis (X-Axis line at the bottom) -->
+                        <line x1="40" y1="300" x2="580" y2="300" stroke="#475569" stroke-width="2"/>
+
+                        <!-- Depth Tick Labels -->
+                        <text x="15" y="25" fill="#94a3b8" font-size="10" font-family="monospace">0 cm (SWI)</text>
+                        <text x="15" y="100" fill="#94a3b8" font-size="10" font-family="monospace">5 cm</text>
+                        <text x="15" y="160" fill="#94a3b8" font-size="10" font-family="monospace">10 cm</text>
+                        <text x="15" y="220" fill="#94a3b8" font-size="10" font-family="monospace">15 cm</text>
+                        <text x="15" y="300" fill="#94a3b8" font-size="10" font-family="monospace">20 cm</text>
+
+                        <!-- Smooth Solute Curves -->
                         <path id="path-o2" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
                         <path id="path-no3" fill="none" stroke="#34d399" stroke-width="2"/>
                         <path id="path-so4" fill="none" stroke="#fbbf24" stroke-width="2"/>
                         <path id="path-ch4" fill="none" stroke="#818cf8" stroke-width="2"/>
                     </svg>
                 </div>
-                <div class="flex justify-between text-xs text-slate-500 mt-2 font-mono">
-                    <span>SWI (0 cm)</span>
-                    <span>10 cm Depth</span>
-                    <span>20 cm Depth</span>
+                <div class="flex justify-between text-xs text-slate-500 mt-2 font-mono px-4">
+                    <span>Low Concentration</span>
+                    <span>High Concentration →</span>
                 </div>
             </div>
 
@@ -324,8 +336,8 @@
             let currentSmtz = smtzDepth;
 
             for (let i = 0; i <= 60; i++) {
-                const z = (i / 60) * depthMax; // cm
-                const xCoord = (z / depthMax) * 600;
+                const z = (i / 60) * depthMax; // cm from 0 to 20
+                const yCoord = 20 + (z / depthMax) * 280;
 
                 // 1. Oxygen: smooth error function / exponential decay down to zero
                 let o2 = BW_O2 * Math.exp(-Math.pow(z / oxicPenetration, 1.5));
@@ -354,16 +366,16 @@
                     ch4 = 3000 * Math.pow(fracCh4, 2.0);
                 }
 
-                // SVG coordinate mappings (ViewBox 600x300, Y inverted)
-                const yO2 = 270 - (o2 / 350) * 250;
-                const yNo3 = 270 - ((no3 * 2) / 120) * 250;
-                const ySo4 = 270 - (so4 / 35000) * 250;
-                const yCh4 = 270 - (ch4 / 3500) * 250;
+                // X-axis: Concentrations mapped horizontally from left (x = 40) to right (x = 580)
+                const xO2 = 40 + (o2 / 350) * 540;
+                const xNo3 = 40 + ((no3 * 2) / 120) * 540;
+                const xSo4 = 40 + (so4 / 35000) * 540;
+                const xCh4 = 40 + (ch4 / 3500) * 540;
 
-                pointsO2.push(`${xCoord},${Math.max(20, Math.min(280, yO2))}`);
-                pointsNo3.push(`${xCoord},${Math.max(20, Math.min(280, yNo3))}`);
-                pointsSo4.push(`${xCoord},${Math.max(20, Math.min(280, ySo4))}`);
-                pointsCh4.push(`${xCoord},${Math.max(20, Math.min(280, yCh4))}`);
+                pointsO2.push(`${Math.max(40, Math.min(580, xO2))},${yCoord}`);
+                pointsNo3.push(`${Math.max(40, Math.min(580, xNo3))},${yCoord}`);
+                pointsSo4.push(`${Math.max(40, Math.min(580, xSo4))},${yCoord}`);
+                pointsCh4.push(`${Math.max(40, Math.min(580, xCh4))},${yCoord}`);
             }
 
             pathO2.setAttribute('d', `M ${pointsO2.join(' L ')}`);
