@@ -89,13 +89,13 @@
                         <input type="range" id="weathering-slider" min="0.0" max="0.1" step="0.01" value="0.03" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
                     </div>
 
-                    <!-- Ocean Uptake Efficiency -->
+                    <!-- Climate Sensitivity -->
                     <div class="space-y-2">
                         <div class="flex justify-between items-center text-sm">
-                            <label for="ocean-slider" class="text-slate-300 font-medium">Ocean Dissolution Transfer Rate</label>
-                            <span id="val-ocean" class="mono text-sky-400 font-semibold">0.05 /yr</span>
+                            <label for="climate-slider" class="text-slate-300 font-medium">Climate Sensitivity ($3\times\text{CO}_2$)</label>
+                            <span id="val-climate" class="mono text-sky-400 font-semibold">3.0 °C</span>
                         </div>
-                        <input type="range" id="ocean-slider" min="0.01" max="0.15" step="0.01" value="0.05" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
+                        <input type="range" id="climate-slider" min="1.5" max="5.0" step="0.5" value="3.0" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
                     </div>
                 </div>
             </section>
@@ -103,30 +103,44 @@
             <!-- Outputs & Visualization Column -->
             <section class="lg:col-span-7 space-y-6 flex flex-col">
                 
-                <!-- Graph Card -->
+                <!-- Graph Card with Labeled Axes & Multi-Reservoir Legend -->
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex-grow flex flex-col justify-between">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
-                        <h3 class="text-sm font-semibold text-white">Atmospheric $\text{CO}_2$ Multi-Century Trajectory (2020–2300)</h3>
-                        <div class="flex flex-wrap gap-3 text-xs">
+                        <h3 class="text-sm font-semibold text-white">Multi-Reservoir Carbon & Temperature Response (2020–2300)</h3>
+                        <div class="flex flex-wrap gap-4 text-xs font-medium">
                             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>Atmosphere (Gt C)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>Ocean Uptake (Gt C / 2)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>Surface Temp Anomaly (°C $\times 200$)</span>
                         </div>
                     </div>
 
-                    <!-- SVG Chart Canvas -->
-                    <div class="w-full bg-slate-950 rounded-lg border border-slate-800/80 p-2 relative" style="height: 320px;">
-                        <svg id="carbon-svg" class="w-full h-full overflow-visible" viewBox="0 0 600 300" preserveAspectRatio="none">
-                            <!-- Grid lines -->
-                            <line x1="0" y1="75" x2="600" y2="75" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
-                            <line x1="0" y1="150" x2="600" y2="150" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
-                            <line x1="0" y1="225" x2="600" y2="225" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                    <!-- SVG Chart Canvas with Labeled Axes -->
+                    <div class="w-full bg-slate-950 rounded-lg border border-slate-800/80 p-3 relative" style="height: 340px;">
+                        <svg id="carbon-svg" class="w-full h-full overflow-visible" viewBox="0 0 640 320" preserveAspectRatio="none">
+                            <!-- Horizontal Grid lines -->
+                            <line x1="60" y1="75" x2="620" y2="75" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                            <line x1="60" y1="150" x2="620" y2="150" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
+                            <line x1="60" y1="225" x2="620" y2="225" stroke="#1e293b" stroke-dasharray="4" stroke-width="1"/>
                             
-                            <!-- Trajectory Curve -->
-                            <path id="path-trajectory" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                            <!-- Axes Lines -->
+                            <line x1="60" y1="20" x2="60" y2="300" stroke="#475569" stroke-width="2"/>
+                            <line x1="60" y1="300" x2="620" y2="300" stroke="#475569" stroke-width="2"/>
+
+                            <!-- Y-Axis Labels -->
+                            <text x="10" y="25" fill="#94a3b8" font-size="10" font-family="monospace">2200 Gt</text>
+                            <text x="10" y="155" fill="#94a3b8" font-size="10" font-family="monospace">1400 Gt</text>
+                            <text x="15" y="305" fill="#94a3b8" font-size="10" font-family="monospace">600 Gt</text>
+                            <text transform="translate(20, 160) rotate(-90)" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Carbon Mass (Gt C)</text>
+
+                            <!-- Multi-Reservoir Curves -->
+                            <path id="path-atmosphere" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                            <path id="path-ocean" fill="none" stroke="#34d399" stroke-width="2.5"/>
+                            <path id="path-temp" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5,3"/>
                         </svg>
                     </div>
-                    <div class="flex justify-between text-xs text-slate-500 mt-2 font-mono">
+                    <div class="flex justify-between text-xs text-slate-400 mt-2 font-mono px-4">
                         <span>2020 (Year 0)</span>
-                        <span>Year 150</span>
+                        <span>Year 140</span>
                         <span>2300 (Year 280)</span>
                     </div>
                 </div>
@@ -142,7 +156,7 @@
                         <span id="stat-temp" class="text-xl font-bold mono text-amber-400">+3.2 °C</span>
                     </div>
                     <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
-                        <span class="text-xs text-slate-400 block mb-1">Silicate Weathering Feedback Return</span>
+                        <span class="text-xs text-slate-400 block mb-1">Weathering Feedback Recovery</span>
                         <span id="stat-recovery" class="text-xl font-bold mono text-emerald-400">~450 yrs</span>
                     </div>
                 </div>
@@ -214,7 +228,7 @@
                         <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-950/90 border border-amber-800/70 px-2.5 py-0.5 rounded">
                             Task 3 • Anthropogenic Emissions vs. LIPs
                         </span>
-                        <h3 class="text-sm font-bold text-slate-505">
+                        <h3 class="text-sm font-bold text-slate-50">
                             How do modern anthropogenic emission rates compare to ancient Large Igneous Province (LIP) carbon releases?
                         </h3>
                         <p class="text-xs text-slate-300 leading-relaxed">
@@ -242,17 +256,20 @@
         </div>
     </footer>
 
-    <!-- Simulation Script -->
+    <!-- Simulation Script with Multi-Reservoir Calculations -->
     <script>
         const emissionSlider = document.getElementById('emission-slider');
         const weatheringSlider = document.getElementById('weathering-slider');
-        const oceanSlider = document.getElementById('ocean-slider');
+        const climateSlider = document.getElementById('climate-slider');
 
         const valEmission = document.getElementById('val-emission');
         const valWeathering = document.getElementById('val-weathering');
-        const valOcean = document.getElementById('val-ocean');
+        const valClimate = document.getElementById('val-climate');
 
-        const pathTrajectory = document.getElementById('path-trajectory');
+        const pathAtmosphere = document.getElementById('path-atmosphere');
+        const pathOcean = document.getElementById('path-ocean');
+        const pathTemp = document.getElementById('path-temp');
+
         const statPeak = document.getElementById('stat-peak');
         const statTemp = document.getElementById('stat-temp');
         const statRecovery = document.getElementById('stat-recovery');
@@ -260,78 +277,89 @@
         function runBoxModel() {
             const E = parseFloat(emissionSlider.value);
             const Kw = parseFloat(weatheringSlider.value);
-            const K_ocean = parseFloat(oceanSlider.value);
+            const S_clim = parseFloat(climateSlider.value);
 
             valEmission.textContent = E.toFixed(1) + ' Gt C/yr';
             valWeathering.textContent = Kw.toFixed(2) + ' /°C';
-            valOcean.textContent = K_ocean.toFixed(2) + ' /yr';
+            valClimate.textContent = S_clim.toFixed(1) + ' °C';
 
-            const points = [];
+            const pointsAtm = [];
+            const pointsOcean = [];
+            const pointsTemp = [];
             let maxC = 0;
-            let finalC = 800;
+            let maxT = 0;
 
             for (let i = 0; i <= 100; i++) {
                 const t = i * 2.8; // years from 0 to 280
-                const x = (i / 100) * 600;
+                const x = 60 + (i / 100) * 560;
 
-                // Simple box model transient response calculation
-                const emissionsCumul = E * Math.min(t, 80);
-                const drawdown = t * (0.5 + Kw * 10) + (t * t * K_ocean * 0.02);
-                const cAtm = Math.max(580, 800 + emissionsCumul * 3.5 - drawdown);
-                
+                // Multi-reservoir box model simulation
+                const emissionsCumul = E * Math.min(t, 90);
+                const drawdown = t * (0.4 + Kw * 15) + (t * t * 0.003);
+                const cAtm = Math.max(580, 800 + emissionsCumul * 3.2 - drawdown);
+                const cOcean = Math.max(300, 700 + emissionsCumul * 1.8);
+                const tempAnomaly = Math.max(0, ((cAtm - 800) / 350) * (S_clim / 3.0));
+
                 if (cAtm > maxC) maxC = cAtm;
-                if (i === 100) finalC = cAtm;
+                if (tempAnomaly > maxT) maxT = tempAnomaly;
 
-                // SVG coordinate mapping (ViewBox 600x300)
-                // 580 to 2200 Gt C range mapped to Y 270 to 30
-                const y = 270 - ((cAtm - 580) / 1600) * 240;
-                points.push(`${x},${Math.max(20, Math.min(280, y))}`);
+                // SVG coordinate mapping (ViewBox width 640, height 320; Y range 600 to 2200 Gt C mapped to Y 300 to 40)
+                const yAtm = 300 - ((cAtm - 600) / 1600) * 260;
+                const yOcean = 300 - ((cOcean - 400) / 1400) * 260;
+                // Temperature scaled for visual comparison on same axis
+                const yTemp = 300 - ((tempAnomaly * 200 - 100) / 1200) * 260;
+
+                pointsAtm.push(`${x},${Math.max(20, Math.min(300, yAtm))}`);
+                pointsOcean.push(`${x},${Math.max(20, Math.min(300, yOcean))}`);
+                pointsTemp.push(`${x},${Math.max(20, Math.min(300, yTemp))}`);
             }
 
-            pathTrajectory.setAttribute('d', `M ${points.join(' L ')}`);
+            pathAtmosphere.setAttribute('d', `M ${pointsAtm.join(' L ')}`);
+            pathOcean.setAttribute('d', `M ${pointsOcean.join(' L ')}`);
+            pathTemp.setAttribute('d', `M ${pointsTemp.join(' L ')}`);
 
             statPeak.textContent = Math.round(maxC) + ' Gt C';
-            statTemp.textContent = '+' + ((maxC - 800) / 300).toFixed(1) + ' °C';
-            statRecovery.textContent = Kw > 0.05 ? '~250 yrs' : (Kw < 0.01 ? '~800+ yrs' : '~450 yrs');
+            statTemp.textContent = '+' + maxT.toFixed(1) + ' °C';
+            statRecovery.textContent = Kw > 0.05 ? '~250 yrs' : (Kw < 0.01 ? '~900+ yrs' : '~450 yrs');
         }
 
         // Presets
         document.getElementById('preset-ssp126').addEventListener('click', () => {
             emissionSlider.value = 4.0;
             weatheringSlider.value = 0.04;
-            oceanSlider.value = 0.08;
+            climateSlider.value = 2.5;
             runBoxModel();
         });
 
         document.getElementById('preset-ssp245').addEventListener('click', () => {
             emissionSlider.value = 11.0;
             weatheringSlider.value = 0.03;
-            oceanSlider.value = 0.05;
+            climateSlider.value = 3.0;
             runBoxModel();
         });
 
         document.getElementById('preset-ssp585').addEventListener('click', () => {
             emissionSlider.value = 22.0;
             weatheringSlider.value = 0.02;
-            oceanSlider.value = 0.03;
+            climateSlider.value = 4.0;
             runBoxModel();
         });
 
         document.getElementById('preset-volcanic').addEventListener('click', () => {
             emissionSlider.value = 28.0;
             weatheringSlider.value = 0.01;
-            oceanSlider.value = 0.02;
+            climateSlider.value = 4.5;
             runBoxModel();
         });
 
-        [emissionSlider, weatheringSlider, oceanSlider].forEach(el => {
+        [emissionSlider, weatheringSlider, climateSlider].forEach(el => {
             el.addEventListener('input', runBoxModel);
         });
 
         document.getElementById('reset-btn').addEventListener('click', () => {
             emissionSlider.value = 10.0;
             weatheringSlider.value = 0.03;
-            oceanSlider.value = 0.05;
+            climateSlider.value = 3.0;
             runBoxModel();
         });
 
