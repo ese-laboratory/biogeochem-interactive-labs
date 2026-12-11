@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EAS 6611: Biogeochemical Cycles | Interactive Virtual Labs</title>
+    <title>EAS 6211: Biogeochemical Cycles | Interactive Virtual Labs</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>body { font-family: 'Inter', sans-serif; }</style>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        *:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+    </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between antialiased">
 
@@ -14,8 +17,8 @@
     <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur">
         <div class="max-w-6xl mx-auto px-6 py-6">
             <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">Georgia Institute of Technology</span>
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-2">EAS 6611: Biogeochemical Cycles</h1>
-            <p class="text-sm text-slate-400 mt-1">Interactive Quantitative Exploration Labs • WCAG 2.1 Level AA Compliant</p>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-2">EAS 6211: Biogeochemical Cycles</h1>
+            <p class="text-sm text-slate-400 mt-1">Interactive Quantitative Exploration Labs &bull; WCAG 2.1 Level AA Compliant</p>
         </div>
     </header>
 
@@ -23,53 +26,53 @@
     <main class="max-w-6xl mx-auto px-6 py-12 w-full grid grid-cols-1 md:grid-cols-3 gap-6">
         
         <!-- Module 1 -->
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex flex-col justify-between">
+        <article class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex flex-col justify-between">
             <div>
                 <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Module 1</span>
-                <h2 class="text-lg font-bold text-white mt-3">Global Carbon Box Model & Silicate Feedback</h2>
-                <p class="text-xs text-slate-400 mt-2">Multi-century carbon cycle simulations, silicate weathering feedbacks, and IPCC SSP emission scenarios.</p>
+                <h2 class="text-lg font-bold text-white mt-3">Global Carbon Box Model &amp; Carbonate Compensation</h2>
+                <p class="text-xs text-slate-400 mt-2">Multi-century carbon cycle simulations, silicate weathering feedbacks, deep-sea carbonate compensation, and IPCC scenarios.</p>
             </div>
             <div class="mt-6">
-                <a href="./carbon-cycle-feedbacks/" class="block w-full text-center py-2 px-4 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-medium transition">
+                <a href="./carbon-cycle-feedbacks/" class="block w-full text-center py-2 px-4 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold transition">
                     Launch Module 1
                 </a>
             </div>
-        </div>
+        </article>
 
         <!-- Module 2 -->
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex flex-col justify-between">
+        <article class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex flex-col justify-between">
             <div>
                 <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Module 2</span>
                 <h2 class="text-lg font-bold text-white mt-3">Seawater Carbonate Chemistry Explorer</h2>
-                <p class="text-xs text-slate-400 mt-2">Ocean acidification, DIC speciation, pH buffering, and carbonate saturation horizon dynamics.</p>
+                <p class="text-xs text-slate-400 mt-2">Ocean acidification, DIC speciation, pH buffering, Revelle factor, and carbonate saturation state dynamics.</p>
             </div>
             <div class="mt-6">
-                <a href="./carbonate-explorer/" class="block w-full text-center py-2 px-4 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-medium transition">
+                <a href="./carbonate-explorer/" class="block w-full text-center py-2 px-4 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold transition">
                     Launch Module 2
                 </a>
             </div>
-        </div>
+        </article>
 
         <!-- Module 3 -->
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex flex-col justify-between">
+        <article class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex flex-col justify-between">
             <div>
                 <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Module 3</span>
-                <h2 class="text-lg font-bold text-white mt-3">Microbial Redox Ladder & Sequencer</h2>
+                <h2 class="text-lg font-bold text-white mt-3">Microbial Redox Ladder &amp; Sequencer</h2>
                 <p class="text-xs text-slate-400 mt-2">1D early diagenetic reaction-transport modeling, thermodynamic zonation, and sediment depth profiles.</p>
             </div>
             <div class="mt-6">
-                <a href="./sediment-redox/" class="block w-full text-center py-2 px-4 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-medium transition">
+                <a href="./sediment-redox/" class="block w-full text-center py-2 px-4 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold transition">
                     Launch Module 3
                 </a>
             </div>
-        </div>
+        </article>
 
     </main>
 
     <!-- Footer -->
     <footer class="border-t border-slate-800 bg-slate-900/40 py-6">
         <div class="max-w-6xl mx-auto px-6 text-center text-xs text-slate-500">
-            <p>Hosted on GitHub Pages • Integrated with Canvas LMS</p>
+            <p>EAS 6211 &bull; Hosted on GitHub Pages &bull; Integrated with Canvas LMS</p>
         </div>
     </footer>
 
