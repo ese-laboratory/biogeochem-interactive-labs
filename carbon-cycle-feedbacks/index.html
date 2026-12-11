@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Carbon Box Model & Carbonate Compensation | EAS 6611</title>
+    <title>Global Carbon Box Model &amp; Carbonate Compensation | EAS 6211</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; }
         .mono { font-family: 'JetBrains Mono', monospace; }
         input[type="range"] { accent-color: #38bdf8; }
+        *:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
@@ -24,13 +25,13 @@
                 </a>
                 <div>
                     <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Module 1</span>
-                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Global Carbon Box Model & Carbonate Compensation</h1>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Global Carbon Box Model &amp; Carbonate Compensation</h1>
                 </div>
             </div>
             <div class="flex items-center gap-3">
                 <div class="bg-slate-900 p-1 rounded-lg border border-slate-800 flex gap-1">
-                    <button id="view-reservoirs-btn" class="px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-white transition">Reservoirs</button>
-                    <button id="view-fluxes-btn" class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">Fluxes & Dissolution</button>
+                    <button id="view-reservoirs-btn" class="px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-slate-950 font-semibold transition">Reservoirs</button>
+                    <button id="view-fluxes-btn" class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">Fluxes &amp; Dissolution</button>
                     <button id="view-temp-btn" class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">Temperature</button>
                 </div>
                 <button id="reset-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">
@@ -54,7 +55,7 @@
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg">
                     <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2">
                         <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                        IPCC & Geological Scenarios
+                        IPCC &amp; Geological Scenarios
                     </h3>
                     <div class="grid grid-cols-2 gap-2 text-xs">
                         <button id="preset-ssp126" class="px-3 py-2 font-medium rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20 hover:bg-sky-500/20 transition text-center">
@@ -74,7 +75,7 @@
 
                 <!-- Parameters Card -->
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-lg space-y-5">
-                    <h3 class="text-sm font-semibold text-white">System Forcing & Feedback Parameters</h3>
+                    <h3 class="text-sm font-semibold text-white">System Forcing &amp; Feedback Parameters</h3>
 
                     <!-- Emission Rate -->
                     <div class="space-y-2">
@@ -88,8 +89,8 @@
                     <!-- Silicate Weathering Feedback -->
                     <div class="space-y-2">
                         <div class="flex justify-between items-center text-sm">
-                            <label for="weathering-slider" class="text-slate-300 font-medium">Silicate Weathering ($k_w$)</label>
-                            <span id="val-weathering" class="mono text-sky-400 font-semibold">0.03 /°C</span>
+                            <label for="weathering-slider" class="text-slate-300 font-medium">Silicate Weathering (<em>k</em><sub>w</sub>)</label>
+                            <span id="val-weathering" class="mono text-sky-400 font-semibold">0.03 /&deg;C</span>
                         </div>
                         <input type="range" id="weathering-slider" min="0.0" max="0.1" step="0.01" value="0.03" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
                     </div>
@@ -97,18 +98,18 @@
                     <!-- Carbonate Compensation Feedback -->
                     <div class="space-y-2">
                         <div class="flex justify-between items-center text-sm">
-                            <label for="carbonate-slider" class="text-slate-300 font-medium">Carbonate Dissolution ($k_c$)</label>
+                            <label for="carbonate-slider" class="text-slate-300 font-medium">Carbonate Dissolution (<em>k</em><sub>c</sub>)</label>
                             <span id="val-carbonate" class="mono text-sky-400 font-semibold">0.05</span>
                         </div>
                         <input type="range" id="carbonate-slider" min="0.0" max="0.15" step="0.01" value="0.05" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
-                        <p class="text-[11px] text-slate-500">Controls deep-sea $\text{CaCO}_3$ sediment dissolution rate and long-term alkalinity buffering.</p>
+                        <p class="text-[11px] text-slate-500">Controls deep-sea CaCO<sub>3</sub> sediment dissolution rate and long-term alkalinity buffering.</p>
                     </div>
 
                     <!-- Climate Sensitivity -->
                     <div class="space-y-2">
                         <div class="flex justify-between items-center text-sm">
-                            <label for="climate-slider" class="text-slate-300 font-medium">Climate Sensitivity ($S$)</label>
-                            <span id="val-climate" class="mono text-sky-400 font-semibold">3.0 °C</span>
+                            <label for="climate-slider" class="text-slate-300 font-medium">Climate Sensitivity (<em>S</em>)</label>
+                            <span id="val-climate" class="mono text-sky-400 font-semibold">3.0 &deg;C</span>
                         </div>
                         <input type="range" id="climate-slider" min="1.5" max="5.0" step="0.5" value="3.0" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
                     </div>
@@ -125,7 +126,7 @@
                         <div id="chart-legend" class="flex flex-wrap gap-4 text-xs font-medium">
                             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>Atmosphere</span>
                             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>Ocean DIC</span>
-                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>Biosphere</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-400 inline-block"></span>CaCO<sub>3</sub> Dissolution Buffer</span>
                         </div>
                     </div>
 
@@ -150,7 +151,7 @@
                             <!-- Curves -->
                             <path id="path-curve1" fill="none" stroke="#38bdf8" stroke-width="3"/>
                             <path id="path-curve2" fill="none" stroke="#34d399" stroke-width="2.5"/>
-                            <path id="path-curve3" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+                            <path id="path-curve3" fill="none" stroke="#818cf8" stroke-width="2.5"/>
                         </svg>
                     </div>
                     <div class="flex justify-between text-xs text-slate-400 mt-2 font-mono px-4">
@@ -168,10 +169,10 @@
                     </div>
                     <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
                         <span class="text-xs text-slate-400 block mb-1">Equilibrium Surface Warming</span>
-                        <span id="stat-temp" class="text-xl font-bold mono text-amber-400">+3.2 °C</span>
+                        <span id="stat-temp" class="text-xl font-bold mono text-amber-400">+3.2 &deg;C</span>
                     </div>
                     <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-lg">
-                        <span class="text-xs text-slate-400 block mb-1">Weathering & Compensation Recovery</span>
+                        <span class="text-xs text-slate-400 block mb-1">Weathering &amp; Compensation Recovery</span>
                         <span id="stat-recovery" class="text-xl font-bold mono text-emerald-400">~380 yrs</span>
                     </div>
                 </div>
@@ -195,7 +196,7 @@
                 <article class="border border-slate-800 rounded-xl p-4 bg-slate-950/70 flex flex-col justify-between space-y-3">
                     <div class="space-y-2">
                         <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-sky-300 bg-sky-950/90 border border-sky-800/70 px-2.5 py-0.5 rounded">
-                            Task 1 • Oceanic Buffer Capacity
+                            Task 1 &bull; Oceanic Buffer Capacity
                         </span>
                         <h3 class="text-sm font-bold text-slate-50">
                             Why does atmospheric CO<sub>2</sub> drop rapidly initially when emissions cease, but leave a persistent multi-millennial airborne fraction?
@@ -218,13 +219,13 @@
                 <article class="border border-slate-800 rounded-xl p-4 bg-slate-950/70 flex flex-col justify-between space-y-3">
                     <div class="space-y-2">
                         <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950/90 border border-emerald-800/70 px-2.5 py-0.5 rounded">
-                            Task 2 • Carbonate Compensation Feedback
+                            Task 2 &bull; Carbonate Compensation Feedback
                         </span>
                         <h3 class="text-sm font-bold text-slate-50">
                             How does deep-sea carbonate sediment dissolution buffer atmospheric CO<sub>2</sub> on multi-millennial timescales?
                         </h3>
                         <p class="text-xs text-slate-300 leading-relaxed">
-                            Adjust the Carbonate Dissolution ($k_c$) slider and observe how enhanced deep-sea sediment neutralization accelerates the long-term atmospheric drawdown tail.
+                            Adjust the Carbonate Dissolution (<em>k</em><sub>c</sub>) slider and observe how enhanced deep-sea sediment neutralization accelerates the long-term atmospheric drawdown tail.
                         </p>
                     </div>
                     <details class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
@@ -232,7 +233,7 @@
                             Reveal Biogeochemical Explanation
                         </summary>
                         <p class="mt-2 text-slate-300 leading-relaxed">
-                            When anthropogenic CO<sub>2</sub> invades the ocean, deep-water carbonate ion concentrations fall, shoaling the lysocline and causing deep-sea $\mathrm{CaCO}_3$ sediments to dissolve ($\mathrm{CaCO}_3 + \mathrm{CO}_2 + \mathrm{H}_2\mathrm{O} \rightarrow \mathrm{Ca}^{2+} + 2\mathrm{HCO}_3^-$). This adds alkalinity to seawater, increasing its capacity to absorb more atmospheric $\mathrm{CO}_2$ over 5,000–10,000 years.
+                            When anthropogenic CO<sub>2</sub> invades the ocean, deep-water carbonate ion concentrations fall, shoaling the lysocline and causing deep-sea CaCO<sub>3</sub> sediments to dissolve (CaCO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O &rarr; Ca<sup>2+</sup> + 2HCO<sub>3</sub><sup>&minus;</sup>). This adds alkalinity to seawater, increasing its capacity to absorb more atmospheric CO<sub>2</sub> over 5,000–10,000 years.
                         </p>
                     </details>
                 </article>
@@ -241,13 +242,13 @@
                 <article class="border border-slate-800 rounded-xl p-4 bg-slate-950/70 flex flex-col justify-between space-y-3">
                     <div class="space-y-2">
                         <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-950/90 border border-amber-800/70 px-2.5 py-0.5 rounded">
-                            Task 3 • Silicate Weathering vs. Compensation
+                            Task 3 &bull; Silicate Weathering vs. Compensation
                         </span>
                         <h3 class="text-sm font-bold text-slate-50">
                             What is the difference in timescale between carbonate compensation and silicate weathering thermostats?
                         </h3>
                         <p class="text-xs text-slate-300 leading-relaxed">
-                            Compare the response times when adjusting $k_w$ versus $k_c$ to see which feedback neutralizes ocean acidification first.
+                            Compare the response times when adjusting <em>k</em><sub>w</sub> versus <em>k</em><sub>c</sub> to see which feedback neutralizes ocean acidification first.
                         </p>
                     </div>
                     <details class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
@@ -255,7 +256,7 @@
                             Reveal Biogeochemical Explanation
                         </summary>
                         <p class="mt-2 text-slate-300 leading-relaxed">
-                            Carbonate compensation acts relatively fast (~5-10 kyr) because the ocean sediment $\mathrm{CaCO}_3$ reservoir is large and directly exposed to acidified bottom waters. Silicate weathering acts on longer timescales (~100-400 kyr) because it is limited by continental runoff rates and rock exposure kinetics.
+                            Carbonate compensation acts relatively fast (~5–10 kyr) because the ocean sediment CaCO<sub>3</sub> reservoir is large and directly exposed to acidified bottom waters. Silicate weathering acts on longer timescales (~100–400 kyr) because it is limited by continental runoff rates and rock exposure kinetics.
                         </p>
                     </details>
                 </article>
@@ -267,7 +268,7 @@
     <!-- Footer -->
     <footer class="border-t border-slate-800 bg-slate-900/40 py-6 mt-12">
         <div class="max-w-7xl mx-auto px-6 text-center text-xs text-slate-500">
-            <p>EAS 6611 Biogeochemical Cycles • Global Carbon Box Model • WCAG 2.1 Level AA Compliant</p>
+            <p>EAS 6211 Biogeochemical Cycles &bull; Global Carbon Box Model &bull; WCAG 2.1 Level AA Compliant</p>
         </div>
     </footer>
 
@@ -326,7 +327,7 @@
             [viewReservoirsBtn, viewFluxesBtn, viewTempBtn].forEach(b => {
                 b.className = "px-3 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition";
             });
-            btn.className = "px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-white transition";
+            btn.className = "px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-slate-950 font-semibold transition";
         }
 
         function runBoxModel() {
@@ -336,9 +337,9 @@
             const S_clim = parseFloat(climateSlider.value);
 
             valEmission.textContent = E.toFixed(1) + ' Gt C/yr';
-            valWeathering.textContent = Kw.toFixed(2) + ' /°C';
+            valWeathering.textContent = Kw.toFixed(2) + ' /\u00B0C';
             valCarbonate.textContent = Kc.toFixed(2);
-            valClimate.textContent = S_clim.toFixed(1) + ' °C';
+            valClimate.textContent = S_clim.toFixed(1) + ' \u00B0C';
 
             const pts1 = [];
             const pts2 = [];
@@ -368,7 +369,7 @@
                     chartLegend.innerHTML = `
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>Atmosphere</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>Ocean DIC</span>
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-400 inline-block"></span>CaCO₃ Dissolution Buffer</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-400 inline-block"></span>CaCO<sub>3</sub> Dissolution Buffer</span>
                     `;
                     lblYTop.textContent = "2200 Gt";
                     lblYMid.textContent = "1400 Gt";
@@ -408,12 +409,12 @@
                 } else {
                     chartTitle.textContent = "Surface Temperature Anomaly & Radiative Forcing";
                     chartLegend.innerHTML = `
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-400 inline-block"></span>Global Temp Anomaly (°C)</span>
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>Radiative Forcing (W/m²)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-400 inline-block"></span>Global Temp Anomaly (\u00B0C)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>Radiative Forcing (W/m\u00B2)</span>
                     `;
-                    lblYTop.textContent = "+6.0 °C";
-                    lblYMid.textContent = "+3.0 °C";
-                    lblYBot.textContent = "0.0 °C";
+                    lblYTop.textContent = "+6.0 \u00B0C";
+                    lblYMid.textContent = "+3.0 \u00B0C";
+                    lblYBot.textContent = "0.0 \u00B0C";
                     lblYTitle.textContent = "Anomaly & Forcing Scale";
 
                     const forcing = Math.max(0, 5.35 * Math.log(cAtm / 280));
@@ -436,7 +437,7 @@
             pathCurve3.setAttribute('d', `M ${pts3.join(' L ')}`);
 
             statPeak.textContent = Math.round(maxC) + ' Gt C';
-            statTemp.textContent = '+' + maxT.toFixed(1) + ' °C';
+            statTemp.textContent = '+' + maxT.toFixed(1) + ' \u00B0C';
             statRecovery.textContent = (Kw + Kc) > 0.08 ? '~380 yrs' : '~650 yrs';
         }
 
