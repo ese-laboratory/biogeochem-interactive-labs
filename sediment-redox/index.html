@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Microbial Redox Ladder & Electron Acceptor Sequencer | EAS 6611</title>
+    <title>Microbial Redox Ladder &amp; Electron Acceptor Sequencer | EAS 6211</title>
     <!-- Tailwind CSS v4 CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -11,6 +11,7 @@
         body { font-family: 'Inter', sans-serif; }
         .mono { font-family: 'JetBrains Mono', monospace; }
         input[type="range"] { accent-color: #38bdf8; }
+        *:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
@@ -25,12 +26,12 @@
                 </a>
                 <div>
                     <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20">Module 3</span>
-                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Microbial Redox Ladder & Electron Acceptor Sequencer</h1>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Microbial Redox Ladder &amp; Electron Acceptor Sequencer</h1>
                 </div>
             </div>
             <div class="flex items-center gap-3">
                 <div class="bg-slate-900 p-1 rounded-lg border border-slate-800 flex gap-1">
-                    <button id="view-profiles-btn" class="px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-white transition">Depth Profiles</button>
+                    <button id="view-profiles-btn" class="px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-slate-950 font-semibold transition">Depth Profiles</button>
                     <button id="view-ladder-btn" class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition">Redox Ladder Table</button>
                 </div>
                 <button id="reset-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition">
@@ -76,8 +77,8 @@
                 <!-- Organic Carbon Flux -->
                 <div class="space-y-2">
                     <div class="flex justify-between items-center text-sm">
-                        <label for="fom-slider" class="text-slate-300 font-medium">Organic Carbon Flux ($F_{\text{OM}}$)</label>
-                        <span id="val-fom" class="mono text-sky-400 font-semibold">15 mmol/m²/yr</span>
+                        <label for="fom-slider" class="text-slate-300 font-medium">Organic Carbon Flux (<em>F</em><sub>OM</sub>)</label>
+                        <span id="val-fom" class="mono text-sky-400 font-semibold">15 mmol/m&sup2;/yr</span>
                     </div>
                     <input type="range" id="fom-slider" min="2" max="60" step="1" value="15" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
                     <p class="text-[11px] text-slate-500">Higher flux accelerates respiration and compresses oxic/suboxic zones.</p>
@@ -86,7 +87,7 @@
                 <!-- Sedimentation Rate -->
                 <div class="space-y-2">
                     <div class="flex justify-between items-center text-sm">
-                        <label for="w-slider" class="text-slate-300 font-medium">Sedimentation Rate ($w$)</label>
+                        <label for="w-slider" class="text-slate-300 font-medium">Sedimentation Rate (<em>w</em>)</label>
                         <span id="val-w" class="mono text-sky-400 font-semibold">0.30 cm/yr</span>
                     </div>
                     <input type="range" id="w-slider" min="0.05" max="2.0" step="0.05" value="0.30" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
@@ -96,18 +97,18 @@
                 <!-- Bottom Water O2 -->
                 <div class="space-y-2">
                     <div class="flex justify-between items-center text-sm">
-                        <label for="o2-slider" class="text-slate-300 font-medium">Bottom Water $[\text{O}_2]$</label>
-                        <span id="val-o2" class="mono text-sky-400 font-semibold">250 µmol/L</span>
+                        <label for="o2-slider" class="text-slate-300 font-medium">Bottom Water [O<sub>2</sub>]</label>
+                        <span id="val-o2" class="mono text-sky-400 font-semibold">250 &mu;mol/L</span>
                     </div>
                     <input type="range" id="o2-slider" min="0" max="350" step="10" value="250" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
-                    <p class="text-[11px] text-slate-500">Can be lowered to 0 µmol/L to simulate anoxic bottom waters.</p>
+                    <p class="text-[11px] text-slate-500">Can be lowered to 0 &mu;mol/L to simulate anoxic bottom waters.</p>
                 </div>
 
                 <!-- Bottom Water Nitrate -->
                 <div class="space-y-2">
                     <div class="flex justify-between items-center text-sm">
-                        <label for="no3-slider" class="text-slate-300 font-medium">Bottom Water $[\text{NO}_3^-]$</label>
-                        <span id="val-no3" class="mono text-sky-400 font-semibold">30 µmol/L</span>
+                        <label for="no3-slider" class="text-slate-300 font-medium">Bottom Water [NO<sub>3</sub><sup>&minus;</sup>]</label>
+                        <span id="val-no3" class="mono text-sky-400 font-semibold">30 &mu;mol/L</span>
                     </div>
                     <input type="range" id="no3-slider" min="5" max="60" step="1" value="30" class="w-full bg-slate-800 rounded-lg h-2 cursor-pointer">
                 </div>
@@ -122,10 +123,10 @@
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
                     <h3 class="text-sm font-semibold text-white">Porewater Concentration Depth Profiles (0–20 cm)</h3>
                     <div class="flex flex-wrap gap-3 text-xs">
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>O₂ ($\mu\text{M}$)</span>
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>NO₃⁻ ($\mu\text{M} \times 2$)</span>
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>SO₄²⁻ ($\text{mM} \times 25$)</span>
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-400 inline-block"></span>CH₄ ($\mu\text{M} / 2$)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span>O<sub>2</sub> (&mu;M)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>NO<sub>3</sub><sup>&minus;</sup> (&mu;M &times; 2)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>SO<sub>4</sub><sup>2&minus;</sup> (mM &times; 25)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-indigo-400 inline-block"></span>CH<sub>4</sub> (&mu;M / 2)</span>
                     </div>
                 </div>
 
@@ -159,13 +160,13 @@
                 </div>
                 <div class="flex justify-between text-xs text-slate-500 mt-2 font-mono px-4">
                     <span>0 (Min Concentration)</span>
-                    <span>Concentration Increase → Max</span>
+                    <span>Concentration Increase &rarr; Max</span>
                 </div>
             </div>
 
             <!-- View 2: Thermodynamic Ladder Table (Hidden by default) -->
             <div id="view-ladder" class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg flex-grow hidden space-y-4">
-                <h3 class="text-sm font-semibold text-white">Thermodynamic Sequence & Gibbs Free Energy ($\Delta G^\circ'$)</h3>
+                <h3 class="text-sm font-semibold text-white">Thermodynamic Sequence &amp; Gibbs Free Energy (&Delta;<em>G</em>&deg;&prime;)</h3>
                 <div class="overflow-x-auto">
                     <table class="w-full text-xs text-left text-slate-300">
                         <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
@@ -173,44 +174,44 @@
                                 <th class="p-3">Metabolic Pathway</th>
                                 <th class="p-3">Electron Acceptor</th>
                                 <th class="p-3">Reaction Stoichiometry</th>
-                                <th class="p-3">$\Delta G^\circ'$ (kJ/mol C)</th>
+                                <th class="p-3">&Delta;<em>G</em>&deg;&prime; (kJ/mol C)</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-800">
                             <tr class="hover:bg-slate-800/40">
                                 <td class="p-3 font-medium text-sky-400">Aerobic Respiration</td>
-                                <td class="p-3">$\text{O}_2$</td>
-                                <td class="p-3 mono text-[11px]">CH₂O + O₂ → CO₂ + H₂O</td>
+                                <td class="p-3">O<sub>2</sub></td>
+                                <td class="p-3 mono text-[11px]">CH<sub>2</sub>O + O<sub>2</sub> &rarr; CO<sub>2</sub> + H<sub>2</sub>O</td>
                                 <td class="p-3 mono text-sky-400">-479 kJ</td>
                             </tr>
                             <tr class="hover:bg-slate-800/40">
                                 <td class="p-3 font-medium text-emerald-400">Denitrification</td>
-                                <td class="p-3">$\text{NO}_3^-$</td>
-                                <td class="p-3 mono text-[11px]">5CH₂O + 4NO₃⁻ → 2N₂ + 4HCO₃⁻ + CO₂</td>
+                                <td class="p-3">NO<sub>3</sub><sup>&minus;</sup></td>
+                                <td class="p-3 mono text-[11px]">5CH<sub>2</sub>O + 4NO<sub>3</sub><sup>&minus;</sup> &rarr; 2N<sub>2</sub> + 4HCO<sub>3</sub><sup>&minus;</sup> + CO<sub>2</sub></td>
                                 <td class="p-3 mono text-emerald-400">-448 kJ</td>
                             </tr>
                             <tr class="hover:bg-slate-800/40">
                                 <td class="p-3 font-medium text-purple-400">Mn(IV) Reduction</td>
-                                <td class="p-3">$\text{MnO}_2$</td>
-                                <td class="p-3 mono text-[11px]">CH₂O + 3CO₂ + 2MnO₂ → 2Mn²⁺ + 4HCO₃⁻</td>
+                                <td class="p-3">MnO<sub>2</sub></td>
+                                <td class="p-3 mono text-[11px]">CH<sub>2</sub>O + 3CO<sub>2</sub> + 2MnO<sub>2</sub> &rarr; 2Mn<sup>2+</sup> + 4HCO<sub>3</sub><sup>&minus;</sup></td>
                                 <td class="p-3 mono text-purple-400">-349 kJ</td>
                             </tr>
                             <tr class="hover:bg-slate-800/40">
                                 <td class="p-3 font-medium text-pink-400">Fe(III) Reduction</td>
-                                <td class="p-3">$\text{Fe(OH)}_3$</td>
-                                <td class="p-3 mono text-[11px]">CH₂O + 7CO₂ + 4Fe(OH)₃ → 4Fe²⁺ + 8HCO₃⁻</td>
+                                <td class="p-3">Fe(OH)<sub>3</sub></td>
+                                <td class="p-3 mono text-[11px]">CH<sub>2</sub>O + 7CO<sub>2</sub> + 4Fe(OH)<sub>3</sub> &rarr; 4Fe<sup>2+</sup> + 8HCO<sub>3</sub><sup>&minus;</sup></td>
                                 <td class="p-3 mono text-pink-400">-114 kJ</td>
                             </tr>
                             <tr class="hover:bg-slate-800/40">
                                 <td class="p-3 font-medium text-amber-400">Sulfate Reduction</td>
-                                <td class="p-3">$\text{SO}_4^{2-}$</td>
-                                <td class="p-3 mono text-[11px]">2CH₂O + SO₄²⁻ → H₂S + 2HCO₃⁻</td>
+                                <td class="p-3">SO<sub>4</sub><sup>2&minus;</sup></td>
+                                <td class="p-3 mono text-[11px]">2CH<sub>2</sub>O + SO<sub>4</sub><sup>2&minus;</sup> &rarr; H<sub>2</sub>S + 2HCO<sub>3</sub><sup>&minus;</sup></td>
                                 <td class="p-3 mono text-amber-400">-31 kJ</td>
                             </tr>
                             <tr class="hover:bg-slate-800/40">
                                 <td class="p-3 font-medium text-indigo-400">Methanogenesis</td>
-                                <td class="p-3">$\text{CO}_2$</td>
-                                <td class="p-3 mono text-[11px]">CH₃COOH → CH₄ + CO₂</td>
+                                <td class="p-3">CO<sub>2</sub></td>
+                                <td class="p-3 mono text-[11px]">CH<sub>3</sub>COOH &rarr; CH<sub>4</sub> + CO<sub>2</sub></td>
                                 <td class="p-3 mono text-indigo-400">-58 kJ</td>
                             </tr>
                         </tbody>
@@ -238,7 +239,7 @@
             <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-lg space-y-4">
                 <h3 class="text-sm font-semibold text-white flex items-center gap-2">
                     <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                    Guided Inquiry & Quantitative Exploration Tasks
+                    Guided Inquiry &amp; Quantitative Exploration Tasks
                 </h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                     <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
@@ -248,16 +249,16 @@
                     </div>
                     <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
                         <span class="font-semibold text-amber-400 block">Task 2: Anoxic Bottom Waters (OMZ)</span>
-                        <p class="text-slate-400">Drop bottom-water O₂ to 0 µmol/L and observe immediate surface denitrification and sulfate reduction.</p>
+                        <p class="text-slate-400">Drop bottom-water O<sub>2</sub> to 0 &mu;mol/L and observe immediate surface denitrification and sulfate reduction.</p>
                         <button class="task-load px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition font-medium" data-task="2">Load Task 2 Setup</button>
                     </div>
                     <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
-                        <span class="font-semibold text-amber-400 block">Task 3: Burial & Sedimentation Impact</span>
-                        <p class="text-slate-400">Test how higher sedimentation rates ($w$) stretch or compress the diagenetic zonation.</p>
+                        <span class="font-semibold text-amber-400 block">Task 3: Burial &amp; Sedimentation Impact</span>
+                        <p class="text-slate-400">Test how higher sedimentation rates (<em>w</em>) stretch or compress the diagenetic zonation.</p>
                         <button class="task-load px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition font-medium" data-task="3">Load Task 3 Setup</button>
                     </div>
                     <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
-                        <span class="font-semibold text-amber-400 block">Task 4: Sulfate Reduction & SMTZ</span>
+                        <span class="font-semibold text-amber-400 block">Task 4: Sulfate Reduction &amp; SMTZ</span>
                         <p class="text-slate-400">Locate the sulfate-methane transition zone and observe deep methanogenic accumulation.</p>
                         <button class="task-load px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition font-medium" data-task="4">Load Task 4 Setup</button>
                     </div>
@@ -270,7 +271,7 @@
     <!-- Footer -->
     <footer class="border-t border-slate-800 bg-slate-900/40 py-6 mt-12">
         <div class="max-w-7xl mx-auto px-6 text-center text-xs text-slate-500">
-            <p>EAS 6611 Biogeochemical Cycles • Microbial Redox Ladder & Diagenesis • WCAG 2.1 Level AA Compliant</p>
+            <p>EAS 6211 Biogeochemical Cycles &bull; Microbial Redox Ladder &amp; Diagenesis &bull; WCAG 2.1 Level AA Compliant</p>
         </div>
     </footer>
 
@@ -304,14 +305,14 @@
         viewProfilesBtn.addEventListener('click', () => {
             viewProfiles.classList.remove('hidden');
             viewLadder.classList.add('hidden');
-            viewProfilesBtn.className = "px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-white transition";
+            viewProfilesBtn.className = "px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-slate-950 font-semibold transition";
             viewLadderBtn.className = "px-3 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition";
         });
 
         viewLadderBtn.addEventListener('click', () => {
             viewLadder.classList.remove('hidden');
             viewProfiles.classList.add('hidden');
-            viewLadderBtn.className = "px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-white transition";
+            viewLadderBtn.className = "px-3 py-1.5 rounded-md text-xs font-medium bg-sky-500 text-slate-950 font-semibold transition";
             viewProfilesBtn.className = "px-3 py-1.5 rounded-md text-xs font-medium text-slate-400 hover:text-white transition";
         });
 
@@ -321,10 +322,10 @@
             const BW_O2 = parseFloat(o2Slider.value);
             const BW_NO3 = parseFloat(no3Slider.value);
 
-            valFom.textContent = FOM + ' mmol/m²/yr';
+            valFom.textContent = FOM + ' mmol/m\u00B2/yr';
             valW.textContent = W.toFixed(2) + ' cm/yr';
-            valO2.textContent = BW_O2 + ' µmol/L';
-            valNo3.textContent = BW_NO3 + ' µmol/L';
+            valO2.textContent = BW_O2 + ' \u00B5mol/L';
+            valNo3.textContent = BW_NO3 + ' \u00B5mol/L';
 
             const depthMax = 20.0; // cm
             const pointsO2 = [];
