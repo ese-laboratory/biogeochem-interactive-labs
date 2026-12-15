@@ -463,91 +463,63 @@
 
           <!-- Tab 2: Isotope & Rayleigh Profile -->
           <div id="panel-isotopes" role="tabpanel" aria-labelledby="tab-isotopes" hidden class="p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <h3 class="text-base font-bold text-slate-50">
                   &delta;<sup>15</sup>N Signatures &amp; Rayleigh Distillation Curve
                 </h3>
                 <p class="text-xs text-slate-400">
-                  Shared &permil; scale (&minus;30&permil; to +40&permil;): residual NO<sub>3</sub><sup>&minus;</sup> follows &delta;<sup>15</sup>N<sub>r</sub> = &delta;<sup>15</sup>N<sub>0</sub> &minus; &epsilon;<sub>w</sub> ln <em>f</em>, instantaneous efflux is &delta;<sup>15</sup>N<sub>r</sub> &minus; &epsilon;<sub>w</sub>, and cumulative product is &delta;<sup>15</sup>N<sub>0</sub> + &epsilon;<sub>w</sub> [<em>f</em> ln <em>f</em> / (1 &minus; <em>f</em>)].
+                  Compare N<sub>2</sub> fixation, reactive NO<sub>3</sub><sup>&minus;</sup>, OMZ residual nitrate, and N<sub>2</sub> efflux alongside &delta;<sup>15</sup>N<sub>r</sub> = &delta;<sup>15</sup>N<sub>0</sub> &minus; &epsilon;<sub>w</sub> ln <em>f</em>.
                 </p>
               </div>
-              <div class="flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-lg p-1 shrink-0" role="group" aria-label="WC efflux product mode">
-                <button type="button" id="efflux-mode-inst" aria-pressed="true"
-                  class="px-2.5 py-1 rounded text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition">
-                  Instantaneous
-                </button>
-                <button type="button" id="efflux-mode-cum" aria-pressed="false"
-                  class="px-2.5 py-1 rounded text-xs font-semibold text-slate-300 hover:text-white border border-transparent transition">
-                  Cumulative
-                </button>
-              </div>
+              <span id="iso-readout-pill" class="font-mono text-xs font-bold px-3 py-1 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/70">
+                f = 0.65 &bull; &epsilon;w = 22.0&permil;
+              </span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <!-- Left SVG: Aligned Per-Mil Signature Bars -->
               <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
-                <svg id="iso-bars-svg" viewBox="0 0 360 245" class="w-full h-auto block" role="img" aria-label="Delta 15N signature bars on shared per-mil scale from minus 30 to plus 40">
-                  <text x="14" y="18" fill="#e2e8f0" font-size="11" font-weight="700">Pool &amp; Efflux &delta;<sup>15</sup>N (&minus;30&permil; to +40&permil;)</text>
-                  <!-- Zero line at y = 136 (40 -> 32, 0 -> 136, -30 -> 214) -->
-                  <line x1="40" y1="136" x2="346" y2="136" stroke="#64748b" stroke-width="1.3" />
-                  <line x1="40" y1="32" x2="346" y2="32" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,3" />
-                  <line x1="40" y1="214" x2="346" y2="214" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,3" />
-                  <text x="35" y="35" text-anchor="end" fill="#94a3b8" font-size="9">+40</text>
-                  <text x="35" y="139" text-anchor="end" fill="#cbd5e1" font-size="9">0&permil;</text>
-                  <text x="35" y="217" text-anchor="end" fill="#94a3b8" font-size="9">&minus;30</text>
+                <svg id="iso-bars-svg" viewBox="0 0 360 230" class="w-full h-auto block" role="img" aria-label="Delta 15N signature bars by pathway and pool">
+                  <text x="14" y="20" fill="#e2e8f0" font-size="11" font-weight="700">&delta;15N Signatures (&permil;)</text>
+                  <line x1="34" y1="145" x2="344" y2="145" stroke="#475569" stroke-width="1.2" />
+                  <text x="28" y="148" text-anchor="end" fill="#94a3b8" font-size="9.5">0&permil;</text>
 
-                  <rect id="iso-rect-fix" x="54" y="136" width="46" height="3" rx="2" fill="#38bdf8" />
-                  <text id="iso-txt-fix" x="77" y="152" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="600">&minus;1.0&permil;</text>
-                  <text x="77" y="233" text-anchor="middle" fill="#cbd5e1" font-size="9">N2 Fix</text>
+                  <rect id="iso-rect-fix" x="48" y="145" width="48" height="10" rx="3" fill="#38bdf8" />
+                  <text id="iso-txt-fix" x="72" y="168" text-anchor="middle" fill="#38bdf8" font-size="10">-1.0&permil;</text>
+                  <text x="72" y="202" text-anchor="middle" fill="#cbd5e1" font-size="9.5">N2 Fix</text>
 
-                  <rect id="iso-rect-pool" x="128" y="118" width="46" height="18" rx="2" fill="#34d399" />
-                  <text id="iso-txt-pool" x="151" y="112" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="600">+6.8&permil;</text>
-                  <text x="151" y="233" text-anchor="middle" fill="#cbd5e1" font-size="9">Mean NO3-</text>
+                  <rect id="iso-rect-pool" x="122" y="102" width="48" height="43" rx="3" fill="#34d399" />
+                  <text id="iso-txt-pool" x="146" y="95" text-anchor="middle" fill="#34d399" font-size="10">+6.8&permil;</text>
+                  <text x="146" y="202" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Mean NO3-</text>
 
-                  <rect id="iso-rect-res" x="202" y="98" width="46" height="38" rx="2" fill="#c084fc" />
-                  <text id="iso-txt-res" x="225" y="92" text-anchor="middle" fill="#c084fc" font-size="9.5" font-weight="600">+14.5&permil;</text>
-                  <text x="225" y="233" text-anchor="middle" fill="#cbd5e1" font-size="9">OMZ Res (f)</text>
+                  <rect id="iso-rect-res" x="196" y="64" width="48" height="81" rx="3" fill="#c084fc" />
+                  <text id="iso-txt-res" x="220" y="57" text-anchor="middle" fill="#c084fc" font-size="10">+14.5&permil;</text>
+                  <text x="220" y="202" text-anchor="middle" fill="#cbd5e1" font-size="9.5">OMZ Res (f)</text>
 
-                  <rect id="iso-rect-eff" x="276" y="136" width="46" height="20" rx="2" fill="#fb7185" />
-                  <text id="iso-txt-eff" x="299" y="168" text-anchor="middle" fill="#fb7185" font-size="9.5" font-weight="600">&minus;7.5&permil;</text>
-                  <text id="iso-lbl-eff" x="299" y="233" text-anchor="middle" fill="#cbd5e1" font-size="9">WC Inst</text>
+                  <rect id="iso-rect-eff" x="270" y="145" width="48" height="24" rx="3" fill="#fb7185" />
+                  <text id="iso-txt-eff" x="294" y="182" text-anchor="middle" fill="#fb7185" font-size="10">-7.5&permil;</text>
+                  <text x="294" y="202" text-anchor="middle" fill="#cbd5e1" font-size="9.5">WC Efflux</text>
                 </svg>
               </div>
 
-              <!-- Right SVG: Aligned Rayleigh Distillation Plot (-30 to +40 permil) -->
               <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
-                <svg id="rayleigh-svg" viewBox="0 0 360 245" class="w-full h-auto block" role="img" aria-label="Rayleigh distillation plot showing residual nitrate, instantaneous efflux, and cumulative efflux on aligned minus 30 to plus 40 per-mil scale">
-                  <text x="14" y="18" fill="#e2e8f0" font-size="11" font-weight="700">Rayleigh Curves (&minus;30&permil; to +40&permil; vs. <em>f</em>)</text>
-                  <!-- Plot box: x from 42 to 344, y from 32 (40 permil) to 214 (-30 permil), 0 permil at y = 136 -->
-                  <line x1="42" y1="214" x2="344" y2="214" stroke="#475569" stroke-width="1.2" />
-                  <line x1="42" y1="32" x2="42" y2="214" stroke="#475569" stroke-width="1.2" />
-                  <line x1="42" y1="136" x2="344" y2="136" stroke="#334155" stroke-width="1" stroke-dasharray="3,3" />
-                  <text x="37" y="35" text-anchor="end" fill="#94a3b8" font-size="9">+40</text>
-                  <text x="37" y="139" text-anchor="end" fill="#cbd5e1" font-size="9">0&permil;</text>
-                  <text x="37" y="217" text-anchor="end" fill="#94a3b8" font-size="9">&minus;30</text>
+                <svg id="rayleigh-svg" viewBox="0 0 360 230" class="w-full h-auto block" role="img" aria-label="Rayleigh distillation curve of delta 15N versus remaining fraction f">
+                  <text x="14" y="20" fill="#e2e8f0" font-size="11" font-weight="700">Rayleigh Distillation: &delta;15N vs. f</text>
+                  <line x1="42" y1="192" x2="342" y2="192" stroke="#475569" stroke-width="1.2" />
+                  <line x1="42" y1="34" x2="42" y2="192" stroke="#475569" stroke-width="1.2" />
+                  <text x="42" y="207" text-anchor="middle" fill="#94a3b8" font-size="9.5">0.1</text>
+                  <text x="142" y="207" text-anchor="middle" fill="#94a3b8" font-size="9.5">0.4</text>
+                  <text x="242" y="207" text-anchor="middle" fill="#94a3b8" font-size="9.5">0.7</text>
+                  <text x="342" y="207" text-anchor="middle" fill="#94a3b8" font-size="9.5">1.0 (f)</text>
+                  <text x="36" y="40" text-anchor="end" fill="#94a3b8" font-size="9">35&permil;</text>
+                  <text x="36" y="116" text-anchor="end" fill="#94a3b8" font-size="9">18&permil;</text>
+                  <text x="36" y="192" text-anchor="end" fill="#94a3b8" font-size="9">0&permil;</text>
 
-                  <text x="42" y="229" text-anchor="middle" fill="#94a3b8" font-size="9">0.1</text>
-                  <text x="142.7" y="229" text-anchor="middle" fill="#94a3b8" font-size="9">0.4</text>
-                  <text x="243.3" y="229" text-anchor="middle" fill="#94a3b8" font-size="9">0.7</text>
-                  <text x="344" y="229" text-anchor="middle" fill="#94a3b8" font-size="9">1.0 (f)</text>
-
-                  <!-- Residual nitrate curve (purple), Instantaneous efflux (rose dashed), Cumulative efflux (amber dotted) -->
-                  <path id="rayleigh-res-path" d="" fill="none" stroke="#c084fc" stroke-width="2.4" />
-                  <path id="rayleigh-inst-path" d="" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="5,3" />
-                  <path id="rayleigh-cum-path" d="" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="2,3" />
-
-                  <circle id="rayleigh-res-pt" cx="226" cy="98" r="4.5" fill="#c084fc" stroke="#0f172a" stroke-width="1.2" />
-                  <circle id="rayleigh-eff-pt" cx="226" cy="156" r="4.5" fill="#fb7185" stroke="#0f172a" stroke-width="1.2" />
-                  <text id="rayleigh-lbl" x="234" y="92" fill="#e9d5ff" font-size="9" font-weight="700">f=0.65</text>
+                  <path id="rayleigh-path" d="" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+                  <circle id="rayleigh-pt" cx="225" cy="128" r="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5" />
+                  <text id="rayleigh-lbl" x="234" y="121" fill="#fbbf24" font-size="9.5" font-weight="700">f=0.65</text>
                 </svg>
               </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-lg px-3.5 py-2.5 text-xs font-mono">
-              <span class="text-purple-300">Residual NO<sub>3</sub><sup>&minus;</sup>: <strong id="iso-readout-res">+14.5&permil;</strong></span>
-              <span class="text-rose-300">Instantaneous WC Efflux: <strong id="iso-readout-inst">&minus;7.5&permil;</strong></span>
-              <span class="text-amber-300">Cumulative WC Efflux: <strong id="iso-readout-cum">&minus;2.8&permil;</strong></span>
             </div>
           </div>
 
@@ -651,7 +623,7 @@
               Why does residual &delta;<sup>15</sup>N rise as <em>f</em> decreases?
             </h3>
             <p class="text-xs text-slate-300 leading-relaxed">
-              Lower remaining nitrate fraction <em>f</em> in the &delta;<sup>15</sup>N &amp; Rayleigh Profile tab, and compare <strong>Instantaneous</strong> vs. <strong>Cumulative</strong> WC efflux alongside &delta;<sup>15</sup>N<sub>fix</sub>.
+              Lower remaining nitrate fraction <em>f</em> in the &delta;<sup>15</sup>N &amp; Rayleigh Profile tab, and vary &delta;<sup>15</sup>N<sub>fix</sub> to see how fixation offsets &delta;<sup>15</sup>N enrichment.
             </p>
           </div>
           <details class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
@@ -659,7 +631,7 @@
               Reveal Biogeochemical Explanation
             </summary>
             <p class="mt-2 text-slate-300 leading-relaxed">
-              Denitrification and anammox preferentially remove lighter <sup>14</sup>N, leaving residual NO<sub>3</sub><sup>&minus;</sup> enriched in <sup>15</sup>N along &delta;<sup>15</sup>N<sub>r</sub> &approx; &delta;<sup>15</sup>N<sub>0</sub> &minus; &epsilon;<sub>w</sub> ln <em>f</em> as <em>f</em> drops. Instantaneous efflux at fraction <em>f</em> sits &epsilon;<sub>w</sub> below residual nitrate, while cumulative product averages all N<sub>2</sub> removed from 1 down to <em>f</em>.
+              Denitrification and anammox preferentially remove lighter <sup>14</sup>N, leaving residual NO<sub>3</sub><sup>&minus;</sup> enriched in <sup>15</sup>N along &delta;<sup>15</sup>N<sub>r</sub> &approx; &delta;<sup>15</sup>N<sub>0</sub> &minus; &epsilon;<sub>w</sub> ln <em>f</em> as <em>f</em> drops, while N<sub>2</sub> fixation introduces nitrogen near &delta;<sup>15</sup>N<sub>fix</sub> (&approx; &minus;1&permil;).
             </p>
           </details>
         </article>
@@ -737,11 +709,8 @@
 
       const isoToggle = document.getElementById('isotope-toggle');
       const srStatus = document.getElementById('sr-status');
-      const instBtn = document.getElementById('efflux-mode-inst');
-      const cumBtn = document.getElementById('efflux-mode-cum');
 
       let activePresetLabel = 'Modern Baseline';
-      let effluxMode = 'inst'; // 'inst' | 'cum'
       let currentState = null;
       let snapshots = [];
 
@@ -753,11 +722,6 @@
       function fmtPermil(v) {
         if (v === null || Number.isNaN(v)) return 'Off';
         return `${v >= 0 ? '+' : ''}${v.toFixed(1)}‰`;
-      }
-
-      function cumulativeEfflux(delta0, eps, f) {
-        const clampedF = Math.max(0.01, Math.min(0.999, f));
-        return delta0 + eps * ((clampedF * Math.log(clampedF)) / (1 - clampedF));
       }
 
       function solveNitrogen() {
@@ -781,10 +745,7 @@
 
         const delta0 = 5.0;
         const omzRes = delta0 - eps * Math.log(Math.max(0.05, f));
-        const wcInst = omzRes - eps;
-        const wcCum = cumulativeEfflux(delta0, eps, f);
-        const wcActiveEfflux = effluxMode === 'cum' ? wcCum : wcInst;
-
+        const wcEfflux = omzRes - eps;
         const wcShare = totalOut > 0 ? wc / totalOut : 0;
         const fixShare = totalIn > 0 ? fixation / totalIn : 0;
         const meanNo3 = isoOn
@@ -795,129 +756,86 @@
           fixation, anthro, nit, wc, benthic, burial,
           eps, dfix, f, isoOn,
           totalIn, totalOut, net, poolPg, tauKyr,
-          omzRes, wcInst, wcCum, wcActiveEfflux, meanNo3
+          omzRes, wcEfflux, meanNo3
         };
       }
 
-      // Shared vertical scale across both isotope SVGs: +40 permil at y=32, 0 permil at y=136, -30 permil at y=214
-      const MIN_PERM = -30;
-      const MAX_PERM = 40;
-      const Y_TOP = 32;
-      const Y_ZERO = 136;
-      const Y_BOT = 214;
-
-      function permilToY(val) {
-        const clamped = Math.max(MIN_PERM, Math.min(MAX_PERM, val));
-        if (clamped >= 0) {
-          return Y_ZERO - (clamped / MAX_PERM) * (Y_ZERO - Y_TOP);
-        }
-        return Y_ZERO + (Math.abs(clamped) / Math.abs(MIN_PERM)) * (Y_BOT - Y_ZERO);
-      }
-
-      function setSignedBar(rectEl, textEl, val, isoOn, offsetAbove, offsetBelow) {
-        if (!isoOn || val === null || Number.isNaN(val)) {
-          rectEl.setAttribute('y', Y_ZERO);
-          rectEl.setAttribute('height', '2');
-          textEl.setAttribute('y', Y_ZERO - 6);
-          textEl.textContent = 'Off';
-          return;
-        }
-        const yVal = permilToY(val);
-        if (val >= 0) {
-          rectEl.setAttribute('y', yVal.toFixed(1));
-          rectEl.setAttribute('height', Math.max(1.5, Y_ZERO - yVal).toFixed(1));
-          textEl.setAttribute('y', Math.max(26, yVal - (offsetAbove || 5)).toFixed(1));
-        } else {
-          rectEl.setAttribute('y', Y_ZERO.toFixed(1));
-          rectEl.setAttribute('height', Math.max(1.5, yVal - Y_ZERO).toFixed(1));
-          textEl.setAttribute('y', Math.min(223, yVal + (offsetBelow || 12)).toFixed(1));
-        }
-        textEl.textContent = fmtPermil(val);
-      }
-
-      function renderIsoBars(s) {
-        setSignedBar(
-          document.getElementById('iso-rect-fix'),
-          document.getElementById('iso-txt-fix'),
-          s.dfix, s.isoOn, 5, 12
-        );
-        setSignedBar(
-          document.getElementById('iso-rect-pool'),
-          document.getElementById('iso-txt-pool'),
-          s.meanNo3, s.isoOn, 5, 12
-        );
-        setSignedBar(
-          document.getElementById('iso-rect-res'),
-          document.getElementById('iso-txt-res'),
-          s.omzRes, s.isoOn, 5, 12
-        );
-        setSignedBar(
-          document.getElementById('iso-rect-eff'),
-          document.getElementById('iso-txt-eff'),
-          s.wcActiveEfflux, s.isoOn, 5, 12
-        );
-        document.getElementById('iso-lbl-eff').textContent = effluxMode === 'cum' ? 'WC Cum' : 'WC Inst';
-      }
-
       function renderRayleigh(s) {
-        const resPath = document.getElementById('rayleigh-res-path');
-        const instPath = document.getElementById('rayleigh-inst-path');
-        const cumPath = document.getElementById('rayleigh-cum-path');
-        const resPt = document.getElementById('rayleigh-res-pt');
-        const effPt = document.getElementById('rayleigh-eff-pt');
+        const pathEl = document.getElementById('rayleigh-path');
+        const ptEl = document.getElementById('rayleigh-pt');
         const lblEl = document.getElementById('rayleigh-lbl');
 
         if (!s.isoOn) {
-          resPath.setAttribute('d', '');
-          instPath.setAttribute('d', '');
-          cumPath.setAttribute('d', '');
-          resPt.setAttribute('opacity', '0');
-          effPt.setAttribute('opacity', '0');
+          pathEl.setAttribute('d', '');
+          ptEl.setAttribute('opacity', '0');
           lblEl.textContent = 'Off';
           return;
         }
 
-        const x0 = 42, x1 = 344;
+        const x0 = 42, x1 = 342, y0 = 192, y1 = 34, maxD = 35;
         const fToX = (fv) => x0 + ((Math.max(0.1, Math.min(1.0, fv)) - 0.1) / 0.9) * (x1 - x0);
+        const dToY = (dv) => y0 - (Math.max(0, Math.min(maxD, dv)) / maxD) * (y0 - y1);
 
-        const resPts = [];
-        const instPts = [];
-        const cumPts = [];
-        const steps = 45;
+        const pts = [];
+        for (let i = 0; i <= 40; i++) {
+          const fv = 0.1 + (i / 40) * 0.9;
+          const dv = 5.0 - s.eps * Math.log(fv);
+          pts.push(`${i === 0 ? 'M' : 'L'}${fToX(fv).toFixed(1)},${dToY(dv).toFixed(1)}`);
+        }
+        pathEl.setAttribute('d', pts.join(' '));
 
-        for (let i = 0; i <= steps; i++) {
-          const fv = 0.1 + (i / steps) * 0.9;
-          const px = fToX(fv).toFixed(1);
-          const rVal = 5.0 - s.eps * Math.log(fv);
-          const iVal = rVal - s.eps;
-          const cVal = cumulativeEfflux(5.0, s.eps, fv);
+        const curD = 5.0 - s.eps * Math.log(Math.max(0.1, s.f));
+        const cx = fToX(s.f);
+        const cy = dToY(curD);
+        ptEl.setAttribute('opacity', '1');
+        ptEl.setAttribute('cx', cx.toFixed(1));
+        ptEl.setAttribute('cy', cy.toFixed(1));
+        lblEl.setAttribute('x', Math.min(285, cx + 8).toFixed(1));
+        lblEl.setAttribute('y', Math.max(46, cy - 6).toFixed(1));
+        lblEl.textContent = `f=${s.f.toFixed(2)} (${fmtPermil(curD)})`;
+      }
 
-          const cmd = i === 0 ? 'M' : 'L';
-          resPts.push(`${cmd}${px},${permilToY(rVal).toFixed(1)}`);
-          instPts.push(`${cmd}${px},${permilToY(iVal).toFixed(1)}`);
-          cumPts.push(`${cmd}${px},${permilToY(cVal).toFixed(1)}`);
+      function renderIsoBars(s) {
+        const rFix = document.getElementById('iso-rect-fix');
+        const tFix = document.getElementById('iso-txt-fix');
+        const rPool = document.getElementById('iso-rect-pool');
+        const tPool = document.getElementById('iso-txt-pool');
+        const rRes = document.getElementById('iso-rect-res');
+        const tRes = document.getElementById('iso-txt-res');
+        const rEff = document.getElementById('iso-rect-eff');
+        const tEff = document.getElementById('iso-txt-eff');
+
+        if (!s.isoOn) {
+          [rFix, rPool, rRes, rEff].forEach((r) => r.setAttribute('height', '2'));
+          [tFix, tPool, tRes, tEff].forEach((t) => { t.textContent = 'Off'; });
+          return;
         }
 
-        resPath.setAttribute('d', resPts.join(' '));
-        instPath.setAttribute('d', instPts.join(' '));
-        cumPath.setAttribute('d', cumPts.join(' '));
+        const zeroY = 145;
+        const scale = 2.2;
 
-        const cx = fToX(s.f);
-        const cyRes = permilToY(s.omzRes);
-        const cyEff = permilToY(s.wcActiveEfflux);
+        const hFix = Math.max(4, Math.abs(s.dfix) * scale * 4);
+        rFix.setAttribute('y', s.dfix <= 0 ? zeroY : zeroY - hFix);
+        rFix.setAttribute('height', hFix);
+        tFix.textContent = fmtPermil(s.dfix);
 
-        resPt.setAttribute('opacity', '1');
-        resPt.setAttribute('cx', cx.toFixed(1));
-        resPt.setAttribute('cy', cyRes.toFixed(1));
+        const hPool = Math.max(4, Math.min(105, Math.abs(s.meanNo3) * scale * 2.2));
+        rPool.setAttribute('y', s.meanNo3 >= 0 ? zeroY - hPool : zeroY);
+        rPool.setAttribute('height', hPool);
+        tPool.setAttribute('y', s.meanNo3 >= 0 ? zeroY - hPool - 6 : zeroY + hPool + 13);
+        tPool.textContent = fmtPermil(s.meanNo3);
 
-        effPt.setAttribute('opacity', '1');
-        effPt.setAttribute('cx', cx.toFixed(1));
-        effPt.setAttribute('cy', cyEff.toFixed(1));
-        effPt.setAttribute('fill', effluxMode === 'cum' ? '#fbbf24' : '#fb7185');
+        const hRes = Math.max(4, Math.min(105, Math.abs(s.omzRes) * scale * 1.6));
+        rRes.setAttribute('y', s.omzRes >= 0 ? zeroY - hRes : zeroY);
+        rRes.setAttribute('height', hRes);
+        tRes.setAttribute('y', s.omzRes >= 0 ? zeroY - hRes - 6 : zeroY + hRes + 13);
+        tRes.textContent = fmtPermil(s.omzRes);
 
-        lblEl.setAttribute('x', Math.min(278, cx + 8).toFixed(1));
-        lblEl.setAttribute('y', Math.max(44, cyRes - 6).toFixed(1));
-        lblEl.textContent = `f=${s.f.toFixed(2)} (${fmtPermil(s.omzRes)})`;
+        const hEff = Math.max(4, Math.min(45, Math.abs(s.wcEfflux) * scale * 1.2));
+        rEff.setAttribute('y', s.wcEfflux >= 0 ? zeroY - hEff : zeroY);
+        rEff.setAttribute('height', hEff);
+        tEff.setAttribute('y', s.wcEfflux >= 0 ? zeroY - hEff - 6 : zeroY + hEff + 13);
+        tEff.textContent = fmtPermil(s.wcEfflux);
       }
 
       function updateUI() {
@@ -975,30 +893,13 @@
         document.getElementById('bar-in-txt').textContent = `${s.totalIn} Tg/yr`;
         document.getElementById('bar-out-txt').textContent = `${s.totalOut} Tg/yr`;
 
-        document.getElementById('iso-readout-res').textContent = fmtPermil(s.omzRes);
-        document.getElementById('iso-readout-inst').textContent = fmtPermil(s.wcInst);
-        document.getElementById('iso-readout-cum').textContent = fmtPermil(s.wcCum);
+        document.getElementById('iso-readout-pill').textContent = s.isoOn
+          ? `f = ${s.f.toFixed(2)} • εw = ${s.eps.toFixed(1)}‰`
+          : 'Isotope Mode Off';
 
         renderIsoBars(s);
         renderRayleigh(s);
       }
-
-      function setEffluxMode(mode) {
-        effluxMode = mode;
-        const isInst = mode === 'inst';
-        instBtn.setAttribute('aria-pressed', isInst ? 'true' : 'false');
-        cumBtn.setAttribute('aria-pressed', !isInst ? 'true' : 'false');
-        instBtn.className = isInst
-          ? 'px-2.5 py-1 rounded text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/50 transition'
-          : 'px-2.5 py-1 rounded text-xs font-semibold text-slate-300 hover:text-white border border-transparent transition';
-        cumBtn.className = !isInst
-          ? 'px-2.5 py-1 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/50 transition'
-          : 'px-2.5 py-1 rounded text-xs font-semibold text-slate-300 hover:text-white border border-transparent transition';
-        updateUI();
-      }
-
-      instBtn.addEventListener('click', () => setEffluxMode('inst'));
-      cumBtn.addEventListener('click', () => setEffluxMode('cum'));
 
       Object.values(sliders).forEach((sl) => {
         sl.addEventListener('input', () => {
@@ -1139,17 +1040,13 @@
         const headers = [
           'Run', 'Regime', 'Fixation_Tg_yr', 'Ext_Anthro_Tg_yr', 'Nitrification_Index',
           'WC_Denit_Anammox_Tg_yr', 'Benthic_Denit_Tg_yr', 'Burial_Tg_yr', 'Net_Balance_Tg_yr',
-          'Residence_Time_kyr', 'Eps_WC_permil', 'Delta_Fix_permil', 'Rayleigh_f',
-          'OMZ_Residual_permil', 'WC_Inst_Efflux_permil', 'WC_Cum_Efflux_permil', 'Mean_Delta_15N_NO3_permil'
+          'Residence_Time_kyr', 'Eps_WC_permil', 'Delta_Fix_permil', 'Rayleigh_f', 'Mean_Delta_15N_NO3_permil'
         ];
         const rows = snapshots.map((r, idx) => [
           idx + 1, `"${r.label}"`, r.fixation, r.anthro, r.nit.toFixed(2),
           r.wc, r.benthic, r.burial, r.net,
           Number.isFinite(r.tauKyr) ? r.tauKyr.toFixed(2) : '',
           r.eps.toFixed(1), r.dfix.toFixed(1), r.f.toFixed(2),
-          r.isoOn ? r.omzRes.toFixed(1) : '',
-          r.isoOn ? r.wcInst.toFixed(1) : '',
-          r.isoOn ? r.wcCum.toFixed(1) : '',
           r.meanNo3 !== null ? r.meanNo3.toFixed(1) : ''
         ].join(','));
 
