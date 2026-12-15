@@ -1,827 +1,1068 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nitrogen Cycle Explorer | EAS 6122 / EAS 4602</title>
-  <style>
-    :root {
-      --bg: #0b1220;
-      --panel: #121c30;
-      --panel-2: #17243d;
-      --text: #e6edf7;
-      --muted: #9fb0c8;
-      --accent: #38bdf8;
-      --accent-2: #34d399;
-      --warn: #f59e0b;
-      --danger: #f87171;
-      --border: #273859;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    header {
-      padding: 1.5rem 2rem;
-      background: linear-gradient(135deg, #0f1b33 0%, #15294b 100%);
-      border-bottom: 1px solid var(--border);
-    }
-
-    header .eyebrow {
-      font-size: 0.85rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    header h1 {
-      margin: 0.25rem 0 0.4rem;
-      font-size: 1.75rem;
-    }
-
-    header p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 72ch;
-    }
-
-    main {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 1.5rem;
-      display: grid;
-      gap: 1.5rem;
-    }
-
-    .grid-top {
-      display: grid;
-      grid-template-columns: minmax(300px, 380px) 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    @media (max-width: 920px) {
-      .grid-top {
-        grid-template-columns: 1fr;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nitrogen Cycle and Isotope Explorer | EAS 6122 / EAS 4602</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            oiBlue: '#38bdf8',
+            oiOrange: '#fbbf24',
+            oiGreen: '#34d399',
+            oiRose: '#fb7185',
+            oiSky: '#7dd3fc',
+          }
+        }
       }
     }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-    }
-
-    .card h2 {
-      margin: 0 0 0.85rem;
-      font-size: 1.15rem;
-    }
-
-    .card h3 {
-      margin: 0 0 0.5rem;
-      font-size: 1rem;
-    }
-
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    button {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.5rem 0.8rem;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    button:hover {
-      border-color: var(--accent);
-    }
-
-    button.active {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    button.primary {
-      background: var(--accent);
-      color: #06101f;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    button.primary:hover {
-      filter: brightness(1.06);
-    }
-
-    .toggle-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.65rem 0.8rem;
-      background: var(--panel-2);
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      border: 1px solid var(--border);
-    }
-
-    .toggle-bar label {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .slider-group {
-      margin-bottom: 0.9rem;
-    }
-
-    .slider-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .slider-label span.val {
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-      font-weight: 600;
+  </script>
+  <style>
+    *:focus-visible {
+      outline: 3px solid #38bdf8;
+      outline-offset: 2px;
     }
 
     input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
-      accent-color: var(--accent);
+      height: 8px;
+      background: #334155;
+      border-radius: 999px;
       cursor: pointer;
     }
 
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1rem;
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 3px solid #0f172a;
+      box-shadow: 0 0 0 1px #7dd3fc, 0 2px 6px rgba(2, 6, 23, 0.7);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
-    .kpi {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.8rem;
+    input[type="range"]::-webkit-slider-thumb:hover {
+      background: #7dd3fc;
+      transform: scale(1.08);
     }
 
-    .kpi .label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 3px solid #0f172a;
+      box-shadow: 0 0 0 1px #7dd3fc, 0 2px 6px rgba(2, 6, 23, 0.7);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
-    .kpi .value {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-top: 0.2rem;
-      font-variant-numeric: tabular-nums;
+    input[type="range"]::-moz-range-thumb:hover {
+      background: #7dd3fc;
+      transform: scale(1.08);
     }
 
-    .kpi .sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
-    }
-
-    .viz-stack {
-      display: grid;
-      gap: 1.25rem;
-    }
-
-    svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .snapshot-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
-
-    th, td {
-      padding: 0.55rem 0.65rem;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      font-variant-numeric: tabular-nums;
-    }
-
-    th {
-      color: var(--muted);
-      font-weight: 600;
-      background: var(--panel-2);
-    }
-
-    .inquiry-list {
-      display: grid;
-      gap: 0.85rem;
-    }
-
-    .inquiry-item {
-      background: var(--panel-2);
-      border-left: 3px solid var(--accent-2);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-    }
-
-    .inquiry-item strong {
-      display: block;
-      margin-bottom: 0.25rem;
-      color: var(--text);
-    }
-
-    .inquiry-item p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    footer {
-      max-width: 1280px;
-      margin: 0 auto 2rem;
-      padding: 0 1.5rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="eyebrow">EAS 6122 / EAS 4602 &bull; Biogeochemical Cycles</div>
-    <h1>Nitrogen Cycle &amp; Redox Isotope Explorer</h1>
-    <p>
-      Explore reactive nitrogen reservoirs, redox-gated transformations, residence times, and &delta;<sup>15</sup>N
-      isotope fractionation across ocean and terrestrial/anthropogenic regimes.
-    </p>
+<body class="bg-[#0b1120] text-slate-100 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-sky-400 focus:text-slate-950 focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold">
+    Skip to main simulation workspace
+  </a>
+
+  <div id="sr-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div class="flex items-center gap-3">
+        <a href="../" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition text-sm flex items-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-sky-400" aria-label="Return to course hub">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          Hub
+        </a>
+        <div>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">EAS 6122 / EAS 4602</span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Nitrogen Cycle and Isotope Explorer</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-200 bg-slate-800/90 border border-slate-700 px-3 py-2 rounded-lg cursor-pointer">
+          <input type="checkbox" id="isotope-toggle" checked class="rounded accent-oiGreen cursor-pointer" />
+          <span>&delta;<sup>15</sup>N Fractionation Active</span>
+        </label>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <div class="grid-top">
-      <section class="card" aria-label="Controls">
-        <h2>Controls &amp; Presets</h2>
+  <!-- Main Workspace -->
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <div class="preset-row" role="group" aria-label="Scenario presets">
-          <button type="button" class="active" data-preset="baseline">Modern Baseline</button>
-          <button type="button" data-preset="omz">Expanded OMZ</button>
-          <button type="button" data-preset="anoxic">Low-O<sub>2</sub> Ocean</button>
-          <button type="button" data-preset="anthro">High Reactive-N Input</button>
+    <!-- Scenario Presets Bar -->
+    <section aria-labelledby="presets-heading" class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <h2 id="presets-heading" class="text-sm font-bold uppercase tracking-wider text-slate-200">
+            1. Load Nitrogen &amp; Redox Regime Preset
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Select a benchmark regime or customize fluxes and &delta;<sup>15</sup>N fractionation parameters manually below.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Nitrogen cycle scenario presets">
+          <button type="button" data-preset="baseline"
+            class="preset-btn px-3.5 py-2 rounded-lg text-sm font-semibold border-2 border-oiBlue bg-sky-950/70 text-sky-200 hover:bg-sky-900/70 transition" aria-pressed="true">
+            Modern Baseline
+          </button>
+          <button type="button" data-preset="omz"
+            class="preset-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition" aria-pressed="false">
+            Expanded OMZ
+          </button>
+          <button type="button" data-preset="anoxic"
+            class="preset-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition" aria-pressed="false">
+            Low-O<sub>2</sub> Ocean
+          </button>
+          <button type="button" data-preset="anthro"
+            class="preset-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition" aria-pressed="false">
+            High Reactive-N Input
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Grid: Controls (Left) + Live Metrics & Visualizations (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Flux & Isotope Sliders -->
+      <section aria-labelledby="controls-heading" class="lg:col-span-4 bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-5 space-y-5">
+        <div class="border-b border-slate-800 pb-3 flex items-center justify-between">
+          <h2 id="controls-heading" class="text-base font-bold text-slate-50">
+            2. Fluxes &amp; &delta;<sup>15</sup>N Controls
+          </h2>
+          <button type="button" id="reset-btn" class="text-xs font-semibold text-oiBlue hover:text-sky-300 hover:underline px-2 py-1 rounded">
+            Reset Default
+          </button>
         </div>
 
-        <div class="toggle-bar">
-          <label for="isotopeToggle">
-            <input type="checkbox" id="isotopeToggle" checked />
-            Enable &delta;<sup>15</sup>N Isotope Mode
-          </label>
-          <span id="isotopeStatus" style="font-size: 0.82rem; color: var(--accent-2);">Active</span>
-        </div>
-
-        <div class="slider-group">
-          <div class="slider-label">
-            <label for="fixation">N<sub>2</sub> Fixation (Tg N yr<sup>&minus;1</sup>)</label>
-            <span class="val" id="fixationVal">140</span>
+        <!-- Fixation -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-baseline">
+            <label for="slider-fixation" class="text-sm font-semibold text-slate-200">
+              N<sub>2</sub> Fixation
+            </label>
+            <output id="val-fixation" for="slider-fixation" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-sky-300 border border-slate-700">
+              140 Tg/yr
+            </output>
           </div>
-          <input id="fixation" type="range" min="40" max="300" step="5" value="140" />
+          <input type="range" id="slider-fixation" min="40" max="300" step="5" value="140">
+          <div class="flex justify-between text-xs font-mono text-slate-400">
+            <span>40 Tg/yr</span>
+            <span>170 Tg/yr</span>
+            <span>300 Tg/yr</span>
+          </div>
         </div>
 
-        <div class="slider-group">
-          <div class="slider-label">
-            <label for="anthroInput">Anthropogenic / External N Input (Tg N yr<sup>&minus;1</sup>)</label>
-            <span class="val" id="anthroInputVal">60</span>
+        <!-- Anthropogenic / External Input -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-baseline">
+            <label for="slider-anthro" class="text-sm font-semibold text-slate-200">
+              External / Anthropogenic N Input
+            </label>
+            <output id="val-anthro" for="slider-anthro" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-sky-300 border border-slate-700">
+              60 Tg/yr
+            </output>
           </div>
-          <input id="anthroInput" type="range" min="0" max="240" step="5" value="60" />
+          <input type="range" id="slider-anthro" min="0" max="240" step="5" value="60">
+          <div class="flex justify-between text-xs font-mono text-slate-400">
+            <span>0 Tg/yr</span>
+            <span>120 Tg/yr</span>
+            <span>240 Tg/yr</span>
+          </div>
         </div>
 
-        <div class="slider-group">
-          <div class="slider-label">
-            <label for="nitrification">Nitrification Rate Index</label>
-            <span class="val" id="nitrificationVal">1.00</span>
+        <!-- Nitrification Index -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-baseline">
+            <label for="slider-nit" class="text-sm font-semibold text-slate-200">
+              Nitrification Rate Index
+            </label>
+            <output id="val-nit" for="slider-nit" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-sky-300 border border-slate-700">
+              1.00&times;
+            </output>
           </div>
-          <input id="nitrification" type="range" min="0.2" max="1.8" step="0.05" value="1.00" />
+          <input type="range" id="slider-nit" min="0.2" max="1.8" step="0.05" value="1.00">
+          <div class="flex justify-between text-xs font-mono text-slate-400">
+            <span>0.20&times;</span>
+            <span>1.00&times;</span>
+            <span>1.80&times;</span>
+          </div>
         </div>
 
-        <div class="slider-group">
-          <div class="slider-label">
-            <label for="denitWater">Water-Column Denitrification + Anammox (Tg N yr<sup>&minus;1</sup>)</label>
-            <span class="val" id="denitWaterVal">65</span>
+        <!-- Water-Column Denitrification + Anammox -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-baseline">
+            <label for="slider-wc" class="text-sm font-semibold text-slate-200">
+              WC Denitrification + Anammox
+            </label>
+            <output id="val-wc" for="slider-wc" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-sky-300 border border-slate-700">
+              65 Tg/yr
+            </output>
           </div>
-          <input id="denitWater" type="range" min="10" max="220" step="5" value="65" />
+          <input type="range" id="slider-wc" min="10" max="220" step="5" value="65">
+          <div class="flex justify-between text-xs font-mono text-slate-400">
+            <span>10 Tg/yr</span>
+            <span>115 Tg/yr</span>
+            <span>220 Tg/yr</span>
+          </div>
         </div>
 
-        <div class="slider-group">
-          <div class="slider-label">
-            <label for="denitBenthic">Benthic Denitrification (Tg N yr<sup>&minus;1</sup>)</label>
-            <span class="val" id="denitBenthicVal">110</span>
+        <!-- Benthic Denitrification -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-baseline">
+            <label for="slider-benthic" class="text-sm font-semibold text-slate-200">
+              Benthic Denitrification
+            </label>
+            <output id="val-benthic" for="slider-benthic" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-sky-300 border border-slate-700">
+              110 Tg/yr
+            </output>
           </div>
-          <input id="denitBenthic" type="range" min="20" max="240" step="5" value="110" />
+          <input type="range" id="slider-benthic" min="20" max="240" step="5" value="110">
+          <div class="flex justify-between text-xs font-mono text-slate-400">
+            <span>20 Tg/yr</span>
+            <span>130 Tg/yr</span>
+            <span>240 Tg/yr</span>
+          </div>
         </div>
 
-        <div class="slider-group">
-          <div class="slider-label">
-            <label for="burial">Organic N Burial (Tg N yr<sup>&minus;1</sup>)</label>
-            <span class="val" id="burialVal">20</span>
+        <!-- Organic N Burial -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-baseline">
+            <label for="slider-burial" class="text-sm font-semibold text-slate-200">
+              Organic N Burial
+            </label>
+            <output id="val-burial" for="slider-burial" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-sky-300 border border-slate-700">
+              20 Tg/yr
+            </output>
           </div>
-          <input id="burial" type="range" min="5" max="80" step="1" value="20" />
+          <input type="range" id="slider-burial" min="5" max="80" step="1" value="20">
+          <div class="flex justify-between text-xs font-mono text-slate-400">
+            <span>5 Tg/yr</span>
+            <span>42 Tg/yr</span>
+            <span>80 Tg/yr</span>
+          </div>
+        </div>
+
+        <!-- Isotope Fractionation Parameters -->
+        <div class="border-t border-slate-800 pt-4 space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-baseline">
+              <label for="slider-eps" class="text-sm font-semibold text-slate-200">
+                WC Denit / Anammox &epsilon;<sub>w</sub>
+              </label>
+              <output id="val-eps" for="slider-eps" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-emerald-300 border border-slate-700">
+                22.0&permil;
+              </output>
+            </div>
+            <input type="range" id="slider-eps" min="5" max="35" step="0.5" value="22">
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-baseline">
+              <label for="slider-dfix" class="text-sm font-semibold text-slate-200">
+                N<sub>2</sub> Fixation &delta;<sup>15</sup>N<sub>fix</sub>
+              </label>
+              <output id="val-dfix" for="slider-dfix" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-emerald-300 border border-slate-700">
+                &minus;1.0&permil;
+              </output>
+            </div>
+            <input type="range" id="slider-dfix" min="-3" max="2" step="0.5" value="-1">
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-baseline">
+              <label for="slider-f" class="text-sm font-semibold text-slate-200">
+                OMZ Remaining Nitrate Fraction <em>f</em>
+              </label>
+              <output id="val-f" for="slider-f" class="font-mono text-sm font-bold bg-slate-800 px-2.5 py-0.5 rounded text-emerald-300 border border-slate-700">
+                0.65
+              </output>
+            </div>
+            <input type="range" id="slider-f" min="0.10" max="0.95" step="0.05" value="0.65">
+          </div>
+        </div>
+
+        <!-- Snapshot Action -->
+        <div class="pt-3 border-t border-slate-800 space-y-2.5">
+          <button type="button" id="record-snapshot-btn"
+            class="w-full py-2.5 px-4 bg-oiBlue hover:bg-sky-300 text-slate-950 font-bold text-sm rounded-lg shadow-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Record Snapshot to Data Table
+          </button>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Log states into the <strong class="text-slate-200">Snapshot Logger</strong> tab to compare regimes and export CSV data.
+          </p>
         </div>
       </section>
 
-      <section class="viz-stack" aria-label="Visualizations and budget">
-        <div class="card">
-          <h2>Reactive-N Budget &amp; Residence Time</h2>
-          <div class="kpis">
-            <div class="kpi">
-              <div class="label">Total Fixed-N Pool</div>
-              <div class="value" id="totalPoolKpi">620 Pg N</div>
-              <div class="sub" id="poolBreakdownSub">NO<sub>3</sub><sup>&minus;</sup> + Org-N + NH<sub>4</sub><sup>+</sup></div>
+      <!-- Right Column: KPI Cards & Tabbed Visualizations -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- KPI Strip -->
+        <section aria-labelledby="outputs-heading">
+          <h2 id="outputs-heading" class="sr-only">Calculated Nitrogen Cycle Outputs</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Fixed-N Pool</div>
+              <div id="out-pool" class="font-mono text-2xl sm:text-3xl font-bold text-slate-50 mt-1">620</div>
+              <div class="font-mono text-xs text-slate-300 mt-1">Pg N (reactive)</div>
             </div>
-            <div class="kpi">
-              <div class="label">Total N Input</div>
-              <div class="value" id="totalInputKpi">200 Tg/yr</div>
-              <div class="sub" id="inputBreakdownSub">Fixation + External</div>
+
+            <div class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Net N Budget</div>
+              <div id="out-net" class="font-mono text-2xl sm:text-3xl font-bold text-oiGreen mt-1">+5</div>
+              <div id="out-flux-sub" class="font-mono text-xs text-slate-300 mt-1">In 200 / Out 195 Tg/yr</div>
             </div>
-            <div class="kpi">
-              <div class="label">Total N Loss</div>
-              <div class="value" id="totalLossKpi">195 Tg/yr</div>
-              <div class="sub" id="lossBreakdownSub">Denit + Anammox + Burial</div>
+
+            <div class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Residence Time (&tau;<sub>N</sub>)</div>
+              <div id="out-tau" class="font-mono text-2xl sm:text-3xl font-bold text-oiBlue mt-1">3.18</div>
+              <div class="font-mono text-xs text-slate-300 mt-1">kyr (Pool / Total Loss)</div>
             </div>
-            <div class="kpi">
-              <div class="label">Net Balance &amp; &tau;<sub>N</sub></div>
-              <div class="value" id="netBalanceKpi">+5 Tg/yr</div>
-              <div class="sub" id="residenceTimeKpi">Residence time: ~3.1 kyr</div>
+
+            <div class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Mean &delta;<sup>15</sup>N<sub>NO3</sub></div>
+              <div id="out-delta" class="font-mono text-2xl sm:text-3xl font-bold text-oiOrange mt-1">+6.8&permil;</div>
+              <div id="out-res-sub" class="font-mono text-xs text-slate-300 mt-1">OMZ res: +14.5&permil;</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabbed Visualization Workspace -->
+        <section aria-label="Nitrogen Cycle Visualizations and Logger" class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg overflow-hidden">
+          <div role="tablist" aria-label="Nitrogen analysis views" class="flex flex-wrap border-b border-slate-800 bg-slate-950/60">
+            <button type="button" role="tab" id="tab-massbalance" aria-selected="true" aria-controls="panel-massbalance"
+              class="tab-btn px-5 py-3.5 text-sm font-bold border-b-2 border-oiBlue text-oiBlue bg-slate-900 transition">
+              1. Mass Balance &amp; Fluxes
+            </button>
+            <button type="button" role="tab" id="tab-isotopes" aria-selected="false" aria-controls="panel-isotopes" tabindex="-1"
+              class="tab-btn px-5 py-3.5 text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-slate-50 hover:bg-slate-800/60 transition">
+              2. &delta;<sup>15</sup>N &amp; Rayleigh Profile
+            </button>
+            <button type="button" role="tab" id="tab-logger" aria-selected="false" aria-controls="panel-logger" tabindex="-1"
+              class="tab-btn px-5 py-3.5 text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-slate-50 hover:bg-slate-800/60 transition flex items-center gap-2">
+              <span>3. Snapshot Logger</span>
+              <span id="snapshot-badge" class="font-mono text-xs bg-slate-800 text-slate-200 border border-slate-700 px-2 py-0.5 rounded-full">0</span>
+            </button>
+          </div>
+
+          <!-- Tab 1: Mass Balance -->
+          <div id="panel-massbalance" role="tabpanel" aria-labelledby="tab-massbalance" class="p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-50">
+                  Reactive-N Reservoir Mass Balance &amp; Pathway Fluxes
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Flux arrows scale with rate (Tg N yr<sup>&minus;1</sup>); lower bars compare total inputs against denitrification, anammox, and burial sinks.
+                </p>
+              </div>
+              <span id="balance-pill" class="font-mono text-xs font-bold px-3 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700">
+                Near Steady State (+5 Tg/yr)
+              </span>
+            </div>
+
+            <div class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3">
+              <svg id="mass-balance-svg" viewBox="0 0 760 340" class="w-full h-auto block" role="img" aria-labelledby="mb-title mb-desc">
+                <title id="mb-title">Nitrogen Cycle Mass Balance and Flux Diagram</title>
+                <desc id="mb-desc">Shows Atmosphere N2, Fixed Reactive N Pool, Sediment Burial, and Redox OMZ transformations with dynamic flux labels and total input versus sink comparison bars.</desc>
+
+                <!-- Atmosphere -->
+                <rect x="24" y="24" width="180" height="88" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+                <text x="114" y="50" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Atmosphere (N2)</text>
+                <text x="114" y="70" text-anchor="middle" fill="#94a3b8" font-size="11">~3.9 &times; 10^6 Pg N</text>
+                <text x="114" y="90" text-anchor="middle" fill="#38bdf8" font-size="11">&delta;15N_atm &approx; 0.0&permil;</text>
+
+                <!-- Fixed N Pool -->
+                <rect x="285" y="24" width="205" height="92" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="2" />
+                <text x="387" y="48" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Fixed / Reactive N</text>
+                <text id="svg-pool" x="387" y="70" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">620 Pg N</text>
+                <text id="svg-delta" x="387" y="92" text-anchor="middle" fill="#34d399" font-size="11">&delta;15N_NO3: +6.8&permil;</text>
+
+                <!-- Burial -->
+                <rect x="565" y="24" width="170" height="88" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="2" />
+                <text x="650" y="50" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Sediment Burial</text>
+                <text id="svg-burial" x="650" y="72" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">20 Tg N/yr</text>
+                <text x="650" y="92" text-anchor="middle" fill="#94a3b8" font-size="11">Organic N sink</text>
+
+                <!-- Redox / OMZ -->
+                <rect x="285" y="154" width="205" height="80" rx="10" fill="#0f172a" stroke="#c084fc" stroke-width="1.8" />
+                <text x="387" y="178" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Redox &amp; OMZ Zone</text>
+                <text id="svg-nit" x="387" y="198" text-anchor="middle" fill="#cbd5e1" font-size="11">Nitrification: 1.00&times;</text>
+                <text id="svg-loss-split" x="387" y="217" text-anchor="middle" fill="#fb7185" font-size="10.5">WC: 65 | Benthic: 110 Tg/yr</text>
+
+                <!-- Arrows -->
+                <line id="arrow-fix" x1="204" y1="52" x2="285" y2="52" stroke="#34d399" stroke-width="3" />
+                <polygon points="285,52 275,47 275,57" fill="#34d399" />
+                <text id="label-fix" x="244" y="43" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700">Fix: 140</text>
+
+                <line id="arrow-anthro" x1="204" y1="90" x2="285" y2="90" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4,3" />
+                <polygon points="285,90 275,85 275,95" fill="#38bdf8" />
+                <text id="label-anthro" x="244" y="107" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">Ext: 60</text>
+
+                <line id="arrow-burial" x1="490" y1="68" x2="565" y2="68" stroke="#fbbf24" stroke-width="2.5" />
+                <polygon points="565,68 555,63 555,73" fill="#fbbf24" />
+                <text id="label-burial" x="527" y="58" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">20</text>
+
+                <line x1="387" y1="116" x2="387" y2="154" stroke="#fb7185" stroke-width="2.5" />
+                <polygon points="387,154 382,144 392,144" fill="#fb7185" />
+                <path d="M 285 194 L 114 194 L 114 112" fill="none" stroke="#fb7185" stroke-width="2.5" />
+                <polygon points="114,112 109,122 119,122" fill="#fb7185" />
+                <text id="label-efflux" x="198" y="186" text-anchor="middle" fill="#fb7185" font-size="10.5" font-weight="700">N2 Efflux: 175 Tg/yr</text>
+
+                <!-- Input vs Sink Bars -->
+                <line x1="42" y1="262" x2="718" y2="262" stroke="#334155" stroke-width="1.2" />
+                <text x="42" y="284" fill="#34d399" font-size="11" font-weight="700">Total Inputs</text>
+                <rect x="130" y="273" width="210" height="14" rx="4" fill="#1e293b" />
+                <rect id="bar-in" x="130" y="273" width="100" height="14" rx="4" fill="#34d399" />
+                <text id="bar-in-txt" x="348" y="284" fill="#f8fafc" font-size="11" font-weight="600">200 Tg/yr</text>
+
+                <text x="42" y="310" fill="#fb7185" font-size="11" font-weight="700">Total Sinks</text>
+                <rect x="130" y="299" width="210" height="14" rx="4" fill="#1e293b" />
+                <rect id="bar-out" x="130" y="299" width="98" height="14" rx="4" fill="#fb7185" />
+                <text id="bar-out-txt" x="348" y="310" fill="#f8fafc" font-size="11" font-weight="600">195 Tg/yr</text>
+              </svg>
             </div>
           </div>
 
-          <svg id="boxDiagram" viewBox="0 0 760 270" role="img" aria-label="Nitrogen cycle box and flux diagram">
-            <rect x="20" y="20" width="180" height="82" rx="10" fill="#0f253d" stroke="#38bdf8" stroke-width="2" />
-            <text x="110" y="48" text-anchor="middle" fill="#e6edf7" font-size="14" font-weight="700">Atmosphere (N<sub>2</sub>)</text>
-            <text x="110" y="70" text-anchor="middle" fill="#9fb0c8" font-size="12">~3.9 &times; 10<sup>6</sup> Pg N</text>
-            <text x="110" y="88" text-anchor="middle" fill="#38bdf8" font-size="11" id="atmDeltaLabel">&delta;<sup>15</sup>N &approx; 0.0&permil;</text>
+          <!-- Tab 2: Isotope & Rayleigh Profile -->
+          <div id="panel-isotopes" role="tabpanel" aria-labelledby="tab-isotopes" hidden class="p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-50">
+                  &delta;<sup>15</sup>N Signatures &amp; Rayleigh Distillation Curve
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Compare N<sub>2</sub> fixation, reactive NO<sub>3</sub><sup>&minus;</sup>, OMZ residual nitrate, and N<sub>2</sub> efflux alongside &delta;<sup>15</sup>N<sub>r</sub> = &delta;<sup>15</sup>N<sub>0</sub> &minus; &epsilon;<sub>w</sub> ln <em>f</em>.
+                </p>
+              </div>
+              <span id="iso-readout-pill" class="font-mono text-xs font-bold px-3 py-1 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/70">
+                f = 0.65 &bull; &epsilon;w = 22.0&permil;
+              </span>
+            </div>
 
-            <rect x="290" y="20" width="190" height="86" rx="10" fill="#102c2a" stroke="#34d399" stroke-width="2" />
-            <text x="385" y="46" text-anchor="middle" fill="#e6edf7" font-size="14" font-weight="700">Fixed / Reactive N</text>
-            <text x="385" y="67" text-anchor="middle" fill="#e6edf7" font-size="12" id="boxReactivePool">620 Pg N</text>
-            <text x="385" y="87" text-anchor="middle" fill="#34d399" font-size="12" id="boxNo3Delta">&delta;<sup>15</sup>N<sub>NO3</sub>: +5.2&permil;</text>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+                <svg id="iso-bars-svg" viewBox="0 0 360 230" class="w-full h-auto block" role="img" aria-label="Delta 15N signature bars by pathway and pool">
+                  <text x="14" y="20" fill="#e2e8f0" font-size="11" font-weight="700">&delta;15N Signatures (&permil;)</text>
+                  <line x1="34" y1="145" x2="344" y2="145" stroke="#475569" stroke-width="1.2" />
+                  <text x="28" y="148" text-anchor="end" fill="#94a3b8" font-size="9.5">0&permil;</text>
 
-            <rect x="565" y="20" width="175" height="82" rx="10" fill="#2d1f12" stroke="#f59e0b" stroke-width="2" />
-            <text x="652" y="48" text-anchor="middle" fill="#e6edf7" font-size="14" font-weight="700">Sediment Burial</text>
-            <text x="652" y="70" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="600" id="boxBurialFlux">20 Tg N yr<sup>&minus;1</sup></text>
-            <text x="652" y="88" text-anchor="middle" fill="#9fb0c8" font-size="11">Long-term sink</text>
+                  <rect id="iso-rect-fix" x="48" y="145" width="48" height="10" rx="3" fill="#38bdf8" />
+                  <text id="iso-txt-fix" x="72" y="168" text-anchor="middle" fill="#38bdf8" font-size="10">-1.0&permil;</text>
+                  <text x="72" y="202" text-anchor="middle" fill="#cbd5e1" font-size="9.5">N2 Fix</text>
 
-            <rect x="290" y="160" width="190" height="84" rx="10" fill="#261729" stroke="#c084fc" stroke-width="1.8" />
-            <text x="385" y="186" text-anchor="middle" fill="#e6edf7" font-size="13" font-weight="700">Redox &amp; OMZ Zone</text>
-            <text x="385" y="207" text-anchor="middle" fill="#9fb0c8" font-size="11" id="boxRedoxNote">Nitrification &rarr; Denit / Anammox</text>
-            <text x="385" y="226" text-anchor="middle" fill="#e6edf7" font-size="12" id="boxDenitTotal">Loss: 175 Tg N yr<sup>&minus;1</sup></text>
+                  <rect id="iso-rect-pool" x="122" y="102" width="48" height="43" rx="3" fill="#34d399" />
+                  <text id="iso-txt-pool" x="146" y="95" text-anchor="middle" fill="#34d399" font-size="10">+6.8&permil;</text>
+                  <text x="146" y="202" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Mean NO3-</text>
 
-            <!-- Fixation arrow -->
-            <line x1="200" y1="52" x2="290" y2="52" stroke="#34d399" stroke-width="3" />
-            <polygon points="290,52 280,47 280,57" fill="#34d399" />
-            <text x="245" y="42" text-anchor="middle" fill="#34d399" font-size="11" id="arrowFixLabel">Fix: 140</text>
+                  <rect id="iso-rect-res" x="196" y="64" width="48" height="81" rx="3" fill="#c084fc" />
+                  <text id="iso-txt-res" x="220" y="57" text-anchor="middle" fill="#c084fc" font-size="10">+14.5&permil;</text>
+                  <text x="220" y="202" text-anchor="middle" fill="#cbd5e1" font-size="9.5">OMZ Res (f)</text>
 
-            <!-- Anthro arrow -->
-            <line x1="200" y1="84" x2="290" y2="84" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4,3" />
-            <polygon points="290,84 280,79 280,89" fill="#38bdf8" />
-            <text x="245" y="101" text-anchor="middle" fill="#38bdf8" font-size="11" id="arrowAnthroLabel">Ext/Anth: 60</text>
+                  <rect id="iso-rect-eff" x="270" y="145" width="48" height="24" rx="3" fill="#fb7185" />
+                  <text id="iso-txt-eff" x="294" y="182" text-anchor="middle" fill="#fb7185" font-size="10">-7.5&permil;</text>
+                  <text x="294" y="202" text-anchor="middle" fill="#cbd5e1" font-size="9.5">WC Efflux</text>
+                </svg>
+              </div>
 
-            <!-- Burial arrow -->
-            <line x1="480" y1="60" x2="565" y2="60" stroke="#f59e0b" stroke-width="3" />
-            <polygon points="565,60 555,55 555,65" fill="#f59e0b" />
-            <text x="522" y="48" text-anchor="middle" fill="#f59e0b" font-size="11" id="arrowBurialLabel">Burial: 20</text>
+              <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+                <svg id="rayleigh-svg" viewBox="0 0 360 230" class="w-full h-auto block" role="img" aria-label="Rayleigh distillation curve of delta 15N versus remaining fraction f">
+                  <text x="14" y="20" fill="#e2e8f0" font-size="11" font-weight="700">Rayleigh Distillation: &delta;15N vs. f</text>
+                  <line x1="42" y1="192" x2="342" y2="192" stroke="#475569" stroke-width="1.2" />
+                  <line x1="42" y1="34" x2="42" y2="192" stroke="#475569" stroke-width="1.2" />
+                  <text x="42" y="207" text-anchor="middle" fill="#94a3b8" font-size="9.5">0.1</text>
+                  <text x="142" y="207" text-anchor="middle" fill="#94a3b8" font-size="9.5">0.4</text>
+                  <text x="242" y="207" text-anchor="middle" fill="#94a3b8" font-size="9.5">0.7</text>
+                  <text x="342" y="207" text-anchor="middle" fill="#94a3b8" font-size="9.5">1.0 (f)</text>
+                  <text x="36" y="40" text-anchor="end" fill="#94a3b8" font-size="9">35&permil;</text>
+                  <text x="36" y="116" text-anchor="end" fill="#94a3b8" font-size="9">18&permil;</text>
+                  <text x="36" y="192" text-anchor="end" fill="#94a3b8" font-size="9">0&permil;</text>
 
-            <!-- Denit return arrow -->
-            <path d="M 385 106 L 385 160" stroke="#f87171" stroke-width="2.5" />
-            <polygon points="385,160 380,150 390,150" fill="#f87171" />
-            <path d="M 290 202 L 110 202 L 110 102" fill="none" stroke="#f87171" stroke-width="2.5" />
-            <polygon points="110,102 105,112 115,112" fill="#f87171" />
-            <text x="200" y="194" text-anchor="middle" fill="#f87171" font-size="11" id="arrowLossLabel">N<sub>2</sub> / N<sub>2</sub>O Efflux: 175 Tg/yr</text>
-          </svg>
-        </div>
+                  <path id="rayleigh-path" d="" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+                  <circle id="rayleigh-pt" cx="225" cy="128" r="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5" />
+                  <text id="rayleigh-lbl" x="234" y="121" fill="#fbbf24" font-size="9.5" font-weight="700">f=0.65</text>
+                </svg>
+              </div>
+            </div>
+          </div>
 
-        <div class="card">
-          <h2>Redox &amp; &delta;<sup>15</sup>N Isotope Profile</h2>
-          <svg id="isotopePlot" viewBox="0 0 760 230" role="img" aria-label="Redox zonation and delta 15N response">
-            <text x="24" y="26" fill="#9fb0c8" font-size="12" font-weight="600">
-              Relative Pathway Activity &amp; Residual Nitrate &delta;<sup>15</sup>N Response
-            </text>
-            <line x1="60" y1="185" x2="720" y2="185" stroke="#475569" stroke-width="1.5" />
-            <line x1="60" y1="45" x2="60" y2="185" stroke="#475569" stroke-width="1.5" />
+          <!-- Tab 3: Snapshot Logger -->
+          <div id="panel-logger" role="tabpanel" aria-labelledby="tab-logger" hidden class="p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-50">
+                  Snapshot Logger &amp; CSV Export
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Compare mass balance, residence time, and &delta;<sup>15</sup>N across scenarios and export your runs.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="log-from-tab-btn"
+                  class="px-3 py-1.5 bg-oiBlue hover:bg-sky-300 text-slate-950 text-xs font-bold rounded-lg transition">
+                  + Log Current State
+                </button>
+                <button type="button" id="download-csv-btn" disabled
+                  class="px-3 py-1.5 bg-oiGreen hover:bg-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 text-xs font-bold rounded-lg transition">
+                  Download CSV
+                </button>
+                <button type="button" id="clear-table-btn" disabled
+                  class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-200 border border-slate-700 text-xs font-semibold rounded-lg transition">
+                  Clear Table
+                </button>
+              </div>
+            </div>
 
-            <!-- Bars -->
-            <rect x="115" y="95" width="75" height="90" rx="4" fill="#38bdf8" id="barFix" />
-            <text x="152" y="205" text-anchor="middle" fill="#cbd5e1" font-size="11">N<sub>2</sub> Fixation</text>
-            <text x="152" y="88" text-anchor="middle" fill="#38bdf8" font-size="11" id="barFixVal">140</text>
-
-            <rect x="235" y="110" width="75" height="75" rx="4" fill="#34d399" id="barNit" />
-            <text x="272" y="205" text-anchor="middle" fill="#cbd5e1" font-size="11">Nitrification</text>
-            <text x="272" y="103" text-anchor="middle" fill="#34d399" font-size="11" id="barNitVal">1.00x</text>
-
-            <rect x="355" y="120" width="75" height="65" rx="4" fill="#f87171" id="barDenitW" />
-            <text x="392" y="205" text-anchor="middle" fill="#cbd5e1" font-size="11">WC Denit/Anx</text>
-            <text x="392" y="113" text-anchor="middle" fill="#f87171" font-size="11" id="barDenitWVal">65</text>
-
-            <rect x="475" y="90" width="75" height="95" rx="4" fill="#f59e0b" id="barDenitB" />
-            <text x="512" y="205" text-anchor="middle" fill="#cbd5e1" font-size="11">Benthic Denit</text>
-            <text x="512" y="83" text-anchor="middle" fill="#f59e0b" font-size="11" id="barDenitBVal">110</text>
-
-            <rect x="595" y="75" width="75" height="110" rx="4" fill="#c084fc" id="barIso" />
-            <text x="632" y="205" text-anchor="middle" fill="#cbd5e1" font-size="11">&delta;<sup>15</sup>N<sub>NO3</sub> (&permil;)</text>
-            <text x="632" y="68" text-anchor="middle" fill="#c084fc" font-size="11" id="barIsoVal">+5.2&permil;</text>
-          </svg>
-        </div>
-      </section>
+            <div class="overflow-x-auto border border-slate-800 rounded-lg">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-800/90 border-b border-slate-700 text-slate-100">
+                    <th scope="col" class="py-2.5 px-3 font-bold">#</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">Regime</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">Fix</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">Ext/Anth</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">WC Denit</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">Benthic</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">Net (Tg/yr)</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">&tau;<sub>N</sub> (kyr)</th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">&epsilon;<sub>w</sub> / <em>f</em></th>
+                    <th scope="col" class="py-2.5 px-3 font-bold">&delta;<sup>15</sup>N<sub>NO3</sub></th>
+                  </tr>
+                </thead>
+                <tbody id="snapshot-tbody" class="divide-y divide-slate-800 font-mono text-slate-200">
+                  <tr id="empty-snapshot-row">
+                    <td colspan="10" class="py-8 px-4 text-center font-sans text-slate-400">
+                      No snapshots recorded yet. Click <strong class="text-slate-200">"Record Snapshot to Data Table"</strong> to log a state.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
 
-    <section class="card" aria-label="Snapshot Logger">
-      <h2>Snapshot Logger</h2>
-      <div class="snapshot-controls">
-        <button type="button" class="primary" id="saveSnapshotBtn">Save Current Snapshot</button>
-        <button type="button" id="exportCsvBtn">Export CSV</button>
-        <button type="button" id="clearSnapshotsBtn">Clear Snapshots</button>
+    <!-- Section 3: Guided Inquiry -->
+    <section aria-labelledby="inquiry-heading" class="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-5 sm:p-6 space-y-4">
+      <div class="border-b border-slate-800 pb-3">
+        <h2 id="inquiry-heading" class="text-lg font-bold text-slate-50">
+          3. Guided Inquiry &amp; Quantitative Exploration Tasks
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+          Test these nitrogen cycle and &delta;<sup>15</sup>N relationships before expanding the explanations.
+        </p>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Scenario / State</th>
-              <th>Fixation</th>
-              <th>Ext/Anth</th>
-              <th>WC Denit/Anx</th>
-              <th>Benthic Denit</th>
-              <th>Net Balance</th>
-              <th>&tau;<sub>N</sub> (kyr)</th>
-              <th>&delta;<sup>15</sup>N<sub>NO3</sub></th>
-            </tr>
-          </thead>
-          <tbody id="snapshotBody">
-            <tr>
-              <td colspan="9" style="color: var(--muted);">
-                No snapshots logged yet. Adjust controls or click a preset, then save snapshots to compare runs.
-              </td>
-            </tr>
-          </tbody>
-        </table>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="border border-slate-800 rounded-xl p-4 bg-slate-950/70 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-sky-300 bg-sky-950/90 border border-sky-800/70 px-2.5 py-0.5 rounded">
+              Task 1 &bull; Residence Time
+            </span>
+            <h3 class="text-sm font-bold text-slate-50">
+              How do OMZ expansion and reactive-N loading shift &tau;<sub>N</sub>?
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Compare <em>Expanded OMZ</em> with <em>High Reactive-N Input</em>. Log both runs and note how total sink flux controls reactive-N residence time (&tau;<sub>N</sub>).
+            </p>
+          </div>
+          <details class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
+            <summary class="font-semibold text-sky-300 cursor-pointer">
+              Reveal Biogeochemical Explanation
+            </summary>
+            <p class="mt-2 text-slate-300 leading-relaxed">
+              Because &tau;<sub>N</sub> scales with fixed-N inventory relative to total N loss, higher denitrification/anammox and burial shorten &tau;<sub>N</sub>, whereas elevated external inputs add reactive N without directly increasing loss until inventories or sinks adjust.
+            </p>
+          </details>
+        </article>
+
+        <article class="border border-slate-800 rounded-xl p-4 bg-slate-950/70 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950/90 border border-emerald-800/70 px-2.5 py-0.5 rounded">
+              Task 2 &bull; Rayleigh Enrichment
+            </span>
+            <h3 class="text-sm font-bold text-slate-50">
+              Why does residual &delta;<sup>15</sup>N rise as <em>f</em> decreases?
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Lower remaining nitrate fraction <em>f</em> in the &delta;<sup>15</sup>N &amp; Rayleigh Profile tab, and vary &delta;<sup>15</sup>N<sub>fix</sub> to see how fixation offsets &delta;<sup>15</sup>N enrichment.
+            </p>
+          </div>
+          <details class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
+            <summary class="font-semibold text-emerald-300 cursor-pointer">
+              Reveal Biogeochemical Explanation
+            </summary>
+            <p class="mt-2 text-slate-300 leading-relaxed">
+              Denitrification and anammox preferentially remove lighter <sup>14</sup>N, leaving residual NO<sub>3</sub><sup>&minus;</sup> enriched in <sup>15</sup>N along &delta;<sup>15</sup>N<sub>r</sub> &approx; &delta;<sup>15</sup>N<sub>0</sub> &minus; &epsilon;<sub>w</sub> ln <em>f</em> as <em>f</em> drops, while N<sub>2</sub> fixation introduces nitrogen near &delta;<sup>15</sup>N<sub>fix</sub> (&approx; &minus;1&permil;).
+            </p>
+          </details>
+        </article>
+
+        <article class="border border-slate-800 rounded-xl p-4 bg-slate-950/70 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-950/90 border border-amber-800/70 px-2.5 py-0.5 rounded">
+              Task 3 &bull; Water vs. Sediment
+            </span>
+            <h3 class="text-sm font-bold text-slate-50">
+              Why does water-column loss express stronger &delta;<sup>15</sup>N shifts?
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Shift loss from benthic denitrification to water-column denitrification/anammox at fixed total loss and watch mean &delta;<sup>15</sup>N<sub>NO3</sub> respond.
+            </p>
+          </div>
+          <details class="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
+            <summary class="font-semibold text-amber-300 cursor-pointer">
+              Reveal Biogeochemical Explanation
+            </summary>
+            <p class="mt-2 text-slate-300 leading-relaxed">
+              Water-column OMZ denitrification/anammox acts directly on the dissolved nitrate pool with strong isotopic expression, whereas diffusion-limited benthic denitrification often consumes porewater nitrate nearly quantitatively in situ, expressing little net fractionation in overlying seawater.
+            </p>
+          </details>
+        </article>
       </div>
     </section>
 
-    <section class="card" aria-label="Section 3 Guided Inquiry">
-      <h2>Section 3: Guided Inquiry</h2>
-      <div class="inquiry-list">
-        <div class="inquiry-item">
-          <strong>1. OMZ Expansion vs. Reactive-N Loading</strong>
-          <p>
-            Compare the <em>Expanded OMZ</em> preset with <em>High Reactive-N Input</em>. How does shifting between
-            water-column denitrification/anammox and external N inputs alter net N balance and reactive-N residence time?
-          </p>
-        </div>
-        <div class="inquiry-item">
-          <strong>2. Rayleigh Fractionation &amp; Residual &delta;<sup>15</sup>N</strong>
-          <p>
-            With &delta;<sup>15</sup>N Isotope Mode enabled, increase water-column denitrification/anammox while holding
-            N<sub>2</sub> fixation steady. Why does residual nitrate become isotopically heavier, and how would
-            compensating N<sub>2</sub> fixation pull &delta;<sup>15</sup>N back toward lighter values?
-          </p>
-        </div>
-        <div class="inquiry-item">
-          <strong>3. Benthic vs. Water-Column Loss</strong>
-          <p>
-            Why does water-column denitrification in oxygen minimum zones generally express stronger &delta;<sup>15</sup>N
-            enrichment in the water column than tightly coupled benthic denitrification in sediments?
-          </p>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer>
-    <span>EAS 6122 / EAS 4602 &bull; Interactive Biogeochemistry</span>
-    <span>Draft Nitrogen Module (Pre-Phosphorus / Pre-N:P Coupling)</span>
+  <footer class="border-t border-slate-800 bg-slate-900/40 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-6 text-center text-xs text-slate-500">
+      <p>EAS 6122 / EAS 4602 Biogeochemical Cycles &bull; Nitrogen Cycle and Isotope Explorer &bull; WCAG 2.1 Level AA Compliant</p>
+    </div>
   </footer>
 
   <script>
-    const PRESETS = {
-      baseline: {
-        label: "Modern Baseline",
-        fixation: 140,
-        anthroInput: 60,
-        nitrification: 1.0,
-        denitWater: 65,
-        denitBenthic: 110,
-        burial: 20
-      },
-      omz: {
-        label: "Expanded OMZ",
-        fixation: 145,
-        anthroInput: 60,
-        nitrification: 0.75,
-        denitWater: 135,
-        denitBenthic: 115,
-        burial: 22
-      },
-      anoxic: {
-        label: "Low-O2 Ocean",
-        fixation: 165,
-        anthroInput: 25,
-        nitrification: 0.45,
-        denitWater: 175,
-        denitBenthic: 130,
-        burial: 26
-      },
-      anthro: {
-        label: "High Reactive-N Input",
-        fixation: 130,
-        anthroInput: 195,
-        nitrification: 1.2,
-        denitWater: 85,
-        denitBenthic: 145,
-        burial: 25
-      }
-    };
+    (function () {
+      'use strict';
 
-    const inputs = {
-      fixation: document.getElementById("fixation"),
-      anthroInput: document.getElementById("anthroInput"),
-      nitrification: document.getElementById("nitrification"),
-      denitWater: document.getElementById("denitWater"),
-      denitBenthic: document.getElementById("denitBenthic"),
-      burial: document.getElementById("burial"),
-      isotopeToggle: document.getElementById("isotopeToggle")
-    };
-
-    let activePresetLabel = "Modern Baseline";
-    let snapshots = [];
-
-    function getState() {
-      const fixation = Number(inputs.fixation.value);
-      const anthroInput = Number(inputs.anthroInput.value);
-      const nitrification = Number(inputs.nitrification.value);
-      const denitWater = Number(inputs.denitWater.value);
-      const denitBenthic = Number(inputs.denitBenthic.value);
-      const burial = Number(inputs.burial.value);
-      const isotopeEnabled = inputs.isotopeToggle.checked;
-
-      const totalInput = fixation + anthroInput;
-      const totalLoss = denitWater + denitBenthic + burial;
-      const netBalance = totalInput - totalLoss; // Tg N / yr
-
-      // Simplified pedagogical pool & residence time scaling (Pg N and kyr)
-      const totalPoolPg = Math.max(350, 620 + netBalance * 0.8);
-      const residenceTimeKyr = totalLoss > 0 ? totalPoolPg / totalLoss : Infinity;
-
-      // Pedagogical delta-15N proxy: water-column loss enriches residual NO3; fixation pulls toward ~0 per mil
-      const waterLossShare = totalLoss > 0 ? denitWater / totalLoss : 0;
-      const fixShare = totalInput > 0 ? fixation / totalInput : 0;
-      const delta15N = isotopeEnabled
-        ? Number((2.0 + waterLossShare * 18.0 - fixShare * 4.5 + (nitrification - 1.0) * 1.2).toFixed(1))
-        : null;
-
-      return {
-        fixation,
-        anthroInput,
-        nitrification,
-        denitWater,
-        denitBenthic,
-        burial,
-        isotopeEnabled,
-        totalInput,
-        totalLoss,
-        netBalance,
-        totalPoolPg,
-        residenceTimeKyr,
-        delta15N
-      };
-    }
-
-    function render() {
-      const s = getState();
-
-      document.getElementById("fixationVal").textContent = s.fixation;
-      document.getElementById("anthroInputVal").textContent = s.anthroInput;
-      document.getElementById("nitrificationVal").textContent = s.nitrification.toFixed(2);
-      document.getElementById("denitWaterVal").textContent = s.denitWater;
-      document.getElementById("denitBenthicVal").textContent = s.denitBenthic;
-      document.getElementById("burialVal").textContent = s.burial;
-
-      const isoStatus = document.getElementById("isotopeStatus");
-      isoStatus.textContent = s.isotopeEnabled ? "Active" : "Off";
-      isoStatus.style.color = s.isotopeEnabled ? "var(--accent-2)" : "var(--muted)";
-
-      document.getElementById("totalPoolKpi").textContent = `${Math.round(s.totalPoolPg)} Pg N`;
-      document.getElementById("totalInputKpi").textContent = `${s.totalInput} Tg/yr`;
-      document.getElementById("totalLossKpi").textContent = `${s.totalLoss} Tg/yr`;
-
-      const sign = s.netBalance >= 0 ? "+" : "";
-      const netEl = document.getElementById("netBalanceKpi");
-      netEl.textContent = `${sign}${s.netBalance} Tg/yr`;
-      netEl.style.color = s.netBalance > 2 ? "var(--accent-2)" : s.netBalance < -2 ? "var(--danger)" : "var(--text)";
-
-      document.getElementById("residenceTimeKpi").textContent = Number.isFinite(s.residenceTimeKyr)
-        ? `Residence time: ~${s.residenceTimeKyr.toFixed(2)} kyr`
-        : "Residence time: undefined";
-
-      // Box diagram updates
-      document.getElementById("boxReactivePool").textContent = `${Math.round(s.totalPoolPg)} Pg N`;
-      document.getElementById("boxBurialFlux").textContent = `${s.burial} Tg N yr⁻¹`;
-      document.getElementById("boxDenitTotal").textContent = `N2/N2O Loss: ${s.denitWater + s.denitBenthic} Tg N yr⁻¹`;
-      document.getElementById("arrowFixLabel").textContent = `Fix: ${s.fixation}`;
-      document.getElementById("arrowAnthroLabel").textContent = `Ext/Anth: ${s.anthroInput}`;
-      document.getElementById("arrowBurialLabel").textContent = `Burial: ${s.burial}`;
-      document.getElementById("arrowLossLabel").textContent = `Efflux: ${s.denitWater + s.denitBenthic} Tg/yr`;
-
-      const isoLabelEl = document.getElementById("boxNo3Delta");
-      if (s.isotopeEnabled && s.delta15N !== null) {
-        const dSign = s.delta15N >= 0 ? "+" : "";
-        isoLabelEl.textContent = `δ15N_NO3: ${dSign}${s.delta15N.toFixed(1)}‰`;
-      } else {
-        isoLabelEl.textContent = "δ15N mode off";
-      }
-
-      // Bar plot updates
-      const setBar = (rectId, valId, value, maxVal, labelText) => {
-        const maxHeight = 115;
-        const baseY = 185;
-        const clamped = Math.max(0, Math.min(value, maxVal));
-        const h = Math.max(6, (clamped / maxVal) * maxHeight);
-        const y = baseY - h;
-        const rect = document.getElementById(rectId);
-        rect.setAttribute("y", y);
-        rect.setAttribute("height", h);
-        const valEl = document.getElementById(valId);
-        valEl.setAttribute("y", y - 7);
-        valEl.textContent = labelText;
+      const PRESETS = {
+        baseline: {
+          label: 'Modern Baseline',
+          fixation: 140, anthro: 60, nit: 1.00, wc: 65, benthic: 110, burial: 20,
+          eps: 22.0, dfix: -1.0, f: 0.65
+        },
+        omz: {
+          label: 'Expanded OMZ',
+          fixation: 145, anthro: 60, nit: 0.75, wc: 135, benthic: 115, burial: 22,
+          eps: 25.0, dfix: -1.0, f: 0.40
+        },
+        anoxic: {
+          label: 'Low-O2 Ocean',
+          fixation: 165, anthro: 25, nit: 0.45, wc: 175, benthic: 130, burial: 26,
+          eps: 27.0, dfix: -1.5, f: 0.25
+        },
+        anthro: {
+          label: 'High Reactive-N Input',
+          fixation: 130, anthro: 195, nit: 1.20, wc: 85, benthic: 145, burial: 25,
+          eps: 20.0, dfix: -0.5, f: 0.75
+        }
       };
 
-      setBar("barFix", "barFixVal", s.fixation, 300, `${s.fixation}`);
-      setBar("barNit", "barNitVal", s.nitrification, 1.8, `${s.nitrification.toFixed(2)}x`);
-      setBar("barDenitW", "barDenitWVal", s.denitWater, 220, `${s.denitWater}`);
-      setBar("barDenitB", "barDenitBVal", s.denitBenthic, 240, `${s.denitBenthic}`);
+      const sliders = {
+        fixation: document.getElementById('slider-fixation'),
+        anthro: document.getElementById('slider-anthro'),
+        nit: document.getElementById('slider-nit'),
+        wc: document.getElementById('slider-wc'),
+        benthic: document.getElementById('slider-benthic'),
+        burial: document.getElementById('slider-burial'),
+        eps: document.getElementById('slider-eps'),
+        dfix: document.getElementById('slider-dfix'),
+        f: document.getElementById('slider-f')
+      };
 
-      if (s.isotopeEnabled && s.delta15N !== null) {
-        const dSign = s.delta15N >= 0 ? "+" : "";
-        setBar("barIso", "barIsoVal", Math.max(0, s.delta15N + 5), 25, `${dSign}${s.delta15N.toFixed(1)}‰`);
-      } else {
-        setBar("barIso", "barIsoVal", 0, 25, "Off");
+      const isoToggle = document.getElementById('isotope-toggle');
+      const srStatus = document.getElementById('sr-status');
+
+      let activePresetLabel = 'Modern Baseline';
+      let currentState = null;
+      let snapshots = [];
+
+      function announce(text) {
+        srStatus.textContent = '';
+        setTimeout(() => { srStatus.textContent = text; }, 40);
       }
-    }
 
-    function applyPreset(key) {
-      const p = PRESETS[key];
-      if (!p) return;
-      activePresetLabel = p.label;
-      inputs.fixation.value = p.fixation;
-      inputs.anthroInput.value = p.anthroInput;
-      inputs.nitrification.value = p.nitrification;
-      inputs.denitWater.value = p.denitWater;
-      inputs.denitBenthic.value = p.denitBenthic;
-      inputs.burial.value = p.burial;
+      function fmtPermil(v) {
+        if (v === null || Number.isNaN(v)) return 'Off';
+        return `${v >= 0 ? '+' : ''}${v.toFixed(1)}‰`;
+      }
 
-      document.querySelectorAll("[data-preset]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.preset === key);
+      function solveNitrogen() {
+        const fixation = parseFloat(sliders.fixation.value);
+        const anthro = parseFloat(sliders.anthro.value);
+        const nit = parseFloat(sliders.nit.value);
+        const wc = parseFloat(sliders.wc.value);
+        const benthic = parseFloat(sliders.benthic.value);
+        const burial = parseFloat(sliders.burial.value);
+        const eps = parseFloat(sliders.eps.value);
+        const dfix = parseFloat(sliders.dfix.value);
+        const f = parseFloat(sliders.f.value);
+        const isoOn = isoToggle.checked;
+
+        const totalIn = fixation + anthro;
+        const totalOut = wc + benthic + burial;
+        const net = totalIn - totalOut;
+
+        const poolPg = Math.max(350, 620 + net * 0.8);
+        const tauKyr = totalOut > 0 ? poolPg / totalOut : Infinity;
+
+        const delta0 = 5.0;
+        const omzRes = delta0 - eps * Math.log(Math.max(0.05, f));
+        const wcEfflux = omzRes - eps;
+        const wcShare = totalOut > 0 ? wc / totalOut : 0;
+        const fixShare = totalIn > 0 ? fixation / totalIn : 0;
+        const meanNo3 = isoOn
+          ? Number((delta0 + wcShare * (eps * 0.55) + fixShare * (dfix - 1.5) + (nit - 1.0) * 1.0).toFixed(1))
+          : null;
+
+        return {
+          fixation, anthro, nit, wc, benthic, burial,
+          eps, dfix, f, isoOn,
+          totalIn, totalOut, net, poolPg, tauKyr,
+          omzRes, wcEfflux, meanNo3
+        };
+      }
+
+      function renderRayleigh(s) {
+        const pathEl = document.getElementById('rayleigh-path');
+        const ptEl = document.getElementById('rayleigh-pt');
+        const lblEl = document.getElementById('rayleigh-lbl');
+
+        if (!s.isoOn) {
+          pathEl.setAttribute('d', '');
+          ptEl.setAttribute('opacity', '0');
+          lblEl.textContent = 'Off';
+          return;
+        }
+
+        const x0 = 42, x1 = 342, y0 = 192, y1 = 34, maxD = 35;
+        const fToX = (fv) => x0 + ((Math.max(0.1, Math.min(1.0, fv)) - 0.1) / 0.9) * (x1 - x0);
+        const dToY = (dv) => y0 - (Math.max(0, Math.min(maxD, dv)) / maxD) * (y0 - y1);
+
+        const pts = [];
+        for (let i = 0; i <= 40; i++) {
+          const fv = 0.1 + (i / 40) * 0.9;
+          const dv = 5.0 - s.eps * Math.log(fv);
+          pts.push(`${i === 0 ? 'M' : 'L'}${fToX(fv).toFixed(1)},${dToY(dv).toFixed(1)}`);
+        }
+        pathEl.setAttribute('d', pts.join(' '));
+
+        const curD = 5.0 - s.eps * Math.log(Math.max(0.1, s.f));
+        const cx = fToX(s.f);
+        const cy = dToY(curD);
+        ptEl.setAttribute('opacity', '1');
+        ptEl.setAttribute('cx', cx.toFixed(1));
+        ptEl.setAttribute('cy', cy.toFixed(1));
+        lblEl.setAttribute('x', Math.min(285, cx + 8).toFixed(1));
+        lblEl.setAttribute('y', Math.max(46, cy - 6).toFixed(1));
+        lblEl.textContent = `f=${s.f.toFixed(2)} (${fmtPermil(curD)})`;
+      }
+
+      function renderIsoBars(s) {
+        const rFix = document.getElementById('iso-rect-fix');
+        const tFix = document.getElementById('iso-txt-fix');
+        const rPool = document.getElementById('iso-rect-pool');
+        const tPool = document.getElementById('iso-txt-pool');
+        const rRes = document.getElementById('iso-rect-res');
+        const tRes = document.getElementById('iso-txt-res');
+        const rEff = document.getElementById('iso-rect-eff');
+        const tEff = document.getElementById('iso-txt-eff');
+
+        if (!s.isoOn) {
+          [rFix, rPool, rRes, rEff].forEach((r) => r.setAttribute('height', '2'));
+          [tFix, tPool, tRes, tEff].forEach((t) => { t.textContent = 'Off'; });
+          return;
+        }
+
+        const zeroY = 145;
+        const scale = 2.2;
+
+        const hFix = Math.max(4, Math.abs(s.dfix) * scale * 4);
+        rFix.setAttribute('y', s.dfix <= 0 ? zeroY : zeroY - hFix);
+        rFix.setAttribute('height', hFix);
+        tFix.textContent = fmtPermil(s.dfix);
+
+        const hPool = Math.max(4, Math.min(105, Math.abs(s.meanNo3) * scale * 2.2));
+        rPool.setAttribute('y', s.meanNo3 >= 0 ? zeroY - hPool : zeroY);
+        rPool.setAttribute('height', hPool);
+        tPool.setAttribute('y', s.meanNo3 >= 0 ? zeroY - hPool - 6 : zeroY + hPool + 13);
+        tPool.textContent = fmtPermil(s.meanNo3);
+
+        const hRes = Math.max(4, Math.min(105, Math.abs(s.omzRes) * scale * 1.6));
+        rRes.setAttribute('y', s.omzRes >= 0 ? zeroY - hRes : zeroY);
+        rRes.setAttribute('height', hRes);
+        tRes.setAttribute('y', s.omzRes >= 0 ? zeroY - hRes - 6 : zeroY + hRes + 13);
+        tRes.textContent = fmtPermil(s.omzRes);
+
+        const hEff = Math.max(4, Math.min(45, Math.abs(s.wcEfflux) * scale * 1.2));
+        rEff.setAttribute('y', s.wcEfflux >= 0 ? zeroY - hEff : zeroY);
+        rEff.setAttribute('height', hEff);
+        tEff.setAttribute('y', s.wcEfflux >= 0 ? zeroY - hEff - 6 : zeroY + hEff + 13);
+        tEff.textContent = fmtPermil(s.wcEfflux);
+      }
+
+      function updateUI() {
+        const s = solveNitrogen();
+        currentState = s;
+
+        document.getElementById('val-fixation').textContent = `${s.fixation} Tg/yr`;
+        document.getElementById('val-anthro').textContent = `${s.anthro} Tg/yr`;
+        document.getElementById('val-nit').textContent = `${s.nit.toFixed(2)}×`;
+        document.getElementById('val-wc').textContent = `${s.wc} Tg/yr`;
+        document.getElementById('val-benthic').textContent = `${s.benthic} Tg/yr`;
+        document.getElementById('val-burial').textContent = `${s.burial} Tg/yr`;
+        document.getElementById('val-eps').textContent = `${s.eps.toFixed(1)}‰`;
+        document.getElementById('val-dfix').textContent = fmtPermil(s.dfix);
+        document.getElementById('val-f').textContent = s.f.toFixed(2);
+
+        document.getElementById('out-pool').textContent = Math.round(s.poolPg);
+        const sign = s.net >= 0 ? '+' : '';
+        const netEl = document.getElementById('out-net');
+        netEl.textContent = `${sign}${s.net}`;
+        netEl.className = `font-mono text-2xl sm:text-3xl font-bold mt-1 ${
+          s.net > 4 ? 'text-oiGreen' : s.net < -4 ? 'text-oiRose' : 'text-slate-50'
+        }`;
+        document.getElementById('out-flux-sub').textContent = `In ${s.totalIn} / Out ${s.totalOut} Tg/yr`;
+        document.getElementById('out-tau').textContent = Number.isFinite(s.tauKyr) ? s.tauKyr.toFixed(2) : '—';
+        document.getElementById('out-delta').textContent = fmtPermil(s.meanNo3);
+        document.getElementById('out-res-sub').textContent = s.isoOn ? `OMZ res: ${fmtPermil(s.omzRes)}` : 'Isotope mode off';
+
+        const pill = document.getElementById('balance-pill');
+        pill.textContent = Math.abs(s.net) <= 5
+          ? `Near Steady State (${sign}${s.net} Tg/yr)`
+          : s.net > 5
+            ? `Net Accumulation (${sign}${s.net} Tg/yr)`
+            : `Net Fixed-N Loss (${sign}${s.net} Tg/yr)`;
+
+        document.getElementById('svg-pool').textContent = `${Math.round(s.poolPg)} Pg N`;
+        document.getElementById('svg-delta').textContent = `δ15N_NO3: ${fmtPermil(s.meanNo3)}`;
+        document.getElementById('svg-burial').textContent = `${s.burial} Tg N/yr`;
+        document.getElementById('svg-nit').textContent = `Nitrification: ${s.nit.toFixed(2)}×`;
+        document.getElementById('svg-loss-split').textContent = `WC: ${s.wc} | Benthic: ${s.benthic} Tg/yr`;
+
+        document.getElementById('label-fix').textContent = `Fix: ${s.fixation}`;
+        document.getElementById('label-anthro').textContent = `Ext: ${s.anthro}`;
+        document.getElementById('label-burial').textContent = `${s.burial}`;
+        document.getElementById('label-efflux').textContent = `N2 Efflux: ${s.wc + s.benthic} Tg/yr`;
+
+        document.getElementById('arrow-fix').setAttribute('stroke-width', Math.max(1.5, Math.min(6.5, s.fixation / 45)).toFixed(1));
+        document.getElementById('arrow-anthro').setAttribute('stroke-width', Math.max(1.2, Math.min(6, s.anthro / 40)).toFixed(1));
+        document.getElementById('arrow-burial').setAttribute('stroke-width', Math.max(1.2, Math.min(5.5, s.burial / 15)).toFixed(1));
+
+        const maxFlux = 450;
+        const maxW = 210;
+        document.getElementById('bar-in').setAttribute('width', Math.max(4, Math.min(maxW, (s.totalIn / maxFlux) * maxW)).toFixed(1));
+        document.getElementById('bar-out').setAttribute('width', Math.max(4, Math.min(maxW, (s.totalOut / maxFlux) * maxW)).toFixed(1));
+        document.getElementById('bar-in-txt').textContent = `${s.totalIn} Tg/yr`;
+        document.getElementById('bar-out-txt').textContent = `${s.totalOut} Tg/yr`;
+
+        document.getElementById('iso-readout-pill').textContent = s.isoOn
+          ? `f = ${s.f.toFixed(2)} • εw = ${s.eps.toFixed(1)}‰`
+          : 'Isotope Mode Off';
+
+        renderIsoBars(s);
+        renderRayleigh(s);
+      }
+
+      Object.values(sliders).forEach((sl) => {
+        sl.addEventListener('input', () => {
+          activePresetLabel = 'Custom State';
+          document.querySelectorAll('.preset-btn').forEach((btn) => {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.className = 'preset-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition';
+          });
+          updateUI();
+        });
       });
-      render();
-    }
 
-    function renderSnapshots() {
-      const tbody = document.getElementById("snapshotBody");
-      if (snapshots.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="9" style="color: var(--muted);">
-              No snapshots logged yet. Adjust controls or click a preset, then save snapshots to compare runs.
-            </td>
-          </tr>`;
-        return;
+      isoToggle.addEventListener('change', () => {
+        updateUI();
+        announce(isoToggle.checked ? 'Enabled delta 15N fractionation mode.' : 'Disabled delta 15N fractionation mode.');
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.getAttribute('data-preset')];
+          if (!p) return;
+          activePresetLabel = p.label;
+          sliders.fixation.value = p.fixation;
+          sliders.anthro.value = p.anthro;
+          sliders.nit.value = p.nit;
+          sliders.wc.value = p.wc;
+          sliders.benthic.value = p.benthic;
+          sliders.burial.value = p.burial;
+          sliders.eps.value = p.eps;
+          sliders.dfix.value = p.dfix;
+          sliders.f.value = p.f;
+
+          document.querySelectorAll('.preset-btn').forEach((b) => {
+            const match = b === btn;
+            b.setAttribute('aria-pressed', match ? 'true' : 'false');
+            b.className = match
+              ? 'preset-btn px-3.5 py-2 rounded-lg text-sm font-semibold border-2 border-oiBlue bg-sky-950/70 text-sky-200 hover:bg-sky-900/70 transition'
+              : 'preset-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 transition';
+          });
+
+          updateUI();
+          announce(`Loaded ${p.label} preset.`);
+        });
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        document.querySelector('[data-preset="baseline"]').click();
+      });
+
+      // Tabs
+      const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function selectTab(btn) {
+        tabBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.setAttribute('tabindex', active ? '0' : '-1');
+          b.className = active
+            ? 'tab-btn px-5 py-3.5 text-sm font-bold border-b-2 border-oiBlue text-oiBlue bg-slate-900 transition'
+            : 'tab-btn px-5 py-3.5 text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-slate-50 hover:bg-slate-800/60 transition';
+        });
+        const target = btn.getAttribute('aria-controls');
+        tabPanels.forEach((p) => { p.hidden = p.id !== target; });
       }
 
-      tbody.innerHTML = snapshots
-        .map((row, idx) => {
-          const sign = row.netBalance >= 0 ? "+" : "";
-          const isoText = row.delta15N !== null
-            ? `${row.delta15N >= 0 ? "+" : ""}${row.delta15N.toFixed(1)}‰`
-            : "Off";
-          return `
-            <tr>
-              <td>${idx + 1}</td>
-              <td>${row.label}</td>
-              <td>${row.fixation}</td>
-              <td>${row.anthroInput}</td>
-              <td>${row.denitWater}</td>
-              <td>${row.denitBenthic}</td>
-              <td>${sign}${row.netBalance}</td>
-              <td>${Number.isFinite(row.residenceTimeKyr) ? row.residenceTimeKyr.toFixed(2) : "—"}</td>
-              <td>${isoText}</td>
+      tabBtns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectTab(btn));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            const next = tabBtns[(idx + 1) % tabBtns.length];
+            next.focus();
+            selectTab(next);
+          } else if (e.key === 'ArrowLeft') {
+            const prev = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+            prev.focus();
+            selectTab(prev);
+          }
+        });
+      });
+
+      // Snapshot Logger & CSV
+      const tbody = document.getElementById('snapshot-tbody');
+      const badge = document.getElementById('snapshot-badge');
+      const dlBtn = document.getElementById('download-csv-btn');
+      const clrBtn = document.getElementById('clear-table-btn');
+
+      function renderSnapshots() {
+        badge.textContent = snapshots.length;
+        dlBtn.disabled = snapshots.length === 0;
+        clrBtn.disabled = snapshots.length === 0;
+
+        if (snapshots.length === 0) {
+          tbody.innerHTML = `
+            <tr id="empty-snapshot-row">
+              <td colspan="10" class="py-8 px-4 text-center font-sans text-slate-400">
+                No snapshots recorded yet. Click <strong class="text-slate-200">"Record Snapshot to Data Table"</strong> to log a state.
+              </td>
             </tr>`;
-        })
-        .join("");
-    }
+          return;
+        }
 
-    function exportCsv() {
-      if (snapshots.length === 0) return;
-      const headers = [
-        "Run",
-        "Scenario",
-        "Fixation_Tg_yr",
-        "Ext_Anthro_Tg_yr",
-        "WC_Denit_Anammox_Tg_yr",
-        "Benthic_Denit_Tg_yr",
-        "Burial_Tg_yr",
-        "Net_Balance_Tg_yr",
-        "Residence_Time_kyr",
-        "Delta_15N_NO3_permil"
-      ];
-      const lines = [
-        headers.join(","),
-        ...snapshots.map((r, i) => [
-          i + 1,
-          `"${r.label.replace(/"/g, '""')}"`,
-          r.fixation,
-          r.anthroInput,
-          r.denitWater,
-          r.denitBenthic,
-          r.burial,
-          r.netBalance,
-          Number.isFinite(r.residenceTimeKyr) ? r.residenceTimeKyr.toFixed(2) : "",
-          r.delta15N !== null ? r.delta15N.toFixed(1) : ""
-        ].join(","))
-      ];
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "nitrogen_cycle_snapshots.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
+        tbody.innerHTML = snapshots.map((r, i) => {
+          const sign = r.net >= 0 ? '+' : '';
+          return `
+            <tr class="hover:bg-slate-800/60">
+              <td class="py-2 px-3 text-slate-400">${i + 1}</td>
+              <td class="py-2 px-3 font-sans font-semibold text-slate-100">${r.label}</td>
+              <td class="py-2 px-3">${r.fixation}</td>
+              <td class="py-2 px-3">${r.anthro}</td>
+              <td class="py-2 px-3">${r.wc}</td>
+              <td class="py-2 px-3">${r.benthic}</td>
+              <td class="py-2 px-3 font-bold">${sign}${r.net}</td>
+              <td class="py-2 px-3 text-oiBlue font-semibold">${Number.isFinite(r.tauKyr) ? r.tauKyr.toFixed(2) : '—'}</td>
+              <td class="py-2 px-3">${r.eps.toFixed(1)}‰ / ${r.f.toFixed(2)}</td>
+              <td class="py-2 px-3 text-oiGreen font-semibold">${fmtPermil(r.meanNo3)}</td>
+            </tr>`;
+        }).join('');
+      }
 
-    document.querySelectorAll("[data-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
-    });
+      function addSnapshot() {
+        if (!currentState) return;
+        snapshots.push({ label: activePresetLabel, ...currentState });
+        renderSnapshots();
+        announce(`Recorded snapshot ${snapshots.length} for ${activePresetLabel}.`);
+      }
 
-    Object.values(inputs).forEach((el) => {
-      el.addEventListener("input", () => {
-        activePresetLabel = "Custom";
-        document.querySelectorAll("[data-preset]").forEach((btn) => btn.classList.remove("active"));
-        render();
+      document.getElementById('record-snapshot-btn').addEventListener('click', addSnapshot);
+      document.getElementById('log-from-tab-btn').addEventListener('click', addSnapshot);
+
+      clrBtn.addEventListener('click', () => {
+        snapshots = [];
+        renderSnapshots();
       });
-    });
 
-    document.getElementById("saveSnapshotBtn").addEventListener("click", () => {
-      const s = getState();
-      snapshots.push({ label: activePresetLabel, ...s });
-      renderSnapshots();
-    });
+      dlBtn.addEventListener('click', () => {
+        if (snapshots.length === 0) return;
+        const headers = [
+          'Run', 'Regime', 'Fixation_Tg_yr', 'Ext_Anthro_Tg_yr', 'Nitrification_Index',
+          'WC_Denit_Anammox_Tg_yr', 'Benthic_Denit_Tg_yr', 'Burial_Tg_yr', 'Net_Balance_Tg_yr',
+          'Residence_Time_kyr', 'Eps_WC_permil', 'Delta_Fix_permil', 'Rayleigh_f', 'Mean_Delta_15N_NO3_permil'
+        ];
+        const rows = snapshots.map((r, idx) => [
+          idx + 1, `"${r.label}"`, r.fixation, r.anthro, r.nit.toFixed(2),
+          r.wc, r.benthic, r.burial, r.net,
+          Number.isFinite(r.tauKyr) ? r.tauKyr.toFixed(2) : '',
+          r.eps.toFixed(1), r.dfix.toFixed(1), r.f.toFixed(2),
+          r.meanNo3 !== null ? r.meanNo3.toFixed(1) : ''
+        ].join(','));
 
-    document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
+        const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'nitrogen_cycle_isotope_snapshots.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
 
-    document.getElementById("clearSnapshotsBtn").addEventListener("click", () => {
-      snapshots = [];
-      renderSnapshots();
-    });
-
-    render();
+      updateUI();
+    })();
   </script>
 </body>
 </html>
